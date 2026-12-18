@@ -1,5 +1,7 @@
 # <img src="www/rstone-logo.svg" alt="" height="56" align="top"> RStone
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25384280.svg)](https://doi.org/10.5281/zenodo.25384280)
+
 RStone records lithic attributes piece by piece, and lets you analyse them as the data come in: you can check, chart and test the assemblage at the end of every session, not only once recording is over. It is written in R, runs on your own computer, and every chart, table and test it shows comes with the R code that reproduces it. RStone is being tested on real assemblages, so things may still change.
 
 **Documentation:** [armandofalcucci.github.io/RStone](https://armandofalcucci.github.io/RStone/), with the user guide and the schema reference.
@@ -114,7 +116,7 @@ The tests cover schema parsing and checking, conditions and validation, saving, 
 
 If you use RStone in your research, please cite it:
 
-> Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. https://github.com/ArmandoFalcucci/RStone
+> Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25384281
 
 ```bibtex
 @software{falcucci_rstone_2026,
@@ -122,9 +124,13 @@ If you use RStone in your research, please cite it:
   title   = {{RStone}: recording and first analysis of lithic attributes},
   version = {2.0},
   year    = {2026},
+  publisher = {Zenodo},
+  doi     = {10.5281/zenodo.25384281},
   url     = {https://github.com/ArmandoFalcucci/RStone}
 }
 ```
+
+That DOI is for version 2.0, the version to name when you report what you used. To refer to RStone in general, use [10.5281/zenodo.25384280](https://doi.org/10.5281/zenodo.25384280), which stands for all versions and always leads to the latest.
 
 The same reference is in [`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this repository"), in the **Export & Git** tab, and in every report, R script, codebook and data package RStone makes, so it travels with the data and the figures.
 

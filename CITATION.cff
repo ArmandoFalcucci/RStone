@@ -22,6 +22,14 @@ authors:
     # orcid: "https://orcid.org/0000-0000-0000-0000"
     # affiliation: "University"
 license: MIT
+doi: "10.5281/zenodo.25384280"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25384280"
+    description: "All versions of RStone; always resolves to the latest release"
+  - type: doi
+    value: "10.5281/zenodo.25384281"
+    description: "RStone version 2.0"
 repository-code: "https://github.com/ArmandoFalcucci/RStone"
 version: "2.0"
 date-released: "2026-12-18"

@@ -321,8 +321,8 @@ datapackage_descriptor <- function(sch, df = NULL, site = NULL, csv_path = "data
     created = format(as.POSIXct(created), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
     description = paste0(
       if (nzchar(sch$description %||% "")) paste0(sch$description, " ") else "",
-      sprintf("Recorded with RStone %s (%s). Schema version %s. See codebook.html for definitions.",
-              .rstone_version(), RSTONE_REPO, tag)),
+      sprintf("Recorded with RStone %s (https://doi.org/%s). Schema version %s. See codebook.html for definitions.",
+              .rstone_version(), rstone_doi(), tag)),
     contributors = if (nzchar(sch$author %||% "")) list(list(title = sch$author, role = "author")) else NULL,
     resources = list(list(
       name = .slug(tools::file_path_sans_ext(basename(csv_path))),

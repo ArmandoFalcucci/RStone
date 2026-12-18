@@ -88,7 +88,7 @@
     "href": "index.html#cite-rstone",
     "title": "RStone",
     "section": "Cite RStone",
-    "text": "Cite RStone\nIf you use RStone in your research, please cite it:\n\nFalcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. https://github.com/ArmandoFalcucci/RStone\n\n@software{falcucci_rstone_2026,\n  author  = {Falcucci, Armando},\n  title   = {{RStone}: recording and first analysis of lithic attributes},\n  version = {2.0},\n  year    = {2026},\n  url     = {https://github.com/ArmandoFalcucci/RStone}\n}"
+    "text": "Cite RStone\nIf you use RStone in your research, please cite it:\n\nFalcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25384281\n\n@software{falcucci_rstone_2026,\n  author  = {Falcucci, Armando},\n  title   = {{RStone}: recording and first analysis of lithic attributes},\n  version = {2.0},\n  year    = {2026},\n  publisher = {Zenodo},\n  doi     = {10.5281/zenodo.25384281},\n  url     = {https://github.com/ArmandoFalcucci/RStone}\n}\nThat DOI is for version 2.0, the version to name when you report what you used. To refer to RStone in general, use 10.5281/zenodo.25384280, which stands for all versions and always leads to the latest."
   },
   {
     "objectID": "index.html#credits",

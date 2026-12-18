@@ -1211,9 +1211,18 @@ RSTONE_REPO <- "https://github.com/ArmandoFalcucci/RStone"
   if (!is.null(v) && length(v) && !is.na(v[1]) && nzchar(v[1])) return(v[1])
   if (exists("RSTONE_VERSION")) get("RSTONE_VERSION") else ""
 }
+# Zenodo archives every release with a DOI of its own, and one DOI stands for
+# all versions (it always leads to the latest). A version that isn't listed
+# here yet is cited with the all-versions DOI.
+RSTONE_DOI_ALL      <- "10.5281/zenodo.25384280"
+RSTONE_DOI_VERSIONS <- c("2.0" = "10.5281/zenodo.25384281")
+rstone_doi <- function(version = NULL) {
+  d <- unname(RSTONE_DOI_VERSIONS[.rstone_version(version)])
+  if (length(d) && !is.na(d)) d else RSTONE_DOI_ALL
+}
 rstone_citation <- function(version = NULL) {
-  sprintf("Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version %s) [Computer software]. %s",
-          .rstone_version(version), RSTONE_REPO)
+  sprintf("Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version %s) [Computer software]. Zenodo. https://doi.org/%s",
+          .rstone_version(version), rstone_doi(version))
 }
 rstone_bibtex <- function(version = NULL) {
   c("@software{falcucci_rstone_2026,",
@@ -1221,6 +1230,8 @@ rstone_bibtex <- function(version = NULL) {
     "  title   = {{RStone}: recording and first analysis of lithic attributes},",
     sprintf("  version = {%s},", .rstone_version(version)),
     "  year    = {2026},",
+    "  publisher = {Zenodo},",
+    sprintf("  doi     = {%s},", rstone_doi(version)),
     sprintf("  url     = {%s}", RSTONE_REPO),
     "}")
 }

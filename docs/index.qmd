@@ -83,7 +83,7 @@ Then read the [user guide](USER_GUIDE.md) before the first real session.
 
 If you use RStone in your research, please cite it:
 
-> Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. <https://github.com/ArmandoFalcucci/RStone>
+> Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. Zenodo. <https://doi.org/10.5281/zenodo.25384281>
 
 ```bibtex
 @software{falcucci_rstone_2026,
@@ -91,9 +91,13 @@ If you use RStone in your research, please cite it:
   title   = {{RStone}: recording and first analysis of lithic attributes},
   version = {2.0},
   year    = {2026},
+  publisher = {Zenodo},
+  doi     = {10.5281/zenodo.25384281},
   url     = {https://github.com/ArmandoFalcucci/RStone}
 }
 ```
+
+That DOI is for version 2.0, the version to name when you report what you used. To refer to RStone in general, use [10.5281/zenodo.25384280](https://doi.org/10.5281/zenodo.25384280), which stands for all versions and always leads to the latest.
 
 ## Credits
 
