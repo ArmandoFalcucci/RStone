@@ -22,7 +22,7 @@ authors:
     # orcid: "https://orcid.org/0000-0000-0000-0000"
     # affiliation: "University"
 license: MIT
-repository-code: "https://github.com/ArmandoFalcucci/RStoneCollector"
+repository-code: "https://github.com/ArmandoFalcucci/RStone"
 version: "2.0"
 date-released: "2026-12-18"
 keywords:

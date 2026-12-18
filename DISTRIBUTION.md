@@ -9,7 +9,7 @@ You need R 4.2 or later (RStudio recommended), [Git](https://git-scm.com/downloa
 1. Get the code. In a terminal, or the Terminal tab in RStudio:
 
    ```bash
-   git clone https://github.com/ArmandoFalcucci/RStoneCollector.git MyProject
+   git clone https://github.com/ArmandoFalcucci/RStone.git MyProject
    cd MyProject
    ```
 
@@ -64,7 +64,7 @@ These stay on your computer and are never committed:
 To take a newer version of RStone without touching your data, add the RStone repository once as `upstream`, then merge from it whenever you want to update:
 
 ```bash
-git remote add upstream https://github.com/ArmandoFalcucci/RStoneCollector.git   # once
+git remote add upstream https://github.com/ArmandoFalcucci/RStone.git   # once
 
 git fetch upstream
 git merge upstream/main
@@ -83,7 +83,7 @@ Don't record on two computers at once into the same file through Git or a synced
 Clone RStone again into a new folder and point it at a new repository:
 
 ```bash
-git clone https://github.com/ArmandoFalcucci/RStoneCollector.git SiteX-2024
+git clone https://github.com/ArmandoFalcucci/RStone.git SiteX-2024
 cd SiteX-2024
 git remote set-url origin https://github.com/YOU/SiteX-2024.git
 git push -u origin main

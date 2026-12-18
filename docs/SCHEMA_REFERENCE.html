@@ -150,7 +150,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/ArmandoFalcucci/RStoneCollector"> <i class="bi bi-github" role="img" aria-label="RStone on GitHub">
+    <a class="nav-link" href="https://github.com/ArmandoFalcucci/RStone"> <i class="bi bi-github" role="img" aria-label="RStone on GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -748,7 +748,7 @@ OTH,Other,Any other material. Describe it in the next question.</code></pre>
 </section>
 <section id="14-a-complete-example-the-default-schema" class="level1">
 <h1>14. A complete example: the default schema</h1>
-<p><a href="https://github.com/ArmandoFalcucci/RStoneCollector/blob/main/schemas/default.cfg"><code>schemas/default.cfg</code></a> records the attributes most lithic studies have in common, and between them its 32 questions use every kind of setting. Comments in the file say what each part shows. A complete flake gets 21 questions, a core 16.</p>
+<p><a href="https://github.com/ArmandoFalcucci/RStone/blob/main/schemas/default.cfg"><code>schemas/default.cfg</code></a> records the attributes most lithic studies have in common, and between them its 32 questions use every kind of setting. Comments in the file say what each part shows. A complete flake gets 21 questions, a core 16.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -815,7 +815,7 @@ OTH,Other,Any other material. Describe it in the next question.</code></pre>
 </tr>
 </tbody>
 </table>
-<p>The menu files are in <a href="https://github.com/ArmandoFalcucci/RStoneCollector/tree/main/schemas/menus/default"><code>schemas/menus/default/</code></a> and the figure is <a href="https://github.com/ArmandoFalcucci/RStoneCollector/blob/main/schemas/figures/TERMINATION.svg"><code>schemas/figures/TERMINATION.svg</code></a>. The definitions are short working definitions in common use. Replace them with your project’s own criteria.</p>
+<p>The menu files are in <a href="https://github.com/ArmandoFalcucci/RStone/tree/main/schemas/menus/default"><code>schemas/menus/default/</code></a> and the figure is <a href="https://github.com/ArmandoFalcucci/RStone/blob/main/schemas/figures/TERMINATION.svg"><code>schemas/figures/TERMINATION.svg</code></a>. The definitions are short working definitions in common use. Replace them with your project’s own criteria.</p>
 <p>Two settings aren’t used, because a plain menu reads better here: <code>TYPE=BOOLEAN</code> (see <a href="#4-field-types">§4</a>) and a menu option in double quotes (see <a href="#5-menus-codes-labels-and-definitions">§5</a>).</p>
 <p>To adapt the schema, save a copy under your project’s name first (<code>schemas/mysite.cfg</code>), with its menu files in their own folder (<code>schemas/menus/mysite/</code>), and change the copy. The example data in <code>examples/example-data.csv</code> follow <code>default.cfg</code> as it’s distributed. They’re opened from the welcome dialog: see the <a href="./USER_GUIDE.html#the-example-project">user guide</a>.</p>
 </section>
@@ -886,7 +886,7 @@ OTH,Other,Any other material. Describe it in the next question.</code></pre>
 </table>
 <p>A question named like an ID (<code>id</code>, <code>specimen_id</code>, <code>catalogue_no</code>, <code>find_number</code>…) becomes the record ID. Otherwise an <code>ID</code> field is added first.</p>
 <p>Anything that can’t be converted is listed in the import notes rather than lost silently: <code>select_multiple</code> becomes text, while calculations, repeats, notes, device metadata and more complex expressions are skipped. One difference to remember: in ODK a <code>!=</code> condition is true when the other question is empty, but in RStone it isn’t (see <a href="#7-conditions-when-a-question-is-asked">§7</a>).</p>
-<p>An example form is in <a href="https://github.com/ArmandoFalcucci/RStoneCollector/blob/main/examples/lithic-form-xlsform-example.xlsx"><code>examples/lithic-form-xlsform-example.xlsx</code></a>.</p>
+<p>An example form is in <a href="https://github.com/ArmandoFalcucci/RStone/blob/main/examples/lithic-form-xlsform-example.xlsx"><code>examples/lithic-form-xlsform-example.xlsx</code></a>.</p>
 </section>
 <section id="16-compatibility-with-e5" class="level1">
 <h1>16. Compatibility with E5</h1>
@@ -1090,7 +1090,7 @@ OTH,Other,Any other material. Describe it in the next question.</code></pre>
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/armandofalcucci\.github\.io\/RStoneCollector\/");
+        var filterRegex = new RegExp("https:\/\/armandofalcucci\.github\.io\/RStone\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

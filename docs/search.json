@@ -88,7 +88,7 @@
     "href": "index.html#cite-rstone",
     "title": "RStone",
     "section": "Cite RStone",
-    "text": "Cite RStone\nIf you use RStone in your research, please cite it:\n\nFalcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. https://github.com/ArmandoFalcucci/RStoneCollector\n\n@software{falcucci_rstone_2026,\n  author  = {Falcucci, Armando},\n  title   = {{RStone}: recording and first analysis of lithic attributes},\n  version = {2.0},\n  year    = {2026},\n  url     = {https://github.com/ArmandoFalcucci/RStoneCollector}\n}"
+    "text": "Cite RStone\nIf you use RStone in your research, please cite it:\n\nFalcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. https://github.com/ArmandoFalcucci/RStone\n\n@software{falcucci_rstone_2026,\n  author  = {Falcucci, Armando},\n  title   = {{RStone}: recording and first analysis of lithic attributes},\n  version = {2.0},\n  year    = {2026},\n  url     = {https://github.com/ArmandoFalcucci/RStone}\n}"
   },
   {
     "objectID": "index.html#credits",

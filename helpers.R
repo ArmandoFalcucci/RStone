@@ -1206,7 +1206,7 @@ get_cfg_field_block <- function(cfg_text, field_name) {
 # ===== citation =====
 # How to cite RStone. The same text is in CITATION.cff, the README, the
 # Export & Git tab, and every report, script, codebook and data package.
-RSTONE_REPO <- "https://github.com/ArmandoFalcucci/RStoneCollector"
+RSTONE_REPO <- "https://github.com/ArmandoFalcucci/RStone"
 .rstone_version <- function(v = NULL) {
   if (!is.null(v) && length(v) && !is.na(v[1]) && nzchar(v[1])) return(v[1])
   if (exists("RSTONE_VERSION")) get("RSTONE_VERSION") else ""

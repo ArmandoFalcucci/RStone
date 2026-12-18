@@ -150,7 +150,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/ArmandoFalcucci/RStoneCollector"> <i class="bi bi-github" role="img" aria-label="RStone on GitHub">
+    <a class="nav-link" href="https://github.com/ArmandoFalcucci/RStone"> <i class="bi bi-github" role="img" aria-label="RStone on GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -312,7 +312,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="the-example-project" class="level2">
 <h2 class="anchored" data-anchor-id="the-example-project">The example project</h2>
 <p>To try RStone before setting up a project, choose <strong>Open the example project</strong> in the welcome dialog. It opens 60 made-up pieces (flakes, blades, bladelets, cores, tools and debris) recorded with <code>default.cfg</code>, so every part of the app has something to show. Look at the charts in <strong>Explore &amp; check</strong>, open a record from <strong>Data quality</strong>, or record a few pieces yourself to get a feel for the keyboard.</p>
-<p>The example works on a copy, <code>data/example-data.csv</code>, and keeps its own audit log, <code>data/example-audit.log</code>. The original in <code>examples/</code> stays as it is, and nothing you do in the example reaches your own data or your project’s <code>audit.log</code>. To start the example afresh, or to clear it away once you have your own project, delete the files in <code>data/</code> whose names start with <code>example-</code>. When you’re ready to record for real, go to <strong>Settings → Run welcome setup</strong> and start your own project. <a href="https://github.com/ArmandoFalcucci/RStoneCollector/blob/main/examples/README.md">examples/README.md</a> lists what the example data contain.</p>
+<p>The example works on a copy, <code>data/example-data.csv</code>, and keeps its own audit log, <code>data/example-audit.log</code>. The original in <code>examples/</code> stays as it is, and nothing you do in the example reaches your own data or your project’s <code>audit.log</code>. To start the example afresh, or to clear it away once you have your own project, delete the files in <code>data/</code> whose names start with <code>example-</code>. When you’re ready to record for real, go to <strong>Settings → Run welcome setup</strong> and start your own project. <a href="https://github.com/ArmandoFalcucci/RStone/blob/main/examples/README.md">examples/README.md</a> lists what the example data contain.</p>
 <p>If the schema has a mistake that would stop questions from working (a condition naming a field that doesn’t exist, a menu file that’s missing, and so on), a dialog lists it as soon as the project opens. See <a href="./SCHEMA_REFERENCE.html#17-checking-a-schema-errors-and-warnings">Checking a schema</a>.</p>
 </section>
 </section>
@@ -895,7 +895,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/armandofalcucci\.github\.io\/RStoneCollector\/");
+        var filterRegex = new RegExp("https:\/\/armandofalcucci\.github\.io\/RStone\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

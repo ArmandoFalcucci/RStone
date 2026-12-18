@@ -1,1 +1,1 @@
-Sitemap: https://armandofalcucci.github.io/RStoneCollector/sitemap.xml
+Sitemap: https://armandofalcucci.github.io/RStone/sitemap.xml

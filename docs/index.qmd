@@ -83,7 +83,7 @@ Then read the [user guide](USER_GUIDE.md) before the first real session.
 
 If you use RStone in your research, please cite it:
 
-> Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. <https://github.com/ArmandoFalcucci/RStoneCollector>
+> Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. <https://github.com/ArmandoFalcucci/RStone>
 
 ```bibtex
 @software{falcucci_rstone_2026,
@@ -91,7 +91,7 @@ If you use RStone in your research, please cite it:
   title   = {{RStone}: recording and first analysis of lithic attributes},
   version = {2.0},
   year    = {2026},
-  url     = {https://github.com/ArmandoFalcucci/RStoneCollector}
+  url     = {https://github.com/ArmandoFalcucci/RStone}
 }
 ```
 

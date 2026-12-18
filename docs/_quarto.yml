@@ -12,8 +12,8 @@ project:
 
 website:
   title: "RStone"
-  site-url: "https://armandofalcucci.github.io/RStoneCollector/"
-  repo-url: "https://github.com/ArmandoFalcucci/RStoneCollector"
+  site-url: "https://armandofalcucci.github.io/RStone/"
+  repo-url: "https://github.com/ArmandoFalcucci/RStone"
   search: true
   favicon: images/rstone-mark.svg
   navbar:
@@ -28,7 +28,7 @@ website:
         text: Schema reference
     right:
       - icon: github
-        href: "https://github.com/ArmandoFalcucci/RStoneCollector"
+        href: "https://github.com/ArmandoFalcucci/RStone"
         aria-label: RStone on GitHub
   page-footer:
     left: "RStone 2.0 · MIT licence"

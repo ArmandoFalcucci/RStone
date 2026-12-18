@@ -1,6 +1,6 @@
 -- Links from these pages to files elsewhere in the repository (../examples/,
 -- ../schemas/ and so on) point to GitHub, where they can be read.
-local repo = "https://github.com/ArmandoFalcucci/RStoneCollector/"
+local repo = "https://github.com/ArmandoFalcucci/RStone/"
 function Link(el)
   local t = el.target
   if t:match("^%.%./") then

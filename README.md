@@ -2,6 +2,8 @@
 
 RStone records lithic attributes piece by piece, and lets you analyse them as the data come in: you can check, chart and test the assemblage at the end of every session, not only once recording is over. It is written in R, runs on your own computer, and every chart, table and test it shows comes with the R code that reproduces it. RStone is being tested on real assemblages, so things may still change.
 
+**Documentation:** [armandofalcucci.github.io/RStone](https://armandofalcucci.github.io/RStone/), with the user guide and the schema reference.
+
 ![The data entry screen](docs/images/data-entry.png)
 
 **Recording.** The app asks one question at a time and skips the ones that don't apply to the piece in hand, so there are no platform questions for a chip, for example. Most answers take a single key press. Everything entered so far for the piece is listed beside the question, and any answer can be clicked and changed. Records are saved to a plain CSV file (with a JSON copy) in the project folder, which you can back up, open anywhere and keep under Git.
@@ -35,7 +37,7 @@ To look around before setting up a project of your own, choose **Open the exampl
 
 ## Documentation
 
-The documentation is also a small website: open `docs/index.html` in your browser, or click **User guide** in the app's sidebar. To put it online, turn on GitHub Pages for the repository (Settings → Pages → Deploy from a branch → `main`, folder `/docs`). The website is built with [Quarto](https://quarto.org) from the same `.md` files GitHub shows; after editing them, run `quarto render docs` to update it.
+The documentation is online at [armandofalcucci.github.io/RStone](https://armandofalcucci.github.io/RStone/). The same website comes with the app: open `docs/index.html` in your browser, or click **User guide** in the app's sidebar, which works offline. It is built with [Quarto](https://quarto.org) from the same `.md` files GitHub shows; after editing them, run `quarto render docs` to update it.
 
 - [User guide](docs/USER_GUIDE.md): recording, editing, checking and exploring data, settings, exports, team rules, backups and troubleshooting. Read it before the first session.
 - [Schema reference](docs/SCHEMA_REFERENCE.md): everything a schema can contain, for whoever designs the questions. [`schemas/default.cfg`](schemas/default.cfg) uses every setting, and [section 14](docs/SCHEMA_REFERENCE.md#14-a-complete-example-the-default-schema) walks through it.
@@ -112,7 +114,7 @@ The tests cover schema parsing and checking, conditions and validation, saving, 
 
 If you use RStone in your research, please cite it:
 
-> Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. https://github.com/ArmandoFalcucci/RStoneCollector
+> Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. https://github.com/ArmandoFalcucci/RStone
 
 ```bibtex
 @software{falcucci_rstone_2026,
@@ -120,7 +122,7 @@ If you use RStone in your research, please cite it:
   title   = {{RStone}: recording and first analysis of lithic attributes},
   version = {2.0},
   year    = {2026},
-  url     = {https://github.com/ArmandoFalcucci/RStoneCollector}
+  url     = {https://github.com/ArmandoFalcucci/RStone}
 }
 ```
 
