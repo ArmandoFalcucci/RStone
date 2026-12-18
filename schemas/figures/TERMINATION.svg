@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="Helvetica, Arial, sans-serif">
+  <title>Flake termination types in longitudinal section</title>
+  <rect width="640" height="300" rx="10" fill="#ffffff"/>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a3a3a"/>
+    </marker>
+  </defs>
+  <g fill="#e8e3d8" stroke="#2b2b2b" stroke-width="2" stroke-linejoin="round">
+    <!-- Feather: the faces meet at a thin, sharp edge -->
+    <path transform="translate(20,0)" d="M40,40 L70,40 C82,50 82,72 72,90 C69,140 64,200 57,252 C51,200 43,130 40,40 Z"/>
+    <!-- Hinge: the fracture rolls towards the dorsal face, rounded end -->
+    <path transform="translate(180,0)" d="M40,40 L70,40 C82,50 82,72 72,90 C70,140 70,178 66,198 C62,218 54,231 46,230 C39,229 37,220 40,211 L40,40 Z"/>
+    <!-- Step: the fracture stops abruptly, squared end -->
+    <path transform="translate(340,0)" d="M40,40 L70,40 C82,50 82,72 72,90 C70,140 70,180 70,210 L56,211 L48,208 L40,210 Z"/>
+    <!-- Plunging: the fracture curves into the core and takes part of its base -->
+    <path transform="translate(490,0)" d="M40,40 L70,40 C82,50 82,72 72,90 C70,145 72,180 84,200 C92,212 100,218 110,220 L106,242 C86,250 56,246 46,230 C40,218 40,202 40,186 L40,40 Z"/>
+  </g>
+  <!-- the blow, on each platform -->
+  <g stroke="#3a3a3a" stroke-width="1.6" marker-end="url(#tip)">
+    <line x1="84" y1="12" x2="84" y2="34"/>
+    <line x1="244" y1="12" x2="244" y2="34"/>
+    <line x1="404" y1="12" x2="404" y2="34"/>
+    <line x1="554" y1="12" x2="554" y2="34"/>
+  </g>
+  <g fill="#555" font-size="11">
+    <text x="44" y="150" text-anchor="middle" transform="rotate(-90 44 150)">dorsal</text>
+    <text x="114" y="150" text-anchor="middle" transform="rotate(90 114 150)">ventral</text>
+  </g>
+  <g fill="#1f1f1f" font-size="16" font-weight="600" text-anchor="middle">
+    <text x="78" y="285">Feather</text>
+    <text x="238" y="285">Hinge</text>
+    <text x="398" y="285">Step</text>
+    <text x="560" y="285">Plunging</text>
+  </g>
+</svg>

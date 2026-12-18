@@ -1,5 +1,5 @@
 # ============================================================
-#  RStone  -  Lithic Analysis Data Entry  (modular build, v6)
+#  RStone  -  lithic data entry
 #  Run from this folder with:  shiny::runApp()
 # ============================================================
 
@@ -7,7 +7,7 @@ suppressPackageStartupMessages({
   library(shiny)
   library(shinydashboard)
   library(shinyjs)
-  library(shinyWidgets)        # NEW in v6: pickerInput for multi-select filters
+  library(shinyWidgets)        # pickerInput for multi-select filters
   library(DT)
   library(ggplot2)
   library(dplyr)
@@ -18,18 +18,23 @@ suppressPackageStartupMessages({
   library(rlang)
   library(scales)
 })
+# The Schema file tab uses the Ace editor (line numbers, colours, find) when
+# shinyAce is installed, and a plain text box otherwise.
+HAS_ACE <- requireNamespace("shinyAce", quietly = TRUE)
 
 source("helpers.R",                  local = TRUE)
-source("stats_helpers.R",            local = TRUE)
-source("modules/filter_module.R",    local = TRUE)   # NEW
-source("modules/script_export.R",    local = TRUE)   # NEW
+source("modules/filter_module.R",    local = TRUE)
+source("modules/analysis_code.R",    local = TRUE)
 source("modules/ui_panels.R",        local = TRUE)
 source("modules/server_wizard.R",    local = TRUE)
 source("modules/server_view.R",      local = TRUE)
 source("modules/server_reports.R",   local = TRUE)
-source("modules/server_builder.R",   local = TRUE)   # NEW
+source("modules/server_builder.R",   local = TRUE)
 source("modules/server_schema.R",    local = TRUE)
 source("modules/server_meta.R",      local = TRUE)
+source("modules/codebook.R",         local = TRUE)
+source("modules/import_data.R",      local = TRUE)
+source("modules/xlsform.R",          local = TRUE)
 
 options(shiny.sanitize.errors = FALSE)
 
@@ -39,394 +44,101 @@ SCHEMAS_DIR <- "schemas"
 DATA_DIR    <- "data"
 DEFAULT_SCHEMA <- file.path(SCHEMAS_DIR, "default.cfg")
 for (d in c(SCHEMAS_DIR, DATA_DIR, "log", "backups",
-            file.path(DATA_DIR, "images"))) {        # NEW: images/
+            file.path(DATA_DIR, "images"))) {        # images/
   if (!dir.exists(d)) dir.create(d, recursive = TRUE)
 }
 log_info("RStone starting")
 
-# ── CSS ──────────────────────────────────────────────────────
-APP_CSS <- "
-  .content-wrapper, .right-side { background:#eef2f7 !important; }
-  .box { border-radius:8px !important; box-shadow:0 2px 8px rgba(0,0,0,.08) !important; }
-  .main-header .logo { font-weight:700; font-family:'Helvetica Neue',sans-serif; }
+# ── CSS / JS ─────────────────────────────────────────────────
+# Styles and browser behaviour live in www/rstone.css and www/rstone.js
+# (Shiny serves the www/ folder automatically). Fonts are bundled in
+# www/fonts so the app looks the same offline.
+RSTONE_VERSION <- "2.0"
+# Register www/ under its own prefix so the styles and scripts load however
+# the app is started (runApp(), the RStudio button, or source("app.R")).
+addResourcePath("rstone-static", normalizePath("www"))
 
-  .wiz-card { background:white; border-radius:12px; padding:32px 40px;
-              box-shadow:0 4px 20px rgba(0,0,0,.08); max-width:760px; margin:0 auto; }
-  .wiz-bar  { background:#dde4ec; height:6px; border-radius:3px;
-              overflow:hidden; margin-bottom:20px; }
-  .wiz-fill { background:linear-gradient(90deg,#3c8dbc,#367fa9);
-              height:100%; transition:width .35s ease; }
-  .wiz-step { font-size:11px; color:#78909c; text-transform:uppercase;
-              letter-spacing:1.5px; font-weight:700; margin-bottom:6px; }
-  .wiz-section { font-size:13px; color:#3c8dbc; font-weight:700;
-                 background:#e3f2fd; padding:6px 10px; border-radius:4px;
-                 margin-bottom:10px; display:inline-block; }
-  .wiz-q    { font-size:24px; color:#367fa9; font-weight:600;
-              margin-bottom:16px; line-height:1.3; }
-  .wiz-hint { font-size:12px; color:#78909c; margin-top:4px;
-              font-style:italic; }
-  .wiz-input .form-control { font-size:18px !important; padding:12px 14px !important;
-                              height:auto !important; }
-  .wiz-input .selectize-input { font-size:16px !important; padding:11px 14px !important;
-                                 min-height:auto !important; }
-  .wiz-input .selectize-dropdown { font-size:15px !important; }
-  .wiz-nav { margin-top:28px; display:flex; justify-content:space-between;
-             align-items:center; gap:12px; }
-  .wiz-btn { padding:11px 28px !important; font-size:14px !important;
-             border-radius:6px !important; font-weight:600 !important;
-             border:none !important; cursor:pointer; }
-  .btn-back { background:#cfd8dc !important; color:#37474f !important; }
-  .btn-skip { background:#fff8e1 !important; color:#f57f17 !important;
-              border:1px solid #ffd54f !important; }
-  .btn-next { background:#3c8dbc !important; color:white !important; }
-
-  .summary-card { background:white; border-radius:8px; padding:14px 16px;
-                  box-shadow:0 2px 8px rgba(0,0,0,.06); }
-  .summary-title { font-size:11px; color:#78909c; text-transform:uppercase;
-                   letter-spacing:1px; font-weight:700; margin-bottom:10px;
-                   padding-bottom:8px; border-bottom:2px solid #e0e0e0; }
-  .summary-row { padding:5px 0; border-bottom:1px solid #f0f0f0;
-                 font-size:12px; display:flex; justify-content:space-between;
-                 gap:8px; }
-  .summary-row.live { background:#fff8e1; border-radius:4px; padding:5px 8px; }
-  .summary-key { color:#546e7a; font-weight:500; }
-  .summary-val { color:#367fa9; font-weight:600; max-width:55%;
-                 text-align:right; word-break:break-word; }
-  .summary-empty { color:#90a4ae; font-style:italic; font-size:12px; }
-
-  .alert-float { position:fixed; top:18px; right:18px; z-index:9999;
-                 min-width:300px; border-radius:8px; padding:13px 20px;
-                 box-shadow:0 6px 20px rgba(0,0,0,.18); font-weight:500; }
-
-  .cond-row { background:#f5f7fa; border-radius:6px; padding:10px 12px;
-              margin-bottom:8px; border-left:3px solid #78909c; }
-
-  /* Builder row hover effect */
-  .builder-row:hover { box-shadow:0 2px 8px rgba(0,0,0,.12) !important; }
-
-  /* Option-button group (alternative to dropdown) */
-  .wiz-buttons { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));
-                 gap:10px; }
-  .wiz-opt-btn { padding:14px 12px; font-size:14px; font-weight:600;
-                 background:#f5f7fa; color:#1a237e;
-                 border:2px solid #cfd8dc; border-radius:8px;
-                 cursor:pointer; transition:background .15s, border-color .15s, transform .15s;
-                 text-align:center;
-                 white-space:normal; line-height:1.25; word-wrap:break-word;
-                 min-height:48px; display:flex; align-items:center; justify-content:center; }
-  .wiz-opt-btn:hover { background:#e3f2fd; border-color:#3c8dbc;
-                        transform:translateY(-1px);
-                        box-shadow:0 2px 6px rgba(0,0,0,.08); }
-  .wiz-opt-btn:focus { outline:none; border-color:#3c8dbc;
-                        box-shadow:0 0 0 3px rgba(60,141,188,.25); }
-  .wiz-opt-btn.selected { background:#3c8dbc; color:white;
-                           border-color:#3c8dbc; }
-  .wiz-opt-btn.selected:hover { background:#357ca5; }
-
-  /* ===== Dark theme overrides (applied when body.dark) ===== */
-  body.dark .content-wrapper, body.dark .right-side { background:#1a2230 !important; }
-  body.dark .box { background:#263244 !important; color:#e0e6ed !important;
-                   border-top-color:#1565c0 !important;
-                   box-shadow:0 2px 8px rgba(0,0,0,.5) !important; }
-  body.dark .box-header { color:#e0e6ed !important; }
-  body.dark .box-title { color:#e0e6ed !important; }
-  body.dark p, body.dark label, body.dark h1, body.dark h2,
-  body.dark h3, body.dark h4, body.dark h5 { color:#e0e6ed !important; }
-  body.dark .small-box, body.dark .info-box { background:#263244 !important;
-                                              color:#e0e6ed !important; }
-  body.dark .form-control, body.dark .selectize-input,
-  body.dark .selectize-dropdown { background:#1a2230 !important;
-                                  color:#e0e6ed !important;
-                                  border-color:#3c4858 !important; }
-  body.dark .selectize-dropdown .option { color:#e0e6ed !important; }
-  body.dark .selectize-dropdown .active { background:#1565c0 !important; }
-  body.dark .wiz-card { background:#263244 !important; color:#e0e6ed !important;
-                        box-shadow:0 4px 20px rgba(0,0,0,.4) !important; }
-  body.dark .wiz-q { color:#90caf9 !important; }
-  body.dark .wiz-step, body.dark .wiz-hint { color:#90a4ae !important; }
-  body.dark .wiz-bar { background:#3c4858 !important; }
-  body.dark .summary-card { background:#263244 !important; color:#e0e6ed !important; }
-  body.dark .summary-title { color:#90a4ae !important;
-                              border-bottom-color:#3c4858 !important; }
-  body.dark .summary-key { color:#b0bec5 !important; }
-  body.dark .summary-val { color:#90caf9 !important; }
-  body.dark .summary-row { border-bottom-color:#3c4858 !important; }
-  body.dark .summary-row.live { background:#3a3015 !important; }
-  body.dark .cond-row { background:#1a2230 !important;
-                         border-left-color:#1565c0 !important; }
-  body.dark .builder-row { background:#263244 !important; color:#e0e6ed !important; }
-  body.dark .wiz-opt-btn { background:#1a2230 !important;
-                            color:#e0e6ed !important;
-                            border-color:#3c4858 !important; }
-  body.dark .wiz-opt-btn:hover { background:#263244 !important;
-                                  border-color:#1565c0 !important; }
-  body.dark .wiz-opt-btn.selected { background:#1565c0 !important;
-                                     color:white !important;
-                                     border-color:#1565c0 !important; }
-  body.dark table.dataTable, body.dark .dataTables_wrapper {
-    color:#e0e6ed !important; }
-  body.dark table.dataTable tbody tr { background:#263244 !important;
-                                        color:#e0e6ed !important; }
-  body.dark table.dataTable tbody tr.selected { background:#1565c0 !important; }
-  body.dark .modal-content { background:#263244 !important; color:#e0e6ed !important; }
-  body.dark pre { background:#1a2230 !important; color:#e0e6ed !important;
-                  border-color:#3c4858 !important; }
-  body.dark a { color:#90caf9 !important; }
-"
-
-# ── JS: unified pick/advance + keyboard nav (race-free) ──────
-APP_JS <- "
-$(function() {
-  Shiny.addCustomMessageHandler('rstone_set_theme', function(theme) {
-    if (theme === 'dark') document.body.classList.add('dark');
-    else document.body.classList.remove('dark');
-  });
-
-  var _justRendered = false;
-  var _selectizeBoundCard = null;
-
-  function $card() { return $('.wiz-card:visible').first(); }
-
-  function getDomVal() {
-    var $c = $card(); if (!$c.length) return null;
-    var $hid = $c.find('input[type=hidden]#wiz_input').first();
-    if ($hid.length) return $hid.val();
-    var $sel = $c.find('select.selectized').first();
-    if ($sel.length && $sel[0].selectize) return $sel[0].selectize.getValue();
-    var $i = $c.find('input[type=text], input[type=number], textarea').first();
-    if ($i.length) return $i.val();
-    return null;
-  }
-
-  function pushLive() {
-    var v = getDomVal();
-    Shiny.setInputValue('wiz_live', { v: (v == null ? '' : v), t: Date.now() },
-                        { priority: 'event' });
-  }
-
-  function commitAndAdvance(value) {
-    Shiny.setInputValue('wiz_pick',
-                        { v: (value == null ? '' : value), t: Date.now() },
-                        { priority: 'event' });
-  }
-  function commitBack() {
-    Shiny.setInputValue('wiz_back', { t: Date.now() }, { priority: 'event' });
-  }
-  function commitSkip() {
-    Shiny.setInputValue('wiz_skip', { t: Date.now() }, { priority: 'event' });
-  }
-
-  function focusCurrent() {
-    var $c = $card(); if (!$c.length) return;
-    var $btnSel = $c.find('.wiz-opt-btn.selected').first();
-    var $btnFirst = $c.find('.wiz-opt-btn').first();
-    if ($btnSel.length) { try { $btnSel[0].focus({preventScroll:true}); } catch (e) {} return; }
-    if ($btnFirst.length) { try { $btnFirst[0].focus({preventScroll:true}); } catch (e) {} return; }
-    var sel = $c.find('select.selectized')[0];
-    if (sel && sel.selectize) {
-      try { sel.selectize.focus(); sel.selectize.open(); } catch (e) {}
-      return;
-    }
-    var $i = $c.find('input, textarea').first();
-    if ($i.length) {
-      var el = $i[0];
-      try {
-        el.focus({preventScroll:true});
-        if (el.select && el.type !== 'number') el.select();
-        else if (el.setSelectionRange)
-          try { el.setSelectionRange(0, (el.value || '').length); } catch (e) {}
-      } catch (e) {}
-    }
-  }
-
-  function bindSelectize() {
-    var $c = $card(); if (!$c.length) return;
-    var card = $c[0];
-    if (_selectizeBoundCard === card) return;
-    _selectizeBoundCard = card;
-    var $sel = $c.find('select.selectized').first();
-    if (!$sel.length || !$sel[0].selectize) return;
-    var sz = $sel[0].selectize;
-    sz.off('item_add');
-    sz.on('item_add', function(value) {
-      if (_justRendered) return;
-      if (!value || value === '') return;
-      try { sz.close(); sz.blur(); } catch (e) {}
-      pushLive();
-      commitAndAdvance(value);
-    });
-  }
-
-  $(document).on('shiny:value', function(e) {
-    if (e.name === 'wizard_ui') {
-      _justRendered = true;
-      _selectizeBoundCard = null;
-      setTimeout(function() {
-        bindSelectize();
-        focusCurrent();
-        pushLive();
-        setTimeout(function() { _justRendered = false; }, 80);
-      }, 60);
-    }
-  });
-
-  $(document).on('input', '.wiz-input input, .wiz-input textarea', function() {
-    pushLive();
-  });
-
-  $(document).on('click', '.wiz-opt-btn', function(e) {
-    e.preventDefault();
-    if (_justRendered) return;
-    var $b = $(this);
-    var v  = $b.attr('data-value');
-    $b.closest('.wiz-buttons').find('.wiz-opt-btn').removeClass('selected');
-    $b.addClass('selected');
-    $b.closest('.wiz-buttons').find('input[type=hidden]#wiz_input').val(v);
-    pushLive();
-    commitAndAdvance(v);
-  });
-
-  $(document).on('keydown', '.wiz-opt-btn', function(e) {
-    var $btns = $(this).closest('.wiz-buttons').find('.wiz-opt-btn');
-    var idx = $btns.index(this);
-    var next = null;
-
-    if (e.key === 'ArrowRight') {
-      next = $btns.eq((idx + 1) % $btns.length);
-    } else if (e.key === 'ArrowLeft') {
-      next = $btns.eq((idx - 1 + $btns.length) % $btns.length);
-    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      var myRect = this.getBoundingClientRect();
-      var myCenterX = myRect.left + myRect.width / 2;
-      var myCenterY = myRect.top + myRect.height / 2;
-      var best = null, bestScore = Infinity;
-      $btns.each(function() {
-        if (this === e.target) return;
-        var r = this.getBoundingClientRect();
-        var cx = r.left + r.width / 2;
-        var cy = r.top + r.height / 2;
-        var dy = cy - myCenterY;
-        if (e.key === 'ArrowDown' && dy <= 5) return;
-        if (e.key === 'ArrowUp'   && dy >= -5) return;
-        var score = Math.abs(dy) * 1.2 + Math.abs(cx - myCenterX);
-        if (score < bestScore) { bestScore = score; best = this; }
-      });
-      if (best) next = $(best);
-    } else if (e.key === 'Enter' && e.shiftKey) {
-      e.preventDefault();
-      commitBack();
-      return;
-    } else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      $(this).trigger('click');
-      return;
-    } else if (e.key === 'Escape') {
-      e.preventDefault();
-      commitSkip();
-      return;
-    }
-    if (next && next.length) {
-      e.preventDefault();
-      try { next[0].focus({preventScroll:true}); } catch (err) {}
-    }
-  });
-
-  $(document).on('keydown', '.wiz-input input[type=text], .wiz-input input[type=number], .wiz-input textarea', function(e) {
-    var isTextarea = this.tagName.toLowerCase() === 'textarea';
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      commitAndAdvance(this.value);
-    } else if (e.key === 'Enter' && e.shiftKey && !isTextarea) {
-      e.preventDefault();
-      commitBack();
-    } else if (e.key === 'Escape' && !isTextarea) {
-      e.preventDefault();
-      commitSkip();
-    }
-  });
-
-  $(document).on('click', '#btn_next', function(e) {
-    e.preventDefault();
-    commitAndAdvance(getDomVal());
-  });
-  $(document).on('click', '#btn_back', function(e) {
-    e.preventDefault();
-    commitBack();
-  });
-  $(document).on('click', '#btn_skip', function(e) {
-    e.preventDefault();
-    commitSkip();
-  });
-
-  $(document).on('keydown', function(e) {
-    var $t = $(e.target);
-    var inField = $t.is('input, textarea, select') ||
-                  $t.hasClass('wiz-opt-btn');
-    if (e.key === 'Enter' && e.shiftKey && !inField) {
-      e.preventDefault();
-      commitBack();
-      return;
-    }
-    if ((e.ctrlKey || e.metaKey) && (e.key === 'd' || e.key === 'D')) {
-      if (inField) return;
-      e.preventDefault();
-      Shiny.setInputValue('wiz_dup_last', Date.now(), { priority: 'event' });
-    }
-  });
-});
-"
+# Figures shown with questions (FIGURE=) live in the schema folder.
+addResourcePath("rstone-schemas", normalizePath(SCHEMAS_DIR))
 
 # Serve files in assets/ to the browser at /assets/...
 if (dir.exists("assets")) addResourcePath("assets", "assets")
+# The documentation website (docs/index.html), opened from the sidebar.
+if (file.exists(file.path("docs", "index.html"))) addResourcePath("rstone-docs", normalizePath("docs"))
 
-# Build the header title: prefer assets/logo.svg, then .png, then .jpg
-app_title <- local({
-  logo_tag <- NULL
-  for (ext in c("svg","png","jpg","jpeg")) {
-    p <- file.path("assets", paste0("logo.", ext))
-    if (file.exists(p)) {
-      logo_tag <- tags$img(src = paste0("assets/", basename(p)),
-                            style = "height:28px;margin-right:8px;vertical-align:middle;")
-      break
-    }
-  }
-  if (is.null(logo_tag)) logo_tag <- icon("hammer")
-  tags$span(logo_tag, "RStone")
-})
+# The RStone logo (www/rstone-logo.svg) and its small version for the header
+# (www/rstone-mark.svg), put in the page so they take the accent colour.
+rs_svg_inline <- function(file, class) {
+  s <- paste(readLines(file, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  s <- sub("<title>[^<]*</title>\n?", "", s)
+  s <- sub(' role="img" aria-label="RStone"', "", s, fixed = TRUE)
+  HTML(sub("<svg ", sprintf('<svg class="%s" aria-hidden="true" ', class), s, fixed = TRUE))
+}
+RS_MARK <- rs_svg_inline(file.path("www", "rstone-mark.svg"), "rs-mark")
+RS_LOGO <- rs_svg_inline(file.path("www", "rstone-logo.svg"), "rs-logo")
 
-# ── UI ───────────────────────────────────────────────────────
+KEY_HELP <- div(id = "rs_help", class = "rs-overlay", `aria-hidden` = "true",
+  div(class = "rs-help", role = "dialog", `aria-label` = "Keyboard shortcuts",
+    h3("Keyboard shortcuts"),
+    tags$table(tags$tbody(
+      tags$tr(tags$td(span(class = "kc", "Enter")), tags$td("Next question (in notes: Enter too, Shift+Enter for a new line). On a list with nothing chosen yet, Enter takes the first option, unless switched off in Settings \u2192 Data entry")),
+      tags$tr(tags$td(span(class = "kc", "Shift"), span(class = "kc", "Enter")), tags$td("Back one question, also with a dropdown list open")),
+      tags$tr(tags$td(span(class = "kc", "Esc")), tags$td("Skip (questions that aren't required); close a figure or a dialog. In a dropdown, the first Esc closes the list")),
+      tags$tr(tags$td(span(class = "kc", "1"), "\u2013", span(class = "kc", "9"), span(class = "kc", "0"), span(class = "kc", "a"), "\u2026"),
+              tags$td("Choose the option with that key")),
+      tags$tr(tags$td(span(class = "kc", "\u2190"), span(class = "kc", "\u2192"), span(class = "kc", "\u2191"), span(class = "kc", "\u2193")),
+              tags$td("Move between options")),
+      tags$tr(tags$td(span(class = "kc", "Ctrl"), span(class = "kc", "D")), tags$td("Start a new record from the last one (next ID)")),
+      tags$tr(tags$td(span(class = "kc", "?")), tags$td("Show or hide this list")))),
+    div(class = "rs-help-foot",
+        "To change an answer you've already given, click it in ",
+        tags$em("This record"), ". Press ", span(class = "kc", "Esc"), " to close."),
+    div(style = "text-align:right;margin-top:10px;",
+        tags$button(type = "button", class = "btn rs-btn rs-close-help", "Close"))))
+
 ui <- dashboardPage(
   skin = "blue",
+  title = "RStone",
   dashboardHeader(
-    title = app_title,
-    tags$li(class = "dropdown", style = "padding:8px 15px;color:white;font-size:13px;",
-            textOutput("header_info", inline = TRUE))
+    title = uiOutput("app_brand", inline = TRUE),
+    titleWidth = 230,
+    tags$li(class = "dropdown", uiOutput("header_info", inline = TRUE))
   ),
   dashboardSidebar(
+    width = 230,
     sidebarMenu(id = "tabs",
-      menuItem("Data Entry",   tabName = "entry",    icon = icon("edit")),
-      menuItem("View Records", tabName = "view",     icon = icon("table")),
-      menuItem("Explore & Check", tabName = "reports",  icon = icon("chart-bar")),
-      menuItem("Schema",       tabName = "schema",   icon = icon("sliders-h")),
-      menuItem("Settings",     tabName = "settings", icon = icon("cog")),
-      menuItem("Export & Git", tabName = "export",   icon = icon("cloud-upload-alt"))
+      menuItem("Data entry",   tabName = "entry",    icon = icon("pen-to-square")),
+      menuItem("View records", tabName = "view",     icon = icon("table")),
+      menuItem("Explore & check", tabName = "reports",  icon = icon("chart-bar")),
+      menuItem("Schema",       tabName = "schema",   icon = icon("sliders")),
+      menuItem("Settings",     tabName = "settings", icon = icon("gear")),
+      menuItem("Export & Git", tabName = "export",   icon = icon("cloud-arrow-up"))
     ),
-    tags$hr(style = "border-color:#3c4858;"),
-    div(style = "padding:6px 15px;",
-        actionButton("btn_new_record", "New Record (n)", icon = icon("plus"),
-                     style = "width:100%;background:#2e7d32;color:white;border:none;margin-bottom:6px;"),
-        actionButton("btn_edit_last",  "Edit Last", icon = icon("undo"),
-                     style = "width:100%;background:#e65100;color:white;border:none;margin-bottom:6px;"),
-        tags$small(style = "color:#90a4ae;",
-                   "Shortcuts: Enter=Next (Shift+Enter=newline in notes / Back elsewhere), Esc=Skip, Ctrl+D=duplicate last"))
+    div(class = "rs-side-actions",
+        actionButton("btn_new_record", "New record", icon = icon("plus"), class = "rs-primary"),
+        actionButton("btn_edit_last",  "Edit last record", icon = icon("pen"))),
+    div(class = "rs-side-note",
+        tags$a(class = "rs-open-help", href = "#", icon("keyboard"), " Keyboard shortcuts"),
+        span(" (press ", span(class = "kc", "?"), ")")),
+    if (file.exists(file.path("docs", "index.html")))
+      div(class = "rs-side-note",
+          tags$a(href = "rstone-docs/index.html", target = "_blank", rel = "noopener",
+                 icon("book-open"), " User guide"),
+          span(" and ", tags$a(href = "rstone-docs/SCHEMA_REFERENCE.html", target = "_blank", rel = "noopener", "schema reference")))
   ),
   dashboardBody(
     useShinyjs(),
-    tags$head(tags$style(HTML(APP_CSS)), tags$script(HTML(APP_JS))),
+    tags$head(
+      tags$meta(name = "viewport", content = "width=device-width, initial-scale=1"),
+      tags$link(rel = "stylesheet", href = paste0("rstone-static/rstone.css?v=", RSTONE_VERSION)),
+      tags$link(rel = "icon", type = "image/svg+xml", href = "rstone-static/rstone-mark.svg"),
+      tags$script(src = paste0("rstone-static/rstone.js?v=", RSTONE_VERSION))),
+    tags$script(HTML("document.body.classList.add('rs-keyhints','rs-size-m');")),
     div(id = "notif_ok",  class = "alert alert-success alert-float", style = "display:none;",
-        textOutput("notif_ok_txt")),
+        role = "status", textOutput("notif_ok_txt")),
     div(id = "notif_err", class = "alert alert-danger alert-float",  style = "display:none;",
-        textOutput("notif_err_txt")),
+        role = "alert", textOutput("notif_err_txt")),
+    KEY_HELP,
     tabItems(
       tabItem(tabName = "entry",    wizard_ui()),
       tabItem(tabName = "view",     view_ui()),
@@ -453,7 +165,9 @@ server <- function(input, output, session) {
     schema_status = "",
     setup_done    = FALSE,
     live_field    = NULL, live_value = "",
-    captured_plots = normalize_captured(load_captured())  # NEW: normalize on load
+    captured_plots = normalize_captured(load_captured()),  # normalize on load
+    save_status   = NULL,       # list(ok, time) of the last save attempt
+    logo_version  = 0
   )
 
   shared <- new.env(parent = emptyenv())
@@ -472,37 +186,128 @@ server <- function(input, output, session) {
   shared$notify_ok  <- notify_ok
   shared$notify_err <- notify_err
 
-  output$notif_ok_txt  <- renderText(rv$notif_ok)
-  output$notif_err_txt <- renderText(rv$notif_err)
-  output$header_info <- renderText({
-    if (is.null(rv$config)) return("")
-    sprintf("%s \u00b7 %d records%s",
-            rv$config$site_name %||% "RStone",
-            nrow(rv$data),
-            if (nzchar(rv$config$analyst %||% ""))
-              paste0(" \u00b7 ", rv$config$analyst) else "")
+  # ----- the single, safe path for changing the data file -----
+  # Every add / edit / delete / mass-edit calls this with a function that
+  # transforms the CURRENT file contents (re-read from disk under the lock).
+  # This stops two browser tabs, two RStone windows, or two people on a
+  # shared drive from silently undoing each other's work.
+  shared$file_sig <- ""
+  data_path <- function() isolate(rv$config$database_file %||% rv$schema$suggested_db)
+  data_cols <- function() isolate(c("DATEOFDATAENTRY", rv$schema$fields))
+  shared$data_path <- data_path
+  shared$apply_change <- function(change) {
+    path <- data_path()
+    res  <- modify_data_file(path, data_cols(), change)
+    if (!is.null(res$data)) {
+      rv$data <- res$data
+      shared$file_sig <- data_file_signature(path)
+    }
+    if (isTRUE(res$ok) && nzchar(res$msg %||% "")) notify_err(res$msg)  # JSON-only warning
+    if (!isTRUE(res$ok)) {
+      log_warn(paste("Change not saved:", res$msg))
+      session$sendCustomMessage("rstone_error_sound", list())
+    }
+    rv$save_status <- list(ok = isTRUE(res$ok), time = Sys.time())
+    res
+  }
+
+  # Pick up changes written by another tab/window/user so this tab never
+  # shows (or lets you act on) an out-of-date copy for long.
+  observe({
+    invalidateLater(3000)
+    cfg <- rv$config; sch <- rv$schema
+    if (is.null(cfg) || is.null(sch)) return()
+    path <- cfg$database_file %||% sch$suggested_db
+    sig <- data_file_signature(path)
+    if (identical(sig, shared$file_sig)) return()
+    df <- tryCatch(read_data_file(path, c("DATEOFDATAENTRY", sch$fields)),
+                   error = function(e) NULL)
+    if (is.null(df)) return()
+    shared$file_sig <- sig
+    if (!identical(df, isolate(rv$data))) {
+      rv$data <- df
+      log_info(sprintf("%s changed on disk - reloaded (%d records).", path, nrow(df)))
+    }
   })
 
+  output$notif_ok_txt  <- renderText(rv$notif_ok)
+  output$notif_err_txt <- renderText(rv$notif_err)
+  output$header_info <- renderUI({
+    if (is.null(rv$config)) return(NULL)
+    st <- rv$save_status
+    chip <- if (is.null(st)) span(class = "rs-chip idle", icon("circle-check"), "No changes yet")
+            else if (isTRUE(st$ok)) span(class = "rs-chip ok", icon("circle-check"),
+                                         paste("Saved", format(st$time, "%H:%M")))
+            else span(class = "rs-chip bad", icon("triangle-exclamation"), "Last save failed")
+    div(class = "rs-status",
+        span(class = "rs-hide-narrow", strong(rv$config$site_name %||% "RStone")),
+        span(class = "rs-hide-narrow", sprintf("%d record%s", nrow(rv$data), if (nrow(rv$data) == 1) "" else "s")),
+        if (nzchar(rv$config$analyst %||% ""))
+          span(class = "rs-hide-narrow", icon("user"), " ", rv$config$analyst),
+        chip)
+  })
+
+  # Header brand: project logo from assets/logo.* if present, else the mark.
+  output$app_brand <- renderUI({
+    rv$logo_version
+    logo <- NULL
+    for (ext in c("svg", "png", "jpg", "jpeg")) {
+      pth <- file.path("assets", paste0("logo.", ext))
+      if (file.exists(pth)) { logo <- pth; break }
+    }
+    span(class = "rs-brand",
+         if (!is.null(logo))
+           tags$img(src = sprintf("assets/%s?v=%s", basename(logo),
+                                  as.numeric(file.mtime(logo))), alt = "")
+         else RS_MARK,
+         "RStone")
+  })
+
+  # Send the appearance settings to the browser (CSS variables + classes).
+  apply_appearance <- function(cfg) {
+    cfg <- cfg %||% list()
+    a <- lapply(setNames(names(APPEARANCE_DEFAULTS), names(APPEARANCE_DEFAULTS)),
+                function(k) appearance_value(cfg, k))
+    a$palette <- accent_palette(a$accent)
+    session$sendCustomMessage("rstone_appearance", a)
+  }
+  shared$apply_appearance <- apply_appearance
+
   # ----- config & schema bootstrap -----
-  show_welcome <- function() {
+  # cfg: the current settings when the dialog is run again from Settings, so
+  # clicking Start straight away keeps the same site, data file and schema.
+  show_welcome <- function(cfg = NULL) {
     showModal(modalDialog(
-      title = tags$span(icon("hammer"), " Welcome to RStone"),
+      title = tags$span(class = "rs-welcome-title", RS_LOGO, "Welcome to RStone"),
+      p(class = "rs-welcome-lead", "RStone records lithic attributes piece by piece and lets you analyse them as you go: data checks, charts, tests and reports, each with the R code that reproduces it.",
+        if (file.exists(file.path("docs", "index.html")))
+          tags$a(href = "rstone-docs/index.html", target = "_blank", rel = "noopener", "Read the user guide.")),
       p("Set up your project. You can change everything later in Settings."),
+      if (!is.null(cfg)) p(class = "rs-setting-note",
+        "Start replaces this computer's settings, including appearance and table layout. ",
+        "Cancel leaves them as they are. Your data isn't touched."),
       textInput("setup_site", "Site / project name:",
-                value = "",
+                value = cfg$site_name %||% "",
                 placeholder = "e.g. Ksar Akil, Fumane Cave..."),
       textInput("setup_analyst", "Analyst name (for audit log):",
-                value = "",
+                value = cfg$analyst %||% "",
                 placeholder = "Your name"),
       textInput("setup_db", "Data file (CSV path):",
-                value = file.path(DATA_DIR, "data.csv")),
+                value = cfg$database_file %||% file.path(DATA_DIR, "data.csv")),
       selectInput("setup_schema", "Variable schema (.cfg):",
                   choices = list_schemas(SCHEMAS_DIR) %||%
                               setNames(DEFAULT_SCHEMA, basename(DEFAULT_SCHEMA)),
-                  selected = DEFAULT_SCHEMA),
+                  selected = cfg$schema_file %||% DEFAULT_SCHEMA),
       tags$small(
         "Start with the generic ", code("default.cfg"),
-        " and adapt it in the Schema tab, or upload your own."),
+        " and adapt it in the Schema tab, or upload your own. ",
+        "Coming from E5, E4 or a spreadsheet? Start with your own ", code(".cfg"),
+        " (upload it in Settings), then bring your records in with Settings \u2192 Bring in existing data."),
+      div(class = "rs-welcome-example",
+        p(strong("Just looking?"), " Open the example project: 60 made-up stone tools recorded with ",
+          code("default.cfg"), ", so every part of the app has something to show. ",
+          "It opens a copy, ", code("data/example-data.csv"), ", and doesn't touch your own data."),
+        actionButton("setup_example", "Open the example project", icon = icon("box-open"))),
       footer = tagList(modalButton("Cancel"),
                        actionButton("setup_save", "Start", icon = icon("play"),
                                     class = "btn-primary")),
@@ -510,36 +315,88 @@ server <- function(input, output, session) {
     ))
   }
 
-  apply_config <- function(cfg) {
+  # Problems found in a schema as it is loaded: errors in a dialog (they break
+  # data entry), warnings (probable typos) as a notification.
+  announce_schema_problems <- function(sch, sf, missing_from = NULL) {
+    e <- sch$problems$errors; w <- sch$problems$warnings
+    if (!length(e) && !length(w) && is.null(missing_from)) return(invisible())
+    if (!length(e) && is.null(missing_from)) {
+      notify_err(sprintf("Check the schema %s: %s", basename(sf), paste(w, collapse = " ")))
+      return(invisible())
+    }
+    showModal(modalDialog(
+      title = "Check the schema before recording",
+      if (!is.null(missing_from))
+        p(class = "rs-err-text", sprintf(paste0(
+          "The schema file %s wasn't found, so %s is open instead. Records you save now ",
+          "follow this schema. Put the file back, or pick the right one in Settings, Active schema."),
+          missing_from, basename(sf))),
+      if (length(e)) tagList(
+        p(sprintf("%s has %s that will stop some questions from working:", basename(sf),
+                  if (length(e) == 1) "a problem" else paste(length(e), "problems"))),
+        tags$ul(lapply(e, function(x) tags$li(class = "rs-err-text", x)))),
+      if (length(w)) tagList(p("Please also check:"), tags$ul(lapply(w, tags$li))),
+      if (length(e)) p(class = "rs-setting-note",
+                       "Fix them in the Schema tab: edit the text, then Validate and Apply & save."),
+      footer = tagList(modalButton("OK"),
+                       actionButton("btn_goto_schema", "Open the Schema tab", class = "rs-primary")),
+      easyClose = TRUE, size = "l"))
+  }
+  observeEvent(input$btn_goto_schema, {
+    removeModal()
+    shinydashboard::updateTabItems(session, "tabs", "schema")
+  })
+
+  apply_config <- function(cfg, announce = TRUE) {
     rv$config <- cfg
+    session$userData$audit_file <- audit_file_for(cfg$database_file)
     sf <- cfg$schema_file %||% DEFAULT_SCHEMA
-    if (!file.exists(sf)) sf <- DEFAULT_SCHEMA
+    missing_from <- NULL
+    if (!file.exists(sf)) { missing_from <- sf; sf <- DEFAULT_SCHEMA }
     sch <- tryCatch(build_schema(sf, SCHEMAS_DIR),
                     error = function(e) {
                       notify_err(paste("Schema:", e$message)); NULL
                     })
     if (is.null(sch)) return(invisible())
+    if (announce || !is.null(missing_from)) announce_schema_problems(sch, sf, missing_from)
+    # Tag written into each record's SCHEMAVERSION column; a resolved copy of
+    # the schema is kept in schemas/history/ for every tag ever used.
+    sch$version_tag <- archive_schema(sch, sf) %||% schema_version_tag(sch)
+    sch$schema_file <- sf
     rv$schema <- sch
     cfg$schema_file <- sf
     rv$config <- cfg
-    rv$data <- load_data_for(cfg$database_file %||% sch$suggested_db,
-                              c("DATEOFDATAENTRY", sch$fields))
+    db_path <- cfg$database_file %||% sch$suggested_db
+    loaded <- load_data_for(db_path, c("DATEOFDATAENTRY", sch$fields))
+    rv$data <- loaded
+    shared$file_sig <- data_file_signature(db_path)
+    if (!is.null(attr(loaded, "load_error"))) {
+      msg <- sprintf("Could not read the data file %s: %s.", db_path, attr(loaded, "load_error"))
+      log_warn(msg)
+      showModal(modalDialog(
+        title = "The data file can't be read",
+        p(class = "rs-err-text", msg),
+        p("RStone won't write to the file until it can be read, so nothing in it is lost. ",
+          "After fixing it, reload this page."),
+        footer = modalButton("OK"), easyClose = TRUE))
+    }
+    rv$fill <- NULL
     rv$entries <- list()
     rv$step <- 1L
     rv$confirmed <- character()
     rv$setup_done <- TRUE
-    updateTextAreaInput(session, "schema_text",
-                        value = paste(readLines(sf, warn = FALSE), collapse = "\n"))
-    session$sendCustomMessage("rstone_set_theme", cfg$theme %||% "light")
+    set_schema_text(session, paste(readLines(sf, warn = FALSE), collapse = "\n"))
+    apply_appearance(cfg)
     log_info(sprintf("Loaded schema '%s' (%d fields), data file '%s' (%d rows)",
                      sf, length(sch$fields),
-                     cfg$database_file %||% sch$suggested_db, nrow(rv$data)))
+                     db_path, nrow(loaded)))
   }
 
-  shared$reload_schema <- function() {
+  shared$reload_schema <- function(announce = TRUE) {
     cfg <- isolate(rv$config)
-    apply_config(cfg)
+    apply_config(cfg, announce)
   }
+  shared$reload_schema_with <- function(cfg) apply_config(cfg)
 
   observeEvent(input$setup_save, {
     site <- trimws(input$setup_site %||% "")
@@ -548,24 +405,47 @@ server <- function(input, output, session) {
       site_name     = site,
       analyst       = trimws(input$setup_analyst %||% ""),
       schema_file   = input$setup_schema %||% DEFAULT_SCHEMA,
-      database_file = trimws(input$setup_db %||% file.path(DATA_DIR, paste0(site, ".csv")))
+      database_file = trimws(input$setup_db %||% "")
     )
+    if (!nzchar(cfg$database_file)) cfg$database_file <- file.path(DATA_DIR, paste0(site, ".csv"))
     save_config(cfg, CONFIG_FILE)
     apply_config(cfg)
     removeModal()
     notify_ok(paste("Welcome,", site, "ready."))
   })
 
-  observeEvent(input$btn_reset_config, {
-    if (file.exists(CONFIG_FILE)) file.remove(CONFIG_FILE)
-    show_welcome()
+  # The example project: a copy of examples/example-data.csv, opened with
+  # default.cfg. An existing copy is reopened as it is, so changes made while
+  # trying the app are kept. Delete data/example-data.csv to start it afresh.
+  observeEvent(input$setup_example, {
+    src  <- file.path("examples", "example-data.csv")
+    dest <- EXAMPLE_DATA_FILE
+    if (!file.exists(dest)) {
+      if (!file.exists(src)) {
+        notify_err("The example data file examples/example-data.csv is missing. Download RStone again to get it.")
+        return()
+      }
+      if (!isTRUE(file.copy(src, dest))) { notify_err(paste("Could not copy the example data to", dest)); return() }
+    }
+    cfg <- list(site_name = "Example site", analyst = trimws(input$setup_analyst %||% ""),
+                schema_file = DEFAULT_SCHEMA, database_file = dest)
+    save_config(cfg, CONFIG_FILE)
+    apply_config(cfg)
+    removeModal()
+    notify_ok(paste("The example project is open: Explore & check has charts and a data quality check to look at.",
+                    "To start your own project, use Settings, Run welcome setup."))
   })
+
+  # The settings are replaced only when the user clicks Start (setup_save
+  # writes a fresh config); Cancel leaves everything as it was.
+  observeEvent(input$btn_reset_config, show_welcome(isolate(rv$config)))
+  observeEvent(input$btn_open_welcome, show_welcome(isolate(rv$config)))
 
   session$onFlushed(function() {
     setup_wizard_server(input, output, session, rv, shared)
     setup_view_server(input, output, session, rv, shared)
     setup_reports_server(input, output, session, rv, shared)
-    setup_builder_server(input, output, session, rv, shared)   # NEW
+    setup_builder_server(input, output, session, rv, shared)
     setup_schema_server(input, output, session, rv, shared)
     setup_meta_server(input, output, session, rv, shared)
     cfg <- load_config(CONFIG_FILE)

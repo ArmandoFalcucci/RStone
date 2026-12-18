@@ -1,28 +1,7 @@
-# Branding assets
+# Project logo
 
-Drop a file here to replace the default hammer icon in the app header.
+The app header shows a small stone mark next to the name RStone. To show your own logo instead, upload it in Settings → Appearance, or put a file called `logo.svg`, `logo.png` or `logo.jpg` in this folder and reload the app.
 
-## Logo
+The logo is shown 28 pixels high (and at most 120 pixels wide), so a simple, square-ish image works best. An SVG stays sharp at any size; with `fill="currentColor"` it also takes the header's text colour in light and dark mode. If there is more than one logo file here, the SVG is used first, then the PNG.
 
-Place ONE of the following files in this folder:
-
-- `logo.svg` — vector format, scales perfectly, best for any size. Recommended.
-- `logo.png` — raster format, transparent background recommended.
-- `logo.jpg` — raster, opaque background.
-
-Resolution: anything up to ~40x40 pixels of effective display area. Larger files work but will be scaled down. The header reserves about 32 pixels of vertical space.
-
-SVG is preferred because it stays sharp at any DPI and adapts to both light and dark mode if you use `currentColor` for fills.
-
-If you provide both `logo.svg` and `logo.png`, the SVG wins.
-
-If no logo file is found, the default hammer icon is shown.
-
-## Sizing tips
-
-- For PNG/JPG: export at 64x64 with the actual logo content centered in a 48x48 area. The browser will scale to fit.
-- For SVG: set `viewBox="0 0 40 40"` or similar. Use `fill="currentColor"` if you want it to inherit the header text color.
-
-## Reload
-
-Changes to files in this folder are picked up the next time you launch the app (`shiny::runApp()`).
+**Remove logo** in Settings deletes the file again.

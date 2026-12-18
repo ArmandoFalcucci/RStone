@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>RStone user guide – RStone</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./images/rstone-mark.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-60641e44696b023c9a2edc0cfd52adaa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/rstone-mark.svg" alt="RStone logo" class="navbar-logo light-content">
+    <img src="./images/rstone-mark.svg" alt="RStone logo" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">RStone</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./USER_GUIDE.html" aria-current="page"> 
+<span class="menu-text">User guide</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./SCHEMA_REFERENCE.html"> 
+<span class="menu-text">Schema reference</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/ArmandoFalcucci/RStoneCollector"> <i class="bi bi-github" role="img" aria-label="RStone on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#1-install-and-start" id="toc-1-install-and-start" class="nav-link active" data-scroll-target="#1-install-and-start">1. Install and start</a>
+  <ul class="collapse">
+  <li><a href="#what-you-need" id="toc-what-you-need" class="nav-link" data-scroll-target="#what-you-need">What you need</a></li>
+  <li><a href="#install-once-per-computer" id="toc-install-once-per-computer" class="nav-link" data-scroll-target="#install-once-per-computer">Install, once per computer</a></li>
+  <li><a href="#start-a-session" id="toc-start-a-session" class="nav-link" data-scroll-target="#start-a-session">Start a session</a></li>
+  <li><a href="#the-first-launch" id="toc-the-first-launch" class="nav-link" data-scroll-target="#the-first-launch">The first launch</a></li>
+  <li><a href="#the-example-project" id="toc-the-example-project" class="nav-link" data-scroll-target="#the-example-project">The example project</a></li>
+  </ul></li>
+  <li><a href="#2-the-data-entry-screen" id="toc-2-the-data-entry-screen" class="nav-link" data-scroll-target="#2-the-data-entry-screen">2. The data entry screen</a></li>
+  <li><a href="#3-recording" id="toc-3-recording" class="nav-link" data-scroll-target="#3-recording">3. Recording</a>
+  <ul class="collapse">
+  <li><a href="#answering" id="toc-answering" class="nav-link" data-scroll-target="#answering">Answering</a></li>
+  <li><a href="#moving-around" id="toc-moving-around" class="nav-link" data-scroll-target="#moving-around">Moving around</a></li>
+  <li><a href="#red-errors-and-yellow-warnings" id="toc-red-errors-and-yellow-warnings" class="nav-link" data-scroll-target="#red-errors-and-yellow-warnings">Red errors and yellow warnings</a></li>
+  <li><a href="#ids" id="toc-ids" class="nav-link" data-scroll-target="#ids">IDs</a></li>
+  <li><a href="#carried-values" id="toc-carried-values" class="nav-link" data-scroll-target="#carried-values">Carried values</a></li>
+  <li><a href="#saving" id="toc-saving" class="nav-link" data-scroll-target="#saving">Saving</a></li>
+  <li><a href="#starting-from-an-existing-record" id="toc-starting-from-an-existing-record" class="nav-link" data-scroll-target="#starting-from-an-existing-record">Starting from an existing record</a></li>
+  <li><a href="#tablet-mode" id="toc-tablet-mode" class="nav-link" data-scroll-target="#tablet-mode">Tablet mode</a></li>
+  </ul></li>
+  <li><a href="#4-fixing-and-managing-records" id="toc-4-fixing-and-managing-records" class="nav-link" data-scroll-target="#4-fixing-and-managing-records">4. Fixing and managing records</a>
+  <ul class="collapse">
+  <li><a href="#editing" id="toc-editing" class="nav-link" data-scroll-target="#editing">Editing</a></li>
+  <li><a href="#view-records" id="toc-view-records" class="nav-link" data-scroll-target="#view-records">View records</a></li>
+  </ul></li>
+  <li><a href="#5-checking-and-exploring-your-data" id="toc-5-checking-and-exploring-your-data" class="nav-link" data-scroll-target="#5-checking-and-exploring-your-data">5. Checking and exploring your data</a>
+  <ul class="collapse">
+  <li><a href="#charts-tests-and-r-code" id="toc-charts-tests-and-r-code" class="nav-link" data-scroll-target="#charts-tests-and-r-code">Charts, tests and R code</a></li>
+  <li><a href="#the-quarto-report" id="toc-the-quarto-report" class="nav-link" data-scroll-target="#the-quarto-report">The Quarto report</a></li>
+  </ul></li>
+  <li><a href="#6-settings" id="toc-6-settings" class="nav-link" data-scroll-target="#6-settings">6. Settings</a>
+  <ul class="collapse">
+  <li><a href="#appearance" id="toc-appearance" class="nav-link" data-scroll-target="#appearance">Appearance</a></li>
+  <li><a href="#data-entry" id="toc-data-entry" class="nav-link" data-scroll-target="#data-entry">Data entry</a></li>
+  <li><a href="#site-and-data-file" id="toc-site-and-data-file" class="nav-link" data-scroll-target="#site-and-data-file">Site and data file</a></li>
+  <li><a href="#schema-file" id="toc-schema-file" class="nav-link" data-scroll-target="#schema-file">Schema file</a></li>
+  <li><a href="#bring-in-existing-data" id="toc-bring-in-existing-data" class="nav-link" data-scroll-target="#bring-in-existing-data">Bring in existing data</a></li>
+  <li><a href="#audit-log" id="toc-audit-log" class="nav-link" data-scroll-target="#audit-log">Audit log</a></li>
+  </ul></li>
+  <li><a href="#7-exporting-and-sharing" id="toc-7-exporting-and-sharing" class="nav-link" data-scroll-target="#7-exporting-and-sharing">7. Exporting and sharing</a></li>
+  <li><a href="#8-working-as-a-team" id="toc-8-working-as-a-team" class="nav-link" data-scroll-target="#8-working-as-a-team">8. Working as a team</a>
+  <ul class="collapse">
+  <li><a href="#several-people-on-one-dataset" id="toc-several-people-on-one-dataset" class="nav-link" data-scroll-target="#several-people-on-one-dataset">Several people on one dataset</a></li>
+  <li><a href="#training-a-new-analyst" id="toc-training-a-new-analyst" class="nav-link" data-scroll-target="#training-a-new-analyst">Training a new analyst</a></li>
+  </ul></li>
+  <li><a href="#9-where-your-data-lives-and-how-its-protected" id="toc-9-where-your-data-lives-and-how-its-protected" class="nav-link" data-scroll-target="#9-where-your-data-lives-and-how-its-protected">9. Where your data lives and how it’s protected</a>
+  <ul class="collapse">
+  <li><a href="#what-happens-on-every-save" id="toc-what-happens-on-every-save" class="nav-link" data-scroll-target="#what-happens-on-every-save">What happens on every save</a></li>
+  <li><a href="#recovering-a-mistake" id="toc-recovering-a-mistake" class="nav-link" data-scroll-target="#recovering-a-mistake">Recovering a mistake</a></li>
+  </ul></li>
+  <li><a href="#10-troubleshooting" id="toc-10-troubleshooting" class="nav-link" data-scroll-target="#10-troubleshooting">10. Troubleshooting</a></li>
+  <li><a href="#11-keyboard-shortcuts" id="toc-11-keyboard-shortcuts" class="nav-link" data-scroll-target="#11-keyboard-shortcuts">11. Keyboard shortcuts</a></li>
+  <li><a href="#12-glossary" id="toc-12-glossary" class="nav-link" data-scroll-target="#12-glossary">12. Glossary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">RStone user guide</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>How to record lithic data with RStone, check it and take a first look at it as it comes in, from installing the app to publishing the dataset. Read it once before your first session. The team rules in <a href="#8-working-as-a-team">section 8</a> are what keep everyone’s data consistent.</p>
+<ul>
+<li>Analysts recording data: sections 1–4 and 10–11.</li>
+<li>Project leads: everything, plus the <a href="./SCHEMA_REFERENCE.html">schema reference</a>.</li>
+</ul>
+<p>Contents:</p>
+<ol type="1">
+<li><a href="#1-install-and-start">Install and start</a></li>
+<li><a href="#2-the-data-entry-screen">The data entry screen</a></li>
+<li><a href="#3-recording">Recording</a></li>
+<li><a href="#4-fixing-and-managing-records">Fixing and managing records</a></li>
+<li><a href="#5-checking-and-exploring-your-data">Checking and exploring your data</a></li>
+<li><a href="#6-settings">Settings</a></li>
+<li><a href="#7-exporting-and-sharing">Exporting and sharing</a></li>
+<li><a href="#8-working-as-a-team">Working as a team</a></li>
+<li><a href="#9-where-your-data-lives-and-how-its-protected">Where your data lives and how it’s protected</a></li>
+<li><a href="#10-troubleshooting">Troubleshooting</a></li>
+<li><a href="#11-keyboard-shortcuts">Keyboard shortcuts</a></li>
+<li><a href="#12-glossary">Glossary</a></li>
+</ol>
+<section id="1-install-and-start" class="level1">
+<h1>1. Install and start</h1>
+<section id="what-you-need" class="level2">
+<h2 class="anchored" data-anchor-id="what-you-need">What you need</h2>
+<ul>
+<li>R 4.2 or later, and RStudio (recommended): <a href="https://posit.co/download/rstudio-desktop/" class="uri">https://posit.co/download/rstudio-desktop/</a></li>
+<li>A current web browser: Chrome, Edge, Firefox or Safari.</li>
+<li>Git, only if you’ll push data to GitHub from the app: <a href="https://git-scm.com/downloads" class="uri">https://git-scm.com/downloads</a></li>
+<li>Quarto, only to render the Quarto report from the Report builder. It comes with RStudio, so there’s nothing extra to install.</li>
+</ul>
+<p>RStone runs entirely on your computer. It doesn’t need an internet connection once installed.</p>
+</section>
+<section id="install-once-per-computer" class="level2">
+<h2 class="anchored" data-anchor-id="install-once-per-computer">Install, once per computer</h2>
+<ol type="1">
+<li><p>Put the RStone folder where you keep project files. The folder is the project: the app, your schema and your data all live in it.</p></li>
+<li><p>Double-click <code>RStone.Rproj</code> in the folder, or in RStudio choose <strong>File → Open Project…</strong> and pick it. RStudio then works from the RStone folder, which is where RStone looks for its settings, schema and data. Then run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"install.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This installs the R packages RStone needs and lists each one as <code>[ok]</code>.</p></li>
+</ol>
+</section>
+<section id="start-a-session" class="level2">
+<h2 class="anchored" data-anchor-id="start-a-session">Start a session</h2>
+<p>Open <code>RStone.Rproj</code>, then run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If R was working from another folder, RStone can’t find its files: open <code>RStone.Rproj</code> again, or run <code>setwd()</code> with the path of the RStone folder first.</p>
+<p>RStone opens in an RStudio window or the Viewer pane, depending on your RStudio settings. For more room, click <strong>Open in Browser</strong> at the top of it.</p>
+<p>To stop, close the browser tab and press the red <strong>Stop</strong> button in RStudio. There’s nothing to save on exit: every record is written to disk the moment it’s completed.</p>
+</section>
+<section id="the-first-launch" class="level2">
+<h2 class="anchored" data-anchor-id="the-first-launch">The first launch</h2>
+<p>A welcome dialog asks for:</p>
+<ul>
+<li><strong>Site / project name</strong>, shown in the header.</li>
+<li><strong>Analyst name</strong>, written next to every change in the audit log. Use your real name, the same way every time.</li>
+<li><strong>Data file</strong>, the CSV your records go into. The suggested <code>data/data.csv</code> is fine; a name after your site, such as <code>data/abri-sud.csv</code>, helps when you keep several projects.</li>
+<li><strong>Variable schema</strong>, the list of questions. Start with <code>default.cfg</code> or the schema your project lead gives you.</li>
+</ul>
+<p>You can change all of these later in <strong>Settings</strong>. If you close the dialog with <em>Cancel</em>, Data entry has an <strong>Open the welcome dialog</strong> button to bring it back.</p>
+</section>
+<section id="the-example-project" class="level2">
+<h2 class="anchored" data-anchor-id="the-example-project">The example project</h2>
+<p>To try RStone before setting up a project, choose <strong>Open the example project</strong> in the welcome dialog. It opens 60 made-up pieces (flakes, blades, bladelets, cores, tools and debris) recorded with <code>default.cfg</code>, so every part of the app has something to show. Look at the charts in <strong>Explore &amp; check</strong>, open a record from <strong>Data quality</strong>, or record a few pieces yourself to get a feel for the keyboard.</p>
+<p>The example works on a copy, <code>data/example-data.csv</code>, and keeps its own audit log, <code>data/example-audit.log</code>. The original in <code>examples/</code> stays as it is, and nothing you do in the example reaches your own data or your project’s <code>audit.log</code>. To start the example afresh, or to clear it away once you have your own project, delete the files in <code>data/</code> whose names start with <code>example-</code>. When you’re ready to record for real, go to <strong>Settings → Run welcome setup</strong> and start your own project. <a href="https://github.com/ArmandoFalcucci/RStoneCollector/blob/main/examples/README.md">examples/README.md</a> lists what the example data contain.</p>
+<p>If the schema has a mistake that would stop questions from working (a condition naming a field that doesn’t exist, a menu file that’s missing, and so on), a dialog lists it as soon as the project opens. See <a href="./SCHEMA_REFERENCE.html#17-checking-a-schema-errors-and-warnings">Checking a schema</a>.</p>
+</section>
+</section>
+<section id="2-the-data-entry-screen" class="level1">
+<h1>2. The data entry screen</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/data-entry.png" class="img-fluid figure-img"></p>
+<figcaption>Data entry screen</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>The question</strong> (centre): one question at a time, with its answer box or buttons. A short help sentence may appear under the question, and <strong>Required</strong> marks questions that can’t be skipped.</li>
+<li><strong>The section strip</strong> (above the question): one segment per section. Filled segments are done (click one to go back to it), the labelled segment is where you are, and hatched segments don’t apply to this record.</li>
+<li><strong>This record</strong> (right): every answer you’ve given so far, with the record’s ID in its title. On a long record the list scrolls by itself so the answer you just gave, marked with a bar on the left, or the one you’re typing, is always in view. You can still scroll up to look at earlier answers. Click any answer to change it.</li>
+<li><strong>Last saved:</strong> the record you just saved, with <strong>Edit</strong> and <strong>New from this</strong>.</li>
+<li><strong>Today:</strong> records entered today, in this session, and your typical time per record.</li>
+<li><strong>The header:</strong> site, record count, analyst, and the time of the last save. If a save failed, the header says <em>Last save failed</em>.</li>
+</ul>
+</section>
+<section id="3-recording" class="level1">
+<h1>3. Recording</h1>
+<section id="answering" class="level2">
+<h2 class="anchored" data-anchor-id="answering">Answering</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question type</th>
+<th>How to answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Menu (buttons)</td>
+<td>Press the key shown on the button (<code>1</code>–<code>9</code>, <code>0</code>, then <code>a</code>, <code>b</code>, …) or click it. The answer is saved and the next question appears. Arrow keys move between buttons; Enter picks the highlighted one. When nothing is chosen yet, the first button is highlighted, so Enter picks it, unless Settings → Data entry says Enter does nothing (see below).</td>
+</tr>
+<tr class="even">
+<td>Menu (dropdown)</td>
+<td>Start typing to filter the list, then press Enter to pick the highlighted option, or use the arrow keys. Enter with nothing typed keeps the current answer; with no answer yet it picks the first option, unless Settings → Data entry says Enter does nothing. Esc closes the list (and clears what you typed); a second Esc skips the question.</td>
+</tr>
+<tr class="odd">
+<td>Text</td>
+<td>Type, then press Enter.</td>
+</tr>
+<tr class="even">
+<td>Number</td>
+<td>Type the value, then press Enter. <code>12.5</code> and <code>12,5</code> are both fine and are stored as <code>12.5</code>. A mouse-wheel scroll can’t change the number.</td>
+</tr>
+<tr class="odd">
+<td>Notes</td>
+<td>Type; Shift+Enter starts a new line, Enter moves on.</td>
+</tr>
+<tr class="even">
+<td>Image</td>
+<td>Click <strong>Choose image…</strong>. The file is copied to <code>data/images/</code> and named after the record ID. You can also type a path.</td>
+</tr>
+</tbody>
+</table>
+<p>When a menu option has a definition, it appears under the buttons as you move between them. Read it when you’re unsure; it’s how the team keeps to the same criteria.</p>
+<p>Some questions have a <strong>View figure</strong> button under them, for example drawings of the categories to choose from. It opens the figure over the screen; click the figure to see it at full size. Press Esc, choose <em>Close</em> or click outside it to go back to the question where you left it.</p>
+<p>Digital calipers that plug in by USB and type their reading like a keyboard work directly: put the cursor in the number box and press the caliper’s data button. If your caliper interface also sends Enter after each reading, RStone moves to the next question by itself.</p>
+</section>
+<section id="moving-around" class="level2">
+<h2 class="anchored" data-anchor-id="moving-around">Moving around</h2>
+<ul>
+<li><strong>Next:</strong> Enter, or the <strong>Next</strong> button.</li>
+<li><strong>Back one question:</strong> Shift+Enter, or <strong>Back</strong>.</li>
+<li><strong>Skip</strong> a question that isn’t required: Esc, or <strong>Skip</strong>.</li>
+<li><strong>Change an earlier answer:</strong> click it in <strong>This record</strong>, or click a filled segment of the section strip. After you answer, Next takes you straight back to where you were, so you don’t have to step through everything in between.</li>
+</ul>
+<p>Press <code>?</code> at any time to see every shortcut. Each press answers one question: holding a key down doesn’t repeat, and a second Enter pressed before the next question appears is ignored.</p>
+</section>
+<section id="red-errors-and-yellow-warnings" class="level2">
+<h2 class="anchored" data-anchor-id="red-errors-and-yellow-warnings">Red errors and yellow warnings</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/soft-warning.png" class="img-fluid figure-img"></p>
+<figcaption>A soft-check warning</figcaption>
+</figure>
+</div>
+<ul>
+<li>Red is an error: the answer can’t be accepted. It may be a required question left empty, a number outside its allowed range, an ID in the wrong format, or an ID that already exists. Correct it to continue.</li>
+<li>Yellow is a warning (a soft check): the value is unusual but might be right, for example <em>“Thickness is larger than width (6.1 vs 5.8)”</em>. If it was a slip, correct it. If it’s genuinely right (a crested bladelet with a triangular section, say), press Enter again, or choose the same menu answer again, to keep it. Only a press made after the warning appears counts, so a quick double press can’t keep a value you haven’t seen the warning for. Kept warnings are listed in Data quality for review, so nobody has to remember them.</li>
+</ul>
+</section>
+<section id="ids" class="level2">
+<h2 class="anchored" data-anchor-id="ids">IDs</h2>
+<p>Every record has a unique ID. A duplicate is refused straight away, so you can never overwrite a record by accident. After a save, the ID box either keeps the last ID for you to edit, or moves to the next number. Your project lead chooses which in Settings → Data entry.</p>
+</section>
+<section id="carried-values" class="level2">
+<h2 class="anchored" data-anchor-id="carried-values">Carried values</h2>
+<p>Questions like square, unit or bag are usually the same from one piece to the next, so their answers are carried over. Depending on Settings → Data entry:</p>
+<ul>
+<li><strong>Ask me to confirm each one:</strong> the carried answer is pre-selected and you press Enter to confirm it.</li>
+<li><strong>Accept them automatically:</strong> each new record starts at the first question that needs a new answer (normally the ID). When the bag changes, click the carried value in <strong>This record</strong> to change it.</li>
+</ul>
+</section>
+<section id="saving" class="level2">
+<h2 class="anchored" data-anchor-id="saving">Saving</h2>
+<p>There’s no Save button. When you answer the last question that applies, the record is saved and a <strong>Saved A-050</strong> confirmation appears (with a sound if switched on). The next record then starts.</p>
+<p>If a save can’t be completed (most often because the CSV is open in Excel), a red message says why and your answers stay on screen. Fix the cause, then press Next again.</p>
+</section>
+<section id="starting-from-an-existing-record" class="level2">
+<h2 class="anchored" data-anchor-id="starting-from-an-existing-record">Starting from an existing record</h2>
+<p>To record a piece similar to the last one, press <strong>Ctrl+D</strong> (it works straight after a save, with the cursor in the ID box), or <strong>New from this</strong> in the Last saved panel. RStone starts a new record with the same answers and the next ID (when the ID ends in digits). Photos and other images aren’t copied, because they belong to the piece. Every question is asked again, so check each one.</p>
+<p>The <strong>New record</strong> button (left) abandons the record in progress and starts the next one the same way as after a save: carried values are kept, and the ID follows your ID setting.</p>
+</section>
+<section id="tablet-mode" class="level2">
+<h2 class="anchored" data-anchor-id="tablet-mode">Tablet mode</h2>
+<p>Settings → Appearance → <strong>Tablet / touch mode</strong> gives larger buttons and an on-screen number pad for measurements.</p>
+</section>
+</section>
+<section id="4-fixing-and-managing-records" class="level1">
+<h1>4. Fixing and managing records</h1>
+<section id="editing" class="level2">
+<h2 class="anchored" data-anchor-id="editing">Editing</h2>
+<ul>
+<li><strong>The record you just saved:</strong> <strong>Edit</strong> in the Last saved panel, or <strong>Edit last record</strong> in the sidebar.</li>
+<li><strong>Any record:</strong> in <strong>View records</strong>, click its row, then <strong>Edit</strong>.</li>
+</ul>
+<p>The edit dialog shows every field. If you change the ID, image files named after it are renamed too. If a soft check fails, the warning appears at the top of the dialog; choose <strong>Save changes</strong> again to keep the values. Every edit is written to the audit log together with the values before the change.</p>
+</section>
+<section id="view-records" class="level2">
+<h2 class="anchored" data-anchor-id="view-records">View records</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/view-records.png" class="img-fluid figure-img"></p>
+<figcaption>View records</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Filter:</strong> pick a field, then one or more values. Add more conditions with <strong>Add condition</strong>; all of them must hold. Pick <strong>(blank)</strong> to find records where a field is empty. <strong>Clear all</strong> removes every condition.</li>
+<li><strong>Search:</strong> the box above the table searches every column.</li>
+<li><strong>Select:</strong> click a row. <strong>Edit</strong>, <strong>Duplicate</strong> and <strong>Delete</strong> become available. Click more rows to select several, to change them together; click a selected row again to unselect it.</li>
+<li><strong>Delete</strong> shows the record and asks you to confirm. The deleted values are written to the audit log, and the backups keep the file as it was. See <a href="#9-where-your-data-lives-and-how-its-protected">section 9</a> for recovery.</li>
+<li><strong>Fill in a question</strong> goes through earlier records one at a time and asks one question for each: use it after a question is added to the schema, to answer it for the pieces already recorded. Choose the question; RStone counts the records where it’s still empty and applies (within the current filter), then Data entry shows that question for each record in turn, with the record’s other answers beside it. Answer with the usual keys; each answer is saved at once. Esc leaves a record as it is, Shift+Enter goes back, <em>Stop</em> ends it. A summary shows how many were answered.</li>
+<li><strong>Change several records</strong> sets one question to one answer for the rows you selected, or, with none selected, for every record that matches the filter: <em>Photographed = Yes</em> for the pieces just photographed, or a missing unit for a whole bag. By default only records where the question is asked (its conditions are met) are changed, and the dialog says how many that is before you confirm. With no rows selected and no filter, it warns you that every record will change. A backup is kept and each change is in the audit log.</li>
+<li><strong>Columns</strong> chooses which columns appear and in what order, whether headings show the questions (the default; hover over one to see its field name) or the field names, whether option labels or stored codes are shown, rows per page, compact rows, and whether the first column stays visible while scrolling. The layout is saved for the project.</li>
+</ul>
+</section>
+</section>
+<section id="5-checking-and-exploring-your-data" class="level1">
+<h1>5. Checking and exploring your data</h1>
+<p><strong>Explore &amp; check</strong> is for checking your data and analysing it while you record, not only once recording is over: run Data quality at the end of each session, and look at the charts as the assemblage grows. Every chart, table and test can be downloaded as an R script that makes the same result from the data file, so a first look can grow into the analysis you publish. The filter at the top of Overview also applies to Build your own and to every chart sent to the report. Data quality always checks the whole dataset.</p>
+<ul>
+<li><p><strong>Overview:</strong> a bar chart for each question you pick, and the measurements in separate panels with a table of n, mean, SD, median, quartiles and range. <em>Choose what to display</em> picks the questions and measurements; the choice is kept for the project. Download it as a PDF report, the measurements table as CSV, or an R script that makes every chart and table on the page.</p></li>
+<li><p><strong>Build your own:</strong> choose a chart type (bar chart, stacked or grouped bars, proportions, box plot, violin plot, density, histogram, scatter plot) and the questions or measurements to show. <em>Colour by</em> splits the chart into groups, and <em>Separate panels by</em> draws one panel per answer. Under the chart, a table gives the counts or the summary statistics behind it, and <em>Show an exploratory test</em> adds a quick test (see below). Download the chart as PNG (300 dpi) or PDF (vector, for publication), the table as CSV, or the R script. <strong>Add to report</strong> sends the chart to the Report builder. The quick presets set up common views.</p></li>
+<li><p><strong>Data quality:</strong> run this at the end of every session. Click any record ID (or a row of the first list) to open that record and fix it there. <strong>Records to review</strong> lists every record that needs a look:</p>
+<ul>
+<li>a required answer missing (only where the question was actually asked)</li>
+<li>a menu value not in the menu</li>
+<li>a number out of range or not a number</li>
+<li>a text that doesn’t match its pattern</li>
+<li>a duplicate ID</li>
+<li>a value kept despite a soft check (<em>Check: …</em>)</li>
+</ul>
+<p><strong>Questions left blank</strong> shows the questions that were asked but not answered (skipped with Esc, for instance), with the records where they were left blank. A question is only counted for the records it applies to, and not for records entered before it was added to the schema. Tick <em>Show every question</em> to see all of them, answered or not.</p>
+<p><strong>Measurements</strong> gives the range and median of each measurement, and the records far from the rest (beyond 1.5 × the interquartile range). These are worth a look, not necessarily mistakes. Both lists can be downloaded as CSV.</p></li>
+<li><p><strong>Report builder:</strong> the charts you added, in report order. Untick one to leave it out, use the arrows to reorder, add section headings, and click the pen to change a chart’s title or write a paragraph about it. Then download:</p>
+<ul>
+<li><strong>Quarto report (.qmd):</strong> a document to finish in RStudio (see below).</li>
+<li><strong>PDF handout:</strong> a cover page, contents, and each chart on its own page with its test and your paragraph.</li>
+</ul>
+<p>Each chart in the report keeps its settings and its filter, not a picture, so the report always uses the data as they are when you make it.</p></li>
+</ul>
+<section id="charts-tests-and-r-code" class="level2">
+<h2 class="anchored" data-anchor-id="charts-tests-and-r-code">Charts, tests and R code</h2>
+<p>Every chart, table and test in Explore &amp; check is made by R code, and the R script you download is that same code. Run it from the RStone folder and it makes exactly the chart, table and test you saw, from your data file, with the same filter. The script lists the option labels it uses and the small functions that draw the charts, so it runs anywhere R, ggplot2 and dplyr are installed, without RStone.</p>
+<ul>
+<li>Answers appear with their labels, in the order of the schema. Up to eight groups each get their own colour, from a palette chosen to stay distinct for colour-blind readers; scatter plots also give each group its own marker shape. With more than eight groups, the seven most frequent keep their colour and the rest are shown together as <em>Other</em>.</li>
+<li>Every chart gives the number of records it uses (<em>n</em>) and the filter, if there is one.</li>
+<li>The exploratory tests are quick checks, not a planned analysis. For two questions: the chi-square test, or Fisher’s exact test when some expected counts are below 5 (its p-value by simulation, with a fixed seed so it’s the same every time), with Cramér’s V. For a measurement across groups: the Kruskal-Wallis test with epsilon-squared. For two measurements: Spearman’s rank correlation, with Pearson’s r for comparison. Each test is run on its own, without correction for multiple comparisons.</li>
+</ul>
+</section>
+<section id="the-quarto-report" class="level2">
+<h2 class="anchored" data-anchor-id="the-quarto-report">The Quarto report</h2>
+<p>The Quarto report is a text file that combines your writing with the R code for each chart, its test and its table.</p>
+<ol type="1">
+<li>Save the <code>.qmd</code> file in your RStone folder, so it finds the data file.</li>
+<li>Open it in RStudio. Notes in the text (<code>&lt;!-- ... --&gt;</code>) show where to write: an introduction, and a paragraph under each chart. Paragraphs you wrote in the Report builder are already there.</li>
+<li>Click <strong>Render</strong>. It makes a web page (HTML) with the figures, tests and tables, a section on data and methods, and references, including R, ggplot2 and RStone. For a Word file, choose <em>Render DOCX</em> from the Render menu.</li>
+</ol>
+<p>The report is yours to change: rewrite the text, reorder sections, delete a table. For a PDF, save the Word file as PDF, or install a LaTeX distribution (<code>quarto install tinytex</code> in a terminal) and add <code>pdf: default</code> under <code>format:</code> at the top of the file.</p>
+</section>
+</section>
+<section id="6-settings" class="level1">
+<h1>6. Settings</h1>
+<section id="appearance" class="level2">
+<h2 class="anchored" data-anchor-id="appearance">Appearance</h2>
+<p>Changes apply straight away and are saved for the project:</p>
+<ul>
+<li>light or dark theme</li>
+<li>highlight colour: presets named after raw materials, or any custom colour</li>
+<li>text size</li>
+<li>roomy or compact spacing</li>
+<li>tablet / touch mode</li>
+<li>keyboard key hints on answer buttons</li>
+<li>a project logo shown top left</li>
+</ul>
+</section>
+<section id="data-entry" class="level2">
+<h2 class="anchored" data-anchor-id="data-entry">Data entry</h2>
+<ul>
+<li><strong>Answers with a short list of options appear as:</strong> buttons, a dropdown, or buttons up to six options and a dropdown for longer lists.</li>
+<li><strong>After saving a record, the next ID is:</strong> kept the same (you edit it) or auto-incremented.</li>
+<li><strong>Values carried over from the last record:</strong> ask me to confirm each one, or accept them automatically.</li>
+<li><strong>Enter, on a list with nothing chosen yet:</strong> picks the first option (fastest), or does nothing until you choose one with its key, the arrow keys or a click. The second is safer: a habitual Enter can’t record the first option by accident, for example “Complete” on a broken flake. Enter still keeps an answer that’s already there (a carried value, one copied with Ctrl+D, or yours when you go back), and the option keys work the same, so it costs no extra key presses.</li>
+<li><strong>When a record is saved:</strong> show a confirmation, show it and play a sound, or nothing.</li>
+</ul>
+</section>
+<section id="site-and-data-file" class="level2">
+<h2 class="anchored" data-anchor-id="site-and-data-file">Site and data file</h2>
+<p>The site name, your analyst name, and the data file path. <strong>Save settings</strong> applies them. <strong>Run welcome setup</strong> shows the first-launch dialog again, filled in with the current site, data file and schema. <em>Start</em> replaces this computer’s settings (including appearance and table layout); <em>Cancel</em> leaves them as they are. Your data isn’t touched either way.</p>
+</section>
+<section id="schema-file" class="level2">
+<h2 class="anchored" data-anchor-id="schema-file">Schema file</h2>
+<ul>
+<li><strong>Active schema</strong> and <strong>Load selected schema</strong> switch between schemas in <code>schemas/</code>. Finish the record in progress first: loading a schema restarts it.</li>
+<li><strong>Upload a CFG schema file</strong> adds a schema. It’s checked first, and never overwrites one with the same name. If it needs menu files you haven’t copied into <code>schemas/</code> yet, RStone says so; loading it lists exactly what’s missing.</li>
+<li><strong>Import an XLSForm</strong> converts an ODK or KoboToolbox form into a new schema and shows what couldn’t be converted. See the <a href="./SCHEMA_REFERENCE.html#15-importing-an-xlsform-odk-kobotoolbox">schema reference</a>.</li>
+</ul>
+</section>
+<section id="bring-in-existing-data" class="level2">
+<h2 class="anchored" data-anchor-id="bring-in-existing-data">Bring in existing data</h2>
+<p>Moving to RStone from E5, E4 or a spreadsheet doesn’t mean typing your records again.</p>
+<ol type="1">
+<li>Load the schema that goes with the data. For E5 or E4, upload your <code>.cfg</code> under <strong>Schema file</strong> and load it. RStone reads E5 schemas as they are, menus and conditions included.</li>
+<li>Under <strong>Bring in existing data</strong>, choose the file: E5’s database (<code>.json</code>), an E4 table (<code>.dbf</code>), or a spreadsheet (<code>.csv</code>, <code>.txt</code>, <code>.xlsx</code>). In a CSV the columns can be separated by commas, semicolons or tabs, and files saved by older Windows programs are read correctly.</li>
+<li>RStone matches the file’s columns to the schema’s questions by name (capitals and spaces don’t matter) and shows what it found before writing anything:
+<ul>
+<li>how many records it read, and how many questions have a column;</li>
+<li>columns that aren’t questions in the schema, which are left out (to keep one, add it as a question in the Schema tab and bring the file in again);</li>
+<li>questions with no column, which stay empty;</li>
+<li>things to look at: records without an ID, the same ID on more than one record, answers that aren’t one of a menu’s options, and numbers that can’t be read.</li>
+</ul></li>
+<li><strong>Bring in</strong> writes the records to a new data file (the name is yours to change) and switches the project to it. Your current data file isn’t changed, and RStone never writes over an existing file.</li>
+</ol>
+<p>Records go in as they are, problems included, so nothing is lost. <strong>Data quality</strong> lists them afterwards, and you fix them there like any other record. The audit log notes the import, with the number of records and the file they came from.</p>
+<p>Once the data is in, the Schema tab is where you make it easier to read: give menu codes clearer labels and definitions, and group questions into sections. Labels change what you see, not the codes stored in the file, so existing records stay valid.</p>
+</section>
+<section id="audit-log" class="level2">
+<h2 class="anchored" data-anchor-id="audit-log">Audit log</h2>
+<p>The most recent activity: every save, edit and deletion, changes to several records at once, and imports, with time, record and analyst.</p>
+</section>
+</section>
+<section id="7-exporting-and-sharing" class="level1">
+<h1>7. Exporting and sharing</h1>
+<p>The <strong>Export &amp; Git</strong> tab:</p>
+<ul>
+<li><strong>Download CSV / JSON / audit log:</strong> copies of the files.</li>
+<li><strong>Codebook (HTML, printable):</strong> every field with its question, help, when it’s asked, its rules, and each option’s code, label, definition and count. Print it (or save it as PDF from the browser) for training, the lab bench, and publication supplements.</li>
+<li><strong>Data package (.zip):</strong> the CSV, the codebook, the schema files and a <code>datapackage.json</code> in the <a href="https://frictionlessdata.io">Frictionless Data</a> standard, ready for a repository such as Zenodo.</li>
+<li><strong>Cite RStone:</strong> the reference and a BibTeX entry, with buttons to copy them. The same reference is in every report, R script, codebook and data package.</li>
+<li><strong>Pull from GitHub / Commit &amp; push:</strong> for projects kept in a Git repository (see <code>DISTRIBUTION.md</code>). <em>Commit &amp; push</em> sends the data file, its JSON copy, the audit log and the <code>schemas/</code> folder, with a message giving the record count and your analyst name. It needs Git installed and the folder set up as a repository with a remote. The first push of a new branch connects it to the remote by itself. If anything fails (no network, a rejected push), a red message says <em>not pushed</em> and Git’s own explanation appears under the buttons; nothing is reported as pushed unless it was. <em>Pull</em> also reloads the schema, in case the pull brought schema changes.</li>
+</ul>
+</section>
+<section id="8-working-as-a-team" class="level1">
+<h1>8. Working as a team</h1>
+<p>These rules keep the data consistent when several people record:</p>
+<ol type="1">
+<li>One schema per project, with one keeper. One person (the project lead) edits the schema. Everyone else records with it.</li>
+<li>Announce schema changes and bump <code>VERSION=</code>. Every record stores the schema version it was entered with, and every version is archived. Never rename or recode an existing option mid-project: add a new one instead. The <a href="./SCHEMA_REFERENCE.html#12-schema-versions-and-changing-a-schema-mid-project">schema reference</a> lists which changes are safe.</li>
+<li>Write your conventions into the schema. Measurement conventions go in <code>HELP=</code>, category criteria in the menu file’s <code>definition</code> column, and the “usually wrong” cases in soft checks. Then every analyst sees the same guidance at the moment of recording, and the codebook documents it.</li>
+<li>Set your analyst name in Settings, spelled the same way every time.</li>
+<li>Never edit the CSV by hand, and don’t keep it open in Excel while recording. Use View records to edit. To look at the data in Excel, use a downloaded copy.</li>
+<li>End every session with Data quality. Fix what it lists while the bags are still out.</li>
+<li>Back up off the computer at the end of each day: <em>Commit &amp; push</em>, or copy the project folder to a shared drive.</li>
+</ol>
+<section id="several-people-on-one-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="several-people-on-one-dataset">Several people on one dataset</h2>
+<ul>
+<li>Several windows on one computer, or several computers using one data file on a shared network drive, are both safe. Every save re-reads the file and applies only that one change, so nobody overwrites anyone else’s work. Each window refreshes within a few seconds when someone else saves.</li>
+<li>Don’t share a data file through a cloud-synced folder. Dropbox, OneDrive, Google Drive and similar services copy files between computers with a delay. If two computers record into the same synced file, the service can’t merge their changes and makes “conflicted copies”. Use them for backups, or give each computer its own data file.</li>
+<li>Separate copies of the project (for example one Git repository per analyst) must be merged afterwards. Agree on ID ranges in advance so IDs never collide (<code>A-0001</code>… for one analyst, <code>B-0001</code>… for another).</li>
+</ul>
+</section>
+<section id="training-a-new-analyst" class="level2">
+<h2 class="anchored" data-anchor-id="training-a-new-analyst">Training a new analyst</h2>
+<p>Give them the printed codebook, sections 2–4 of this guide, and ten practice records in a copy of the project. Check those records together in Data quality.</p>
+</section>
+</section>
+<section id="9-where-your-data-lives-and-how-its-protected" class="level1">
+<h1>9. Where your data lives and how it’s protected</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File or folder</th>
+<th>What it is</th>
+<th>In Git?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>data/&lt;site&gt;.csv</code></td>
+<td>Your records: one row per record, codes as stored.</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>data/&lt;site&gt;.json</code></td>
+<td>The same records as JSON, updated with every save.</td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td><code>data/images/</code></td>
+<td>Uploaded images.</td>
+<td>yes (optional)</td>
+</tr>
+<tr class="even">
+<td><code>audit.log</code></td>
+<td>Every change: time, action, record, analyst, and the old values for edits and deletions.</td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td><code>schemas/</code></td>
+<td>Your schemas, <code>menus/</code> (option lists), <code>figures/</code> (images shown with questions) and <code>history/</code> (every schema version used).</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>backups/</code></td>
+<td>The last 50 versions of the CSV, one per save.</td>
+<td>no (local)</td>
+</tr>
+<tr class="odd">
+<td><code>backups/daily/</code></td>
+<td>The CSV as it was before the first change of each day. Never pruned.</td>
+<td>no (local)</td>
+</tr>
+<tr class="even">
+<td><code>config.json</code></td>
+<td>This computer’s settings: site, analyst, file paths, appearance.</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td><code>log/rstone.log</code></td>
+<td>Technical log. Include it when reporting a problem.</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<section id="what-happens-on-every-save" class="level2">
+<h2 class="anchored" data-anchor-id="what-happens-on-every-save">What happens on every save</h2>
+<ol type="1">
+<li>The data file is locked so only one save happens at a time.</li>
+<li>The file is read fresh from disk, and only this one change is applied.</li>
+<li>The previous version goes to <code>backups/</code>.</li>
+<li>The new file is written to a temporary copy, checked, then swapped into place.</li>
+<li>The lock is released.</li>
+</ol>
+<p>If any step fails, nothing is changed and you see why.</p>
+</section>
+<section id="recovering-a-mistake" class="level2">
+<h2 class="anchored" data-anchor-id="recovering-a-mistake">Recovering a mistake</h2>
+<ul>
+<li><strong>A deleted or wrongly edited record:</strong> open <code>audit.log</code> in a text editor and search for the record ID. The <em>delete</em> or <em>update</em> line holds the previous values, which you can re-enter.</li>
+<li><strong>Something bigger:</strong> close RStone, copy the file you need from <code>backups/</code> or <code>backups/daily/</code>, rename it to your data file’s name, and put it in <code>data/</code>. Keep a copy of the current file first.</li>
+</ul>
+</section>
+</section>
+<section id="10-troubleshooting" class="level1">
+<h1>10. Troubleshooting</h1>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>NOT saved: … Is it open in another program (e.g.&nbsp;Excel)?</em></td>
+<td>Close the CSV in Excel or wherever it’s open, then press Next or Save again. Your answers are still on screen.</td>
+</tr>
+<tr class="even">
+<td><em>NOT saved…</em> with the project in OneDrive, Dropbox or Google Drive</td>
+<td>The sync app was copying the file at that moment. Press Next again. To avoid it, set the folder to <em>Always keep on this device</em>, and never record on two computers at once (see <a href="#8-working-as-a-team">section 8</a>).</td>
+</tr>
+<tr class="odd">
+<td><em>Locked by another process</em></td>
+<td>Another RStone is saving. Wait a moment and retry. If no other RStone is running, delete the <code>.lock</code> file next to the CSV.</td>
+</tr>
+<tr class="even">
+<td>A question you expected isn’t asked</td>
+<td>Its conditions aren’t met by your earlier answers. Click the deciding answer in This record to check it.</td>
+</tr>
+<tr class="odd">
+<td>A value is refused in red</td>
+<td>Read the message: it’s out of range, the wrong format, or a duplicate ID.</td>
+</tr>
+<tr class="even">
+<td>A yellow warning appears</td>
+<td>Correct the value, or press Enter again to keep it.</td>
+</tr>
+<tr class="odd">
+<td><em>The data file can’t be read</em></td>
+<td>The CSV was damaged or edited outside RStone. The message says what’s wrong: the line with the wrong number of columns, a quote mark that’s never closed, binary characters, or text that isn’t UTF-8 (a CSV re-saved from Excel as plain <em>CSV</em>). RStone won’t write to the file until it reads cleanly, so nothing in it is lost. Fix that line in a text editor, or restore the last good copy from <code>backups/</code> (see <a href="#recovering-a-mistake">Recovering a mistake</a>), then reload the page.</td>
+</tr>
+<tr class="even">
+<td><em>Check the schema before recording</em></td>
+<td>The schema has a mistake that would stop some questions from working. The dialog names the field and the problem. Fix it in the Schema tab (<strong>Validate</strong> shows the list again), or ask your project lead.</td>
+</tr>
+<tr class="odd">
+<td><em>The schema file … wasn’t found</em></td>
+<td>The schema named in this computer’s settings has been moved or renamed, so <code>default.cfg</code> opened instead. Don’t record until you’ve put the file back or chosen the right one in Settings → <strong>Active schema</strong>.</td>
+</tr>
+<tr class="even">
+<td>The wrong site or data file opens</td>
+<td>Settings → fix the paths → <strong>Save settings</strong>, or <strong>Run welcome setup</strong>.</td>
+</tr>
+<tr class="odd">
+<td>Schema changes don’t show</td>
+<td>Schema tab → <strong>Apply &amp; save</strong>, or Settings → <strong>Load selected schema</strong>.</td>
+</tr>
+<tr class="even">
+<td><em>could not find function</em> when starting</td>
+<td>Run <code>source("install.R")</code> again.</td>
+</tr>
+<tr class="odd">
+<td><em>RStone has lost its connection to R</em></td>
+<td>Click <strong>Reload</strong>. Saved records are safe; answers to a record that wasn’t saved yet may need to be given again. If RStone doesn’t come back, R has stopped (RStudio was closed, or the computer slept): open <code>RStone.Rproj</code> and run <code>shiny::runApp()</code> again.</td>
+</tr>
+<tr class="even">
+<td>RStone opens the welcome dialog, or can’t find its schema or data, though it worked before</td>
+<td>R is working from another folder, so RStone doesn’t see its settings. Open <code>RStone.Rproj</code>, or <code>setwd()</code> to the RStone folder, and start again.</td>
+</tr>
+<tr class="odd">
+<td>The data package download fails</td>
+<td>Install the zip package: <code>install.packages("zip")</code>.</td>
+</tr>
+<tr class="even">
+<td>XLSForm import says it needs readxl</td>
+<td><code>install.packages("readxl")</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>When asking for help, include <code>log/rstone.log</code> and describe what you did just before the problem.</p>
+</section>
+<section id="11-keyboard-shortcuts" class="level1">
+<h1>11. Keyboard shortcuts</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Enter</code></td>
+<td>Next question (keep a warned value: press again). On a list with nothing chosen: the first option, unless switched off in Settings → Data entry</td>
+</tr>
+<tr class="even">
+<td><code>Shift</code> + <code>Enter</code></td>
+<td>Back one question, also with a dropdown list open (in notes: new line)</td>
+</tr>
+<tr class="odd">
+<td><code>Esc</code></td>
+<td>Skip (questions that aren’t required); close a figure. In a dropdown, the first Esc closes the list</td>
+</tr>
+<tr class="even">
+<td><code>1</code>–<code>9</code>, <code>0</code>, <code>a</code>, <code>b</code>, …</td>
+<td>Choose the option showing that key</td>
+</tr>
+<tr class="odd">
+<td>Arrow keys</td>
+<td>Move between options</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl</code> + <code>D</code></td>
+<td>New record from the last one, with the next ID</td>
+</tr>
+<tr class="odd">
+<td><code>?</code></td>
+<td>Show or hide the shortcut list</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="12-glossary" class="level1">
+<h1>12. Glossary</h1>
+<ul>
+<li><strong>Schema:</strong> the list of questions and their rules, in a <code>.cfg</code> file. See the <a href="./SCHEMA_REFERENCE.html">schema reference</a>.</li>
+<li><strong>Field:</strong> one question, and one column in the data file.</li>
+<li><strong>Code / label / definition:</strong> for a menu option, the value stored in the data (code), the text analysts see (label), and the criteria for choosing it (definition).</li>
+<li><strong>Condition:</strong> a rule that decides whether a question is asked.</li>
+<li><strong>Required:</strong> a question that can’t be skipped when it’s asked.</li>
+<li><strong>Soft check:</strong> a rule that warns about an unusual value but lets you keep it.</li>
+<li><strong>Carried value:</strong> an answer pre-filled from the previous record.</li>
+<li><strong>Schema version:</strong> the <code>SCHEMAVERSION</code> stored with each record, identifying exactly which schema it was entered with.</li>
+<li><strong>Codebook:</strong> the printable description of every field and option, generated from the schema and the data.</li>
+<li><strong>Data package:</strong> the zip of data, codebook and schema in the Frictionless Data standard, for publication.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/armandofalcucci\.github\.io\/RStoneCollector\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>RStone 2.0 · MIT licence</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0).</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

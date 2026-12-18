@@ -1,0 +1,12 @@
+code,label,definition
+Endscraper,Endscraper,"Continuous, regular retouch forming a convex working edge at the end of the blank."
+Sidescraper,Sidescraper,Continuous retouch forming a straight or convex working edge along one or both sides.
+Notch,Notch,A single concavity made by retouch or by one removal.
+Denticulate,Denticulate,A row of adjacent small notches forming a toothed edge.
+Burin,Burin,"One or more narrow removals struck along an edge, leaving a chisel-like edge."
+Borer,Borer,"A short, sharp point isolated by retouch on both sides."
+Backed,Backed piece,"An edge blunted by abrupt retouch, usually on a blade or bladelet."
+Truncation,Truncation,An end cut off by abrupt retouch across the blank.
+Point,Retouched point,Retouch on both edges converging to a tip.
+RetouchedBlank,Retouched flake or blade,"Retouch that doesn't form one of the tools above: partial, irregular or discontinuous."
+Other,Other,Any other tool. Describe it in a note.

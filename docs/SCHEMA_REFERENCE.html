@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>RStone schema reference – RStone</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./images/rstone-mark.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-60641e44696b023c9a2edc0cfd52adaa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/rstone-mark.svg" alt="RStone logo" class="navbar-logo light-content">
+    <img src="./images/rstone-mark.svg" alt="RStone logo" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">RStone</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./USER_GUIDE.html"> 
+<span class="menu-text">User guide</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./SCHEMA_REFERENCE.html" aria-current="page"> 
+<span class="menu-text">Schema reference</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/ArmandoFalcucci/RStoneCollector"> <i class="bi bi-github" role="img" aria-label="RStone on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#1-how-a-schema-file-is-laid-out" id="toc-1-how-a-schema-file-is-laid-out" class="nav-link active" data-scroll-target="#1-how-a-schema-file-is-laid-out">1. How a schema file is laid out</a></li>
+  <li><a href="#2-project-settings" id="toc-2-project-settings" class="nav-link" data-scroll-target="#2-project-settings">2. Project settings</a></li>
+  <li><a href="#3-field-settings-the-complete-list" id="toc-3-field-settings-the-complete-list" class="nav-link" data-scroll-target="#3-field-settings-the-complete-list">3. Field settings: the complete list</a>
+  <ul class="collapse">
+  <li><a href="#a-pattern-and-its-message" id="toc-a-pattern-and-its-message" class="nav-link" data-scroll-target="#a-pattern-and-its-message">A pattern and its message</a></li>
+  <li><a href="#a-figure-with-a-question" id="toc-a-figure-with-a-question" class="nav-link" data-scroll-target="#a-figure-with-a-question">A figure with a question</a></li>
+  </ul></li>
+  <li><a href="#4-field-types" id="toc-4-field-types" class="nav-link" data-scroll-target="#4-field-types">4. Field types</a></li>
+  <li><a href="#5-menus-codes-labels-and-definitions" id="toc-5-menus-codes-labels-and-definitions" class="nav-link" data-scroll-target="#5-menus-codes-labels-and-definitions">5. Menus: codes, labels and definitions</a>
+  <ul class="collapse">
+  <li><a href="#short-lists-menu" id="toc-short-lists-menu" class="nav-link" data-scroll-target="#short-lists-menu">Short lists: <code>MENU=</code></a></li>
+  <li><a href="#codes-labels-and-definitions-menu_file" id="toc-codes-labels-and-definitions-menu_file" class="nav-link" data-scroll-target="#codes-labels-and-definitions-menu_file">Codes, labels and definitions: <code>MENU_FILE=</code></a></li>
+  <li><a href="#which-one-to-use" id="toc-which-one-to-use" class="nav-link" data-scroll-target="#which-one-to-use">Which one to use</a></li>
+  </ul></li>
+  <li><a href="#6-sections" id="toc-6-sections" class="nav-link" data-scroll-target="#6-sections">6. Sections</a></li>
+  <li><a href="#7-conditions-when-a-question-is-asked" id="toc-7-conditions-when-a-question-is-asked" class="nav-link" data-scroll-target="#7-conditions-when-a-question-is-asked">7. Conditions: when a question is asked</a></li>
+  <li><a href="#8-required-and-conditionally-required" id="toc-8-required-and-conditionally-required" class="nav-link" data-scroll-target="#8-required-and-conditionally-required">8. Required and conditionally required</a></li>
+  <li><a href="#9-soft-checks-warnings-that-can-be-overridden" id="toc-9-soft-checks-warnings-that-can-be-overridden" class="nav-link" data-scroll-target="#9-soft-checks-warnings-that-can-be-overridden">9. Soft checks: warnings that can be overridden</a></li>
+  <li><a href="#10-record-ids" id="toc-10-record-ids" class="nav-link" data-scroll-target="#10-record-ids">10. Record IDs</a></li>
+  <li><a href="#11-columns-rstone-adds" id="toc-11-columns-rstone-adds" class="nav-link" data-scroll-target="#11-columns-rstone-adds">11. Columns RStone adds</a></li>
+  <li><a href="#12-schema-versions-and-changing-a-schema-mid-project" id="toc-12-schema-versions-and-changing-a-schema-mid-project" class="nav-link" data-scroll-target="#12-schema-versions-and-changing-a-schema-mid-project">12. Schema versions and changing a schema mid-project</a></li>
+  <li><a href="#13-editing-a-schema-in-the-app" id="toc-13-editing-a-schema-in-the-app" class="nav-link" data-scroll-target="#13-editing-a-schema-in-the-app">13. Editing a schema in the app</a></li>
+  <li><a href="#14-a-complete-example-the-default-schema" id="toc-14-a-complete-example-the-default-schema" class="nav-link" data-scroll-target="#14-a-complete-example-the-default-schema">14. A complete example: the default schema</a></li>
+  <li><a href="#15-importing-an-xlsform-odk-kobotoolbox" id="toc-15-importing-an-xlsform-odk-kobotoolbox" class="nav-link" data-scroll-target="#15-importing-an-xlsform-odk-kobotoolbox">15. Importing an XLSForm (ODK, KoboToolbox)</a></li>
+  <li><a href="#16-compatibility-with-e5" id="toc-16-compatibility-with-e5" class="nav-link" data-scroll-target="#16-compatibility-with-e5">16. Compatibility with E5</a></li>
+  <li><a href="#17-checking-a-schema-errors-and-warnings" id="toc-17-checking-a-schema-errors-and-warnings" class="nav-link" data-scroll-target="#17-checking-a-schema-errors-and-warnings">17. Checking a schema: errors and warnings</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">RStone schema reference</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The schema is the list of questions RStone asks, in order, with the rules for each one. It’s a plain-text <code>.cfg</code> file in the <code>schemas/</code> folder. This page describes every setting a schema can contain.</p>
+<p>If you’re recording rather than designing the schema, you only need the <a href="./USER_GUIDE.html">user guide</a>.</p>
+<p>Contents:</p>
+<ol type="1">
+<li><a href="#1-how-a-schema-file-is-laid-out">How a schema file is laid out</a></li>
+<li><a href="#2-project-settings">Project settings</a></li>
+<li><a href="#3-field-settings-the-complete-list">Field settings: the complete list</a></li>
+<li><a href="#4-field-types">Field types</a></li>
+<li><a href="#5-menus-codes-labels-and-definitions">Menus: codes, labels and definitions</a></li>
+<li><a href="#6-sections">Sections</a></li>
+<li><a href="#7-conditions-when-a-question-is-asked">Conditions: when a question is asked</a></li>
+<li><a href="#8-required-and-conditionally-required">Required and conditionally required</a></li>
+<li><a href="#9-soft-checks-warnings-that-can-be-overridden">Soft checks: warnings that can be overridden</a></li>
+<li><a href="#10-record-ids">Record IDs</a></li>
+<li><a href="#11-columns-rstone-adds">Columns RStone adds</a></li>
+<li><a href="#12-schema-versions-and-changing-a-schema-mid-project">Schema versions and changing a schema mid-project</a></li>
+<li><a href="#13-editing-a-schema-in-the-app">Editing a schema in the app</a></li>
+<li><a href="#14-a-complete-example-the-default-schema">A complete example: the default schema</a></li>
+<li><a href="#15-importing-an-xlsform-odk-kobotoolbox">Importing an XLSForm (ODK, KoboToolbox)</a></li>
+<li><a href="#16-compatibility-with-e5">Compatibility with E5</a></li>
+<li><a href="#17-checking-a-schema-errors-and-warnings">Checking a schema: errors and warnings</a></li>
+</ol>
+<section id="1-how-a-schema-file-is-laid-out" class="level1">
+<h1>1. How a schema file is laid out</h1>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">; A comment</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">[RStone]</span><span class="dt">                 ; project settings (optional)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">TABLE</span><span class="ot">=</span><span class="st">Trial-Cave</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">VERSION</span><span class="ot">=</span><span class="fl">1.0</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">[*Context*]</span><span class="dt">              ; a section heading</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">[ID]</span><span class="dt">                     ; a field: one block per question</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="dt">TYPE</span><span class="ot">=</span><span class="st">TEXT</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="dt">PROMPT</span><span class="ot">=</span><span class="st">Specimen ID</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="dt">REQUIRED</span><span class="ot">=</span><span class="kw">True</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="dt">UNIQUE</span><span class="ot">=</span><span class="kw">True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The rules:</p>
+<ul>
+<li><strong>One block per field.</strong> A block starts with the field name in square brackets and continues until the next <code>[...]</code> line. Questions are asked in the order the blocks appear.</li>
+<li><strong>Settings are <code>KEY=value</code></strong>, one per line. Keys can be written in any case (<code>Prompt=</code> works).</li>
+<li><strong>Field names</strong> become the column names in the data file and are stored in capitals (<code>[MaxLength]</code> becomes <code>MAXLENGTH</code>). Use letters, digits and underscores only, with no spaces, and start with a letter.</li>
+<li><strong>Comments.</strong> A line starting with <code>#</code> is ignored. On any line, everything after <code>;</code> is ignored, so <strong>never use <code>;</code> inside a prompt, help text or menu option</strong>. Use a comma instead. The Schema tab’s forms take care of this for you: a <code>;</code> typed in a prompt, help text or caption is saved as a comma, and a menu option containing <code>;</code> is refused with an explanation.</li>
+<li><strong>True/false settings</strong> take <code>True</code> or <code>False</code>. <code>Yes</code> isn’t recognised.</li>
+<li><strong>Unknown keys are ignored</strong>, so a schema written for E5 loads even if it has settings RStone doesn’t use.</li>
+<li>Save the file as <strong>UTF-8</strong> so accented characters display correctly.</li>
+</ul>
+</section>
+<section id="2-project-settings" class="level1">
+<h1>2. Project settings</h1>
+<p>An optional block at the top, named <code>[RStone]</code>. <code>[E5]</code>, <code>[META]</code>, <code>[CONFIG]</code>, <code>[SCHEMA]</code> and <code>[SETTINGS]</code> also work.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TABLE=</code></td>
+<td>Project or table name, suggested as the site name.</td>
+<td><code>TABLE=Trial-Cave</code></td>
+</tr>
+<tr class="even">
+<td><code>DATABASE=</code></td>
+<td>Data file suggested at first launch.</td>
+<td><code>DATABASE=data/trial-cave.csv</code></td>
+</tr>
+<tr class="odd">
+<td><code>VERSION=</code></td>
+<td>Your version number for the schema. Saved with each record (see <a href="#12-schema-versions-and-changing-a-schema-mid-project">§12</a>).</td>
+<td><code>VERSION=2.1</code></td>
+</tr>
+<tr class="even">
+<td><code>DESCRIPTION=</code></td>
+<td>One-line description. Shown in the codebook and data package.</td>
+<td><code>DESCRIPTION=Lithic attributes, 2026 season</code></td>
+</tr>
+<tr class="odd">
+<td><code>AUTHOR=</code></td>
+<td>Who maintains the schema. Shown in the codebook and data package.</td>
+<td><code>AUTHOR=A. Falcucci</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="3-field-settings-the-complete-list" class="level1">
+<h1>3. Field settings: the complete list</h1>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Applies to</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TYPE=</code></td>
+<td>all</td>
+<td>What kind of answer. See <a href="#4-field-types">§4</a>. Default <code>TEXT</code>.</td>
+<td><code>TYPE=MENU</code></td>
+</tr>
+<tr class="even">
+<td><code>PROMPT=</code></td>
+<td>all</td>
+<td>The question shown to the analyst. Default: the field name.</td>
+<td><code>PROMPT=Raw material</code></td>
+</tr>
+<tr class="odd">
+<td><code>HELP=</code></td>
+<td>all</td>
+<td>One sentence shown under the question, and printed in the codebook.</td>
+<td><code>HELP=Along the axis of percussion</code></td>
+</tr>
+<tr class="even">
+<td><code>MENU=</code></td>
+<td>MENU</td>
+<td>Options separated by commas. An option containing a comma goes in double quotes.</td>
+<td><code>MENU=Plain,Faceted,"Absent, broken"</code></td>
+</tr>
+<tr class="odd">
+<td><code>MENU_FILE=</code></td>
+<td>MENU</td>
+<td>Options from a file, optionally with codes, labels and definitions. See <a href="#5-menus-codes-labels-and-definitions">§5</a>.</td>
+<td><code>MENU_FILE=menus/RAWMATERIAL.csv</code></td>
+</tr>
+<tr class="even">
+<td><code>REQUIRED=True</code></td>
+<td>all</td>
+<td>Must be answered whenever the question is asked.</td>
+<td><code>REQUIRED=True</code></td>
+</tr>
+<tr class="odd">
+<td><code>REQUIRED_IF=</code></td>
+<td>all</td>
+<td>Required only when one condition holds. See <a href="#8-required-and-conditionally-required">§8</a>.</td>
+<td><code>REQUIRED_IF=RAWMATERIAL OTH</code></td>
+</tr>
+<tr class="even">
+<td><code>CONDITION1=</code>, <code>CONDITION2=</code>…</td>
+<td>all</td>
+<td>Ask the question only when the conditions hold. See <a href="#7-conditions-when-a-question-is-asked">§7</a>.</td>
+<td><code>CONDITION1=BLANK Flake,Blade</code></td>
+</tr>
+<tr class="odd">
+<td><code>MIN=</code> / <code>MAX=</code></td>
+<td>NUMERIC</td>
+<td>Lowest and highest accepted values. Values outside are refused.</td>
+<td><code>MIN=0</code></td>
+</tr>
+<tr class="even">
+<td><code>PATTERN=</code></td>
+<td>any</td>
+<td>A regular expression the answer must match: an ID format, or how numbers are written. See <a href="#a-pattern-and-its-message">below</a>.</td>
+<td><code>PATTERN=^EX-[0-9]{4}$</code></td>
+</tr>
+<tr class="odd">
+<td><code>PATTERN_MESSAGE=</code></td>
+<td>with <code>PATTERN=</code></td>
+<td>What the analyst reads when an answer doesn’t match. Without it, they see the pattern itself.</td>
+<td><code>PATTERN_MESSAGE=Write the ID as EX-0001</code></td>
+</tr>
+<tr class="even">
+<td><code>CHECK1=</code>, <code>CHECK2=</code>…</td>
+<td>any</td>
+<td>A soft check: warns but lets the analyst keep the value, optionally only <code>IF</code> another answer holds. See <a href="#9-soft-checks-warnings-that-can-be-overridden">§9</a>.</td>
+<td><code>CHECK1=WIDTH &lt;= LENGTH \| Width is larger than length</code></td>
+</tr>
+<tr class="odd">
+<td><code>CARRY=True</code></td>
+<td>all</td>
+<td>Pre-fill the answer from the previous record (square, unit, bag…).</td>
+<td><code>CARRY=True</code></td>
+</tr>
+<tr class="even">
+<td><code>UNIQUE=True</code></td>
+<td>one field</td>
+<td>Marks the record ID. No two records may share it. See <a href="#10-record-ids">§10</a>.</td>
+<td><code>UNIQUE=True</code></td>
+</tr>
+<tr class="odd">
+<td><code>FIGURE=</code></td>
+<td>all</td>
+<td>An image analysts can open while answering, e.g.&nbsp;drawings of the categories. See <a href="#a-figure-with-a-question">below</a>.</td>
+<td><code>FIGURE=figures/TECHNICALCATEGORY.png</code></td>
+</tr>
+<tr class="even">
+<td><code>FIGURE_CAPTION=</code></td>
+<td>with <code>FIGURE=</code></td>
+<td>Text under the figure: what it shows and where it comes from.</td>
+<td><code>FIGURE_CAPTION=Redrawn after Soriano et al. 2007</code></td>
+</tr>
+</tbody>
+</table>
+<p>The numbered settings (<code>CONDITION1</code>, <code>CHECK1</code>…) are read in number order. A single <code>CHECK=</code> without a number also works.</p>
+<section id="a-pattern-and-its-message" class="level2">
+<h2 class="anchored" data-anchor-id="a-pattern-and-its-message">A pattern and its message</h2>
+<p><code>PATTERN=</code> refuses any answer that doesn’t match a regular expression. Two common uses:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[ID]</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">PATTERN</span><span class="ot">=</span><span class="st">^EX-[0-9]{4}$</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">PATTERN_MESSAGE</span><span class="ot">=</span><span class="st">Write the ID as EX followed by four digits, e.g. EX-0042</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">[MASS]</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dt">TYPE</span><span class="ot">=</span><span class="st">NUMERIC</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="dt">PATTERN</span><span class="ot">=</span><span class="st">^[0-9]+([.][0-9]+)?$</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="dt">PATTERN_MESSAGE</span><span class="ot">=</span><span class="st">Write the number in full, with digits on both sides of the decimal point: 0.3, not .3 or 3.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The second keeps measurements written the same way: <code>0.3</code> is accepted, <code>.3</code> and <code>3.</code> are refused. A decimal comma is turned into a point before the check, so <code>0,3</code> is accepted too. <code>[.]</code> stands for the point itself (a bare <code>.</code> in a pattern means any character).</p>
+<p>Write <code>PATTERN_MESSAGE=</code> in words the analyst can act on: what to type, with an example. Without it, the analyst sees <em>Doesn’t match pattern:</em> followed by the expression.</p>
+</section>
+<section id="a-figure-with-a-question" class="level2">
+<h2 class="anchored" data-anchor-id="a-figure-with-a-question">A figure with a question</h2>
+<p><code>FIGURE=</code> adds a <strong>View figure</strong> button under the question. It opens the image in a pop-up over the screen, with the caption under it. Clicking the image shows it at full size. Esc, <em>Close</em> or a click outside closes it, and the analyst carries on where they were. Use it for drawings of the categories, a measuring convention, or a reference photo.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[TECHNICALCATEGORY]</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">TYPE</span><span class="ot">=</span><span class="st">MENU</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="dt">PROMPT</span><span class="ot">=</span><span class="st">Technical category</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="dt">MENU_FILE</span><span class="ot">=</span><span class="st">menus/TECHNICALCATEGORY.csv</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="dt">FIGURE</span><span class="ot">=</span><span class="st">figures/TECHNICALCATEGORY.png</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="dt">FIGURE_CAPTION</span><span class="ot">=</span><span class="st">Redrawn after Soriano et al. 2007</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong>The image</strong> can be PNG, JPG, GIF, SVG or WebP. Keep it in <code>schemas/figures/</code>; the path is relative to the <code>schemas</code> folder, like a menu file.</li>
+<li><strong>The easy way:</strong> in the Schema tab, open the question in <strong>Edit field</strong> (or <strong>Add field</strong>), choose the image under <em>Figure shown with this question</em> and save. RStone copies it to <code>schemas/figures/&lt;FIELD&gt;.&lt;ext&gt;</code> and writes the two lines for you. To replace it, choose another image; to remove it, tick <em>Remove the figure</em>.</li>
+<li><strong>The codebook</strong> prints each figure with its question, and the <strong>data package</strong> includes the image files.</li>
+<li>A figure changes nothing in the data, so adding or replacing one doesn’t create a new schema version.</li>
+<li>If you use a figure from a publication, check that you may reuse it, and credit it in the caption. Drawing your own version is usually simpler.</li>
+</ul>
+</section>
+</section>
+<section id="4-field-types" class="level1">
+<h1>4. Field types</h1>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><code>TYPE=</code></th>
+<th>Asked as</th>
+<th>Stored as</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TEXT</code></td>
+<td>A one-line text box.</td>
+<td>The text as typed.</td>
+<td>Use <code>PATTERN=</code> to enforce a format.</td>
+</tr>
+<tr class="even">
+<td><code>NUMERIC</code></td>
+<td>A text box for numbers.</td>
+<td>A number with a decimal point.</td>
+<td>Accepts <code>12.5</code> or <code>12,5</code> (stored as <code>12.5</code>). Anything else is refused. <code>INSTRUMENT</code> is treated as <code>NUMERIC</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>MENU</code></td>
+<td>Buttons with key hints, or a dropdown (Settings → Data entry).</td>
+<td>The option’s code.</td>
+<td>See <a href="#5-menus-codes-labels-and-definitions">§5</a>.</td>
+</tr>
+<tr class="even">
+<td><code>BOOLEAN</code></td>
+<td>A menu with <code>True</code> and <code>False</code>.</td>
+<td><code>True</code> or <code>False</code>.</td>
+<td>For Yes/No wording, use <code>TYPE=MENU</code> with <code>MENU=Yes,No</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>NOTE</code></td>
+<td>A large text box.</td>
+<td>The text.</td>
+<td>Enter moves on; Shift+Enter starts a new line.</td>
+</tr>
+<tr class="even">
+<td><code>IMAGE</code></td>
+<td>A file upload plus a path box.</td>
+<td>The file path.</td>
+<td>Uploads are copied to <code>data/images/</code> and named after the record ID (plus the field name if there are several image fields).</td>
+</tr>
+<tr class="odd">
+<td><code>DATETIME</code></td>
+<td>Not asked.</td>
+<td>Date and time of saving.</td>
+<td>Filled in automatically on every save.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="5-menus-codes-labels-and-definitions" class="level1">
+<h1>5. Menus: codes, labels and definitions</h1>
+<section id="short-lists-menu" class="level2">
+<h2 class="anchored" data-anchor-id="short-lists-menu">Short lists: <code>MENU=</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[BLANK]</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dt">TYPE</span><span class="ot">=</span><span class="st">MENU</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">PROMPT</span><span class="ot">=</span><span class="st">Blank type</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="dt">MENU</span><span class="ot">=</span><span class="st">Flake,Blade,Bladelet,Core,Chunk</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The text of each option is stored in the data. Put an option that contains a comma in double quotes: <code>MENU=Complete,"Proximal, nearly complete",Distal</code>. Avoid commas in options that conditions refer to, because condition values are also separated by commas (see <a href="#7-conditions-when-a-question-is-asked">§7</a>).</p>
+</section>
+<section id="codes-labels-and-definitions-menu_file" class="level2">
+<h2 class="anchored" data-anchor-id="codes-labels-and-definitions-menu_file">Codes, labels and definitions: <code>MENU_FILE=</code></h2>
+<p>For anything that needs definitions or stable short codes, put the options in a CSV file, conventionally in <code>schemas/menus/</code>, with a header row:</p>
+<pre class="csv"><code>code,label,definition
+FLT,Flint,"Fine-grained siliceous rock from chalk, glassy lustre"
+CHT,Chert,
+OTH,Other,Any other material. Describe it in the next question.</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[RAWMATERIAL]</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">TYPE</span><span class="ot">=</span><span class="st">MENU</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="dt">PROMPT</span><span class="ot">=</span><span class="st">Raw material</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="dt">MENU_FILE</span><span class="ot">=</span><span class="st">menus/RAWMATERIAL.csv</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong><code>code</code></strong> is what’s saved in the data file. Keep codes short, stable and free of spaces and commas. Conditions and checks refer to codes.</li>
+<li><strong><code>label</code></strong> (optional) is what analysts see everywhere in the app: buttons, the record panel, the table, filters, charts and dialogs. You can change a label at any time without touching the data.</li>
+<li><strong><code>definition</code></strong> (optional) appears under the options while the analyst moves between them, and is printed in the codebook. This is how a team applies the same criteria.</li>
+</ul>
+<p>The first column may also be headed <code>value</code> or <code>name</code>. The definition column may be headed <code>description</code>. Wrap a value in double quotes if it contains a comma. A file without a header row is read the E5 way: one option per line, each stored as typed.</p>
+<p>You don’t have to write the file by hand. In the <strong>Schema</strong> tab, type options one per line as <code>code | label | definition</code>, and RStone writes <code>schemas/menus/&lt;FIELD&gt;.csv</code> for you.</p>
+</section>
+<section id="which-one-to-use" class="level2">
+<h2 class="anchored" data-anchor-id="which-one-to-use">Which one to use</h2>
+<p>Both work, and one schema can mix them: a menu file for the lists that need labels or definitions, <code>MENU=</code> for the rest. <code>schemas/default.cfg</code> does exactly that: Raw material, Artifact class, Platform type, Termination, Tool type and Core type use files in <code>schemas/menus/default/</code>, and every other menu is a <code>MENU=</code> line.</p>
+<ul>
+<li><strong><code>MENU=</code> (the E5 way):</strong> everything stays in the <code>.cfg</code> file, and analysts see the options exactly as they’re stored. Use it when the stored values already read well (<code>Yes,No</code>, <code>Quartz,Chert</code>).</li>
+<li><strong><code>MENU_FILE=</code>:</strong> one more file per list, but analysts see readable labels and definitions while the data keeps short codes.</li>
+</ul>
+<p>In the Schema tab (<strong>Add field</strong> or <strong>Edit field</strong>), the options box decides for you:</p>
+<ul>
+<li><strong>One plain option per line</strong> (<code>Chert</code>) goes into the <code>.cfg</code> as <code>MENU=</code>. No file is created.</li>
+<li><strong>If any line has a label or a definition</strong> (<code>CHT | Chert | Fine-grained…</code>), the options go to a menu file and the <code>.cfg</code> gets a <code>MENU_FILE=</code> line. A question that already has a menu file keeps it, wherever it is, and every save rewrites that file. A new list goes to <code>schemas/menus/&lt;FIELD&gt;.csv</code>.</li>
+<li><strong>Several schemas in one RStone folder</strong> can each have a question with the same name. Keep their menu files apart in a subfolder per schema (<code>menus/default/</code>, <code>menus/mysite/</code>), so one schema’s list never replaces another’s.</li>
+</ul>
+<p><strong>To switch a question back to the one-file way</strong>, open it in <strong>Edit field</strong>, keep only the code on each line (delete the <code>| label | definition</code> parts) and save. The options move into the <code>.cfg</code> as <code>MENU=</code>, and analysts see the codes. The old CSV is no longer used, and you can delete it.</p>
+<p>In <strong>Schema file</strong>, a question with a menu file shows only its <code>MENU_FILE=</code> line, not its options. Edit those in <strong>Edit field</strong>.</p>
+<p>A menu file without a header row (one option per line, the E5 layout) also still works: each line is stored as typed.</p>
+</section>
+</section>
+<section id="6-sections" class="level1">
+<h1>6. Sections</h1>
+<p>A line <code>[*Name*]</code> starts a section, and every field after it belongs to that section until the next one.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[*Measurements*]</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">[LENGTH]</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="dt">...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Sections appear as the strip above the question. Filled segments are done (click one to go back), the labelled segment is where you are, and hatched segments don’t apply to the current record. The codebook is also organised by section.</p>
+</section>
+<section id="7-conditions-when-a-question-is-asked" class="level1">
+<h1>7. Conditions: when a question is asked</h1>
+<p>A condition names a field, optionally <code>NOT</code>, then one or more values separated by commas:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">CONDITION1</span><span class="ot">=</span><span class="st">BLANK Flake                ; asked when BLANK is Flake</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="dt">CONDITION1</span><span class="ot">=</span><span class="st">BLANK Flake,Blade,Bladelet ; asked when BLANK is any of these</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="dt">CONDITION1</span><span class="ot">=</span><span class="st">BLANK NOT Core,Chunk       ; asked when BLANK is anything else</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><p>Values are the stored <strong>codes</strong> (for a menu file, the <code>code</code> column), and they must match exactly, including capitals: <code>SpokeShave</code> and <code>Spokeshave</code> are different. A value that isn’t one of the field’s options is flagged as a warning when the schema is checked, because the question would never be asked for it.</p></li>
+<li><p>Several conditions combine with <strong>and</strong>. End a line with <code>OR</code> to combine it with the next line using <strong>or</strong>. An <code>OR</code> chain is evaluated first, then the <strong>and</strong> between chains:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">CONDITION1</span><span class="ot">=</span><span class="st">BLANK Flake</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="dt">CONDITION2</span><span class="ot">=</span><span class="st">CORTEX 0% OR</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="dt">CONDITION3</span><span class="ot">=</span><span class="st">CORTEX 1-50%</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">; asked when BLANK is Flake and (CORTEX is 0% or CORTEX is 1-50%)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p><strong>An unanswered field never satisfies a condition, not even a <code>NOT</code> condition.</strong> A question that depends on something left empty isn’t asked.</p></li>
+<li><p>While recording, if an earlier answer changes so that a question no longer applies, its answer is cleared automatically, so old answers never linger in fields that weren’t asked. (The edit dialog shows every field and doesn’t clear anything.)</p></li>
+</ul>
+<p>The <strong>yes/no gate</strong> is a handy pattern for optional long answers:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[HASNOTES]</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="dt">TYPE</span><span class="ot">=</span><span class="st">MENU</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="dt">PROMPT</span><span class="ot">=</span><span class="st">Add a note?</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="dt">MENU</span><span class="ot">=</span><span class="st">Yes,No</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="kw">[NOTES]</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="dt">TYPE</span><span class="ot">=</span><span class="st">NOTE</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="dt">PROMPT</span><span class="ot">=</span><span class="st">Notes</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="dt">CONDITION1</span><span class="ot">=</span><span class="st">HASNOTES Yes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="8-required-and-conditionally-required" class="level1">
+<h1>8. Required and conditionally required</h1>
+<ul>
+<li><code>REQUIRED=True</code>: the question can’t be skipped when it’s asked. If it isn’t asked because its conditions don’t hold, it’s simply left empty.</li>
+<li><code>REQUIRED_IF=</code> uses the syntax of <strong>one</strong> condition. The question is required only when that condition holds: <code>REQUIRED_IF=RAWMATERIAL OTH</code>.</li>
+<li>If no field in the schema is required, the first field is treated as required.</li>
+</ul>
+<p>Errors (a missing required answer, a number out of range, a pattern mismatch, a duplicate ID) appear in red under the question and must be fixed before moving on. If a required answer turns out to be missing when the record is saved, RStone takes you straight to it.</p>
+</section>
+<section id="9-soft-checks-warnings-that-can-be-overridden" class="level1">
+<h1>9. Soft checks: warnings that can be overridden</h1>
+<p>Some values are usually mistakes but are occasionally right: a width larger than the length on a side-struck flake, thickness larger than width on a chunk. A soft check catches these while the piece is still in your hand, without blocking genuine exceptions.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[WIDTH]</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="dt">TYPE</span><span class="ot">=</span><span class="st">NUMERIC</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="dt">PROMPT</span><span class="ot">=</span><span class="st">Width (mm)</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="dt">CHECK1</span><span class="ot">=</span><span class="st">WIDTH &lt;= LENGTH | Width is larger than length</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="kw">[WEIGHT]</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="dt">TYPE</span><span class="ot">=</span><span class="st">NUMERIC</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="dt">PROMPT</span><span class="ot">=</span><span class="st">Weight (g)</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="dt">CHECK1</span><span class="ot">=</span><span class="st">WEIGHT &gt; 0 | A weight of zero is unusual</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="kw">[KIND]</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="dt">TYPE</span><span class="ot">=</span><span class="st">MENU</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="dt">MENU</span><span class="ot">=</span><span class="st">A,B</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="dt">CHECK1</span><span class="ot">=</span><span class="st">KIND != 'B' | B is rare at this site</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The format is <code>FIELD operator VALUE | message</code>:</p>
+<ul>
+<li><p><strong>Operators:</strong> <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>=</code>, <code>!=</code>.</p></li>
+<li><p><strong>The value</strong> is another field’s name, a number, or text in single quotes.</p></li>
+<li><p><strong>The message</strong> after <code>|</code> is shown to the analyst. Leave it out and RStone writes one for you.</p></li>
+<li><p>Numbers are compared as numbers; a decimal comma is understood. Text can only be compared with <code>=</code> or <code>!=</code>.</p></li>
+<li><p><strong>IF, optional:</strong> a check can apply to some pieces only. Add <code>IF</code> and a second comparison before the <code>|</code>, and the check runs only on records where that comparison holds:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="dt">CHECK1</span><span class="ot">=</span><span class="st">PORTION = 'Complete' IF CLASS = 'CompFlake' | A complete flake should have Portion = Complete</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This catches two answers that contradict each other, which conditions can’t do: a complete flake recorded as proximal would otherwise go on to be asked the questions for complete flakes.</p></li>
+<li><p><strong>A check is skipped while either value is empty</strong> (and while a value in its IF is empty). It runs as soon as both values are known, whichever of the two questions is answered second, and again if you go back and change either one.</p></li>
+</ul>
+<p><strong>What the analyst sees.</strong> A yellow note under the question, for example <em>“Width is larger than length (52.1 vs 23.4). Press Enter again to keep this value, or correct it.”</em> Pressing Enter (or Next) again, or choosing the same menu answer again, keeps the value. In the edit dialog, the warning appears at the top, and choosing <strong>Save changes</strong> a second time keeps the values.</p>
+<p><strong>Afterwards.</strong> Every record that kept a value despite a check is listed in <strong>Explore &amp; check → Data quality</strong> as <em>Check: …</em>, so the exceptions can be reviewed together.</p>
+<p>Checks don’t block anything, so adding or removing one mid-project is always safe and doesn’t start a new schema version.</p>
+</section>
+<section id="10-record-ids" class="level1">
+<h1>10. Record IDs</h1>
+<ul>
+<li>The field marked <code>UNIQUE=True</code> is the record ID. If none is marked, the first field is used. Mark <strong>only one</strong> field: only the first <code>UNIQUE</code> field is enforced.</li>
+<li>A duplicate ID is refused as soon as it’s entered, and again when the record is saved, so a record can never be overwritten by accident.</li>
+<li>What the ID box holds after a save is set in <strong>Settings → Data entry</strong>: <em>kept the same</em> (you edit it) or <em>auto-incremented</em> (<code>EX-0041</code> becomes <code>EX-0042</code>; leading zeros are kept).</li>
+<li><code>Ctrl+D</code> and <em>New from this</em> start the copy with the next number when the ID ends in digits (otherwise the ID box starts empty).</li>
+<li>Use <code>PATTERN=</code> to enforce your ID format, for example <code>PATTERN=^EX-[0-9]{4}$</code>.</li>
+</ul>
+</section>
+<section id="11-columns-rstone-adds" class="level1">
+<h1>11. Columns RStone adds</h1>
+<p>Don’t declare these; they’re added automatically.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DATEOFDATAENTRY</code></td>
+<td>When the record was saved, as <code>YYYY-MM-DD HH:MM:SS</code> on the computer’s clock.</td>
+</tr>
+<tr class="even">
+<td><code>SCHEMAVERSION</code></td>
+<td>The schema version the record was entered with (see <a href="#12-schema-versions-and-changing-a-schema-mid-project">§12</a>). Empty for records saved with early versions of RStone, which didn’t store it.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="12-schema-versions-and-changing-a-schema-mid-project" class="level1">
+<h1>12. Schema versions and changing a schema mid-project</h1>
+<p>Every saved record, and every record changed in the edit dialog, stores <code>SCHEMAVERSION</code>, such as <code>1.0@3f9a2c1d</code>: your <code>VERSION=</code> if you set one, then a fingerprint of the schema’s meaning (fields, prompts, types, options, labels, conditions, ranges, patterns, required, ID). The fingerprint changes when any of these changes. It doesn’t change for comments, layout, help text, definitions or soft checks.</p>
+<p>Each version is archived the first time it’s loaded, in <code>schemas/history/&lt;schema&gt;@&lt;fingerprint&gt;.json</code> (with all options, labels and definitions) plus a copy of the <code>.cfg</code>. Records entered months ago can always be interpreted. Data quality also uses the archive to avoid flagging a record as missing a question that was added after it was entered (only for records that have a schema version stored).</p>
+<p>Changing a schema during a project is sometimes necessary. Some changes are safe; others change what existing data means.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>Safe?</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Add a question</td>
+<td>Yes</td>
+<td>Old records have it empty. Answer it for them with <strong>Fill in a question</strong> in View records (see below). Data quality doesn’t flag the earlier records for it, as long as they have a schema version stored.</td>
+</tr>
+<tr class="even">
+<td>Add a menu option</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Change a prompt, help text, label or definition</td>
+<td>Yes</td>
+<td>The data is unchanged. (A prompt or label change gives a new fingerprint, so the archive keeps both wordings.)</td>
+</tr>
+<tr class="even">
+<td>Add, remove or edit a soft check</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Remove a question</td>
+<td>Yes</td>
+<td>Its column and data are kept in the file, just no longer asked.</td>
+</tr>
+<tr class="even">
+<td>Make a range or pattern stricter</td>
+<td>Careful</td>
+<td>Old records outside it are listed in Data quality.</td>
+</tr>
+<tr class="odd">
+<td>Change a condition</td>
+<td>Careful</td>
+<td>Old records follow the old rule. Say so in the schema <code>DESCRIPTION</code> or project notes.</td>
+</tr>
+<tr class="even">
+<td><strong>Rename or recode an option</strong></td>
+<td><strong>No</strong></td>
+<td>Old records keep the old code, which is no longer in the menu. Add a new option instead, and if needed change the old records to it with <strong>Change several records</strong> in View records. To show an option more clearly without changing its code, change its label instead: that is always safe.</td>
+</tr>
+<tr class="odd">
+<td><strong>Rename a field</strong></td>
+<td><strong>No</strong></td>
+<td>The data stays in the old column. Add a new field instead.</td>
+</tr>
+</tbody>
+</table>
+<p>For any change, bump <code>VERSION=</code>, tell the team, and finish any record in progress first: applying a schema restarts the current record.</p>
+<p><strong>Answering a new question for records you already have.</strong> In View records, filter to the records you want (or none for all), then choose <strong>Fill in a question</strong>. Pick the question; by default RStone goes through only the records where it’s still empty and where it applies (its conditions are met), and tells you how many that is. Data entry then shows that one question for each record in turn, with the record’s other answers beside it. Answer with the usual buttons and keys: the answer is saved straight away and the next record opens. Esc (<em>Skip</em>) leaves a record as it is, Shift+Enter goes back one, and <em>Stop</em> ends it early. Each answer is in the audit log as <em>fill-in</em>. Fill in and Change several records change only that one answer, so the record keeps the schema version it was entered with.</p>
+</section>
+<section id="13-editing-a-schema-in-the-app" class="level1">
+<h1>13. Editing a schema in the app</h1>
+<p>The <strong>Schema</strong> tab has five tabs. The first three are forms for one question at a time, and most changes are made there: what the question is on the left, when it is asked on the right. <strong>Schema file</strong> has the whole file as text, for bigger changes. Use whichever you prefer: the forms write the same text you would type.</p>
+<ul>
+<li><strong>Edit field:</strong> pick a question from the list, grouped by section, and change any of the settings listed under <em>Add field</em>. Under its conditions, <strong>In the schema file</strong> shows the question’s lines as they are saved now. Saving rewrites the field’s menu file, if it has one, or moves its options into the <code>.cfg</code> when they’re plain (see <a href="#which-one-to-use">§5</a>). Settings the form doesn’t show (<code>REQUIRED_IF</code>, <code>UNIQUE</code>, comments) are kept, and so is the section. If nothing has changed, the file is left exactly as it is; saves keep the file’s line endings, so a schema made on Windows stays a Windows file. <em>Reset to current</em> goes back to what is saved.</li>
+<li><strong>Add field:</strong> the question as analysts will see it, the field name (the column in the data file), the type of answer (a menu, a short text, a number, a note, true or false, or an image) and <strong>Place it</strong>: at the start of any section, after any question, or at the end. Then the optional settings: help text, a figure with its caption, menu options as <code>code | label | definition</code>, the minimum and maximum for a number, a pattern for a text or a number, soft checks, required, carried over, and conditions.</li>
+<li><strong>When to ask it,</strong> in both forms: each row reads as a sentence. Pick a question, then <em>is</em> or <em>is not</em>, then its answers; for a menu question the answers are picked from its options, so they can’t be mistyped. <em>Is not</em> means the question has an answer, and not one of these. Between rows, choose <em>and</em> or <em>or</em>. Under the rows, <strong>In words</strong> spells out the rule as RStone will apply it: rows joined by <em>or</em> form a group, and every group must hold, so “A or B, and C” means (A or B) and C. The rows are written as <code>CONDITION1</code>, <code>CONDITION2</code>… exactly as in <a href="#7-conditions-when-a-question-is-asked">§7</a>.</li>
+<li><strong>Reorder / delete:</strong> pick a question, then <em>Move up</em> and <em>Move down</em> one step at a time (at the edge of a section the question moves into the next section), or <em>Move to</em> a place chosen from the same list as <em>Place it</em>. <em>Delete question</em> removes it from the schema; its lines in the file are shown beside the list first. Deleting a field doesn’t delete its data.</li>
+<li><strong>Schema file:</strong> the whole <code>.cfg</code> file as text, for comments, changes to several questions at once, or settings the forms don’t show. It has line numbers, long lines fold at the edge of the window (a folded part has no number of its own), and question headers, settings, comments and the <code>NOT</code>/<code>OR</code>/<code>IF</code> of conditions are in colour. <strong>Ctrl+F</strong> finds and <strong>Ctrl+H</strong> replaces. <em>Validate</em> checks it without saving; <em>Apply &amp; save</em> checks it, saves it and reloads it.</li>
+<li><strong>Info:</strong> a summary of the loaded schema.</li>
+</ul>
+<p>Every save is checked first (see <a href="#17-checking-a-schema-errors-and-warnings">§17</a>), so a schema with errors is never written. That includes changes that would break another field: deleting a field that another field’s condition uses is refused, with the condition named. Warnings are shown after saving, and under the text in <strong>Schema file</strong>. You can also edit the file in any text editor; reload it in Settings → Schema file → <em>Load selected schema</em>, and any problems are listed as it loads.</p>
+</section>
+<section id="14-a-complete-example-the-default-schema" class="level1">
+<h1>14. A complete example: the default schema</h1>
+<p><a href="https://github.com/ArmandoFalcucci/RStoneCollector/blob/main/schemas/default.cfg"><code>schemas/default.cfg</code></a> records the attributes most lithic studies have in common, and between them its 32 questions use every kind of setting. Comments in the file say what each part shows. A complete flake gets 21 questions, a core 16.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Questions</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Context</td>
+<td>Specimen ID, Square, Layer</td>
+<td>Project settings in <code>[RStone]</code>, including <code>VERSION=</code>. A unique ID with <code>PATTERN=</code> and help text. Square and layer carried over with <code>CARRY=True</code>.</td>
+</tr>
+<tr class="even">
+<td>Raw material</td>
+<td>Raw material, Describe the raw material, Burnt?</td>
+<td>A menu file with codes, labels and definitions. A question asked only when the answer is <em>Other</em>, and required when it’s asked.</td>
+</tr>
+<tr class="odd">
+<td>Class</td>
+<td>Artifact class, Blank of the tool</td>
+<td>A question asked only for retouched tools.</td>
+</tr>
+<tr class="even">
+<td>Completeness and cortex</td>
+<td>Completeness, Cortex cover</td>
+<td><code>OR</code>: completeness is asked for flakes, blades and bladelets, and for tools made on one.</td>
+</tr>
+<tr class="odd">
+<td>Dorsal face</td>
+<td>Number of dorsal scars, Dorsal scar pattern</td>
+<td>An <code>OR</code> chain combined with <strong>and</strong> a <code>NOT</code> condition (not for fully cortical pieces). A numeric range. A condition on a number (<code>NOT 0,1</code>).</td>
+</tr>
+<tr class="even">
+<td>Platform and termination</td>
+<td>Platform type, Platform width, Platform thickness, Bulb of percussion, Termination</td>
+<td>Conditions that follow an earlier answer. Soft checks against measurements taken later. A figure with a caption, opened from the question.</td>
+</tr>
+<tr class="odd">
+<td>Retouch</td>
+<td>Tool type, Retouch position, Retouch location, Retouch extent</td>
+<td>Questions asked only for retouched tools.</td>
+</tr>
+<tr class="even">
+<td>Core</td>
+<td>Core type, Number of scars on the core, Main products</td>
+<td>Questions asked only for cores.</td>
+</tr>
+<tr class="odd">
+<td>Measurements</td>
+<td>Length, Width, Thickness, Mass</td>
+<td><code>REQUIRED_IF</code>: length is required only for complete pieces. A pattern with its message: numbers written in full (<code>0.3</code>, not <code>.3</code>). Soft checks, including an upper limit that catches a slipped decimal point.</td>
+</tr>
+<tr class="even">
+<td>Documentation</td>
+<td>Photographed?, Photo, Add a note?, Notes</td>
+<td>An image field, and the yes/no gate in front of a notes box.</td>
+</tr>
+</tbody>
+</table>
+<p>The menu files are in <a href="https://github.com/ArmandoFalcucci/RStoneCollector/tree/main/schemas/menus/default"><code>schemas/menus/default/</code></a> and the figure is <a href="https://github.com/ArmandoFalcucci/RStoneCollector/blob/main/schemas/figures/TERMINATION.svg"><code>schemas/figures/TERMINATION.svg</code></a>. The definitions are short working definitions in common use. Replace them with your project’s own criteria.</p>
+<p>Two settings aren’t used, because a plain menu reads better here: <code>TYPE=BOOLEAN</code> (see <a href="#4-field-types">§4</a>) and a menu option in double quotes (see <a href="#5-menus-codes-labels-and-definitions">§5</a>).</p>
+<p>To adapt the schema, save a copy under your project’s name first (<code>schemas/mysite.cfg</code>), with its menu files in their own folder (<code>schemas/menus/mysite/</code>), and change the copy. The example data in <code>examples/example-data.csv</code> follow <code>default.cfg</code> as it’s distributed. They’re opened from the welcome dialog: see the <a href="./USER_GUIDE.html#the-example-project">user guide</a>.</p>
+</section>
+<section id="15-importing-an-xlsform-odk-kobotoolbox" class="level1">
+<h1>15. Importing an XLSForm (ODK, KoboToolbox)</h1>
+<p><strong>Settings → Schema file → import an XLSForm</strong> converts a form designed as an XLSForm into a new schema with its own data file. Your current schema and data aren’t touched.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>XLSForm</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>text</code>, <code>barcode</code></td>
+<td><code>TEXT</code> (<code>NOTE</code> with the <code>multiline</code> appearance)</td>
+</tr>
+<tr class="even">
+<td><code>integer</code>, <code>decimal</code>, <code>range</code></td>
+<td><code>NUMERIC</code> (a range’s start and end become <code>MIN</code>/<code>MAX</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>select_one list</code> + the <code>choices</code> sheet</td>
+<td><code>MENU</code> with a menu file. Choice <code>name</code> becomes the code, <code>label</code> the label, and an optional <code>definition</code> or <code>description</code> column the definition.</td>
+</tr>
+<tr class="even">
+<td><code>image</code></td>
+<td><code>IMAGE</code></td>
+</tr>
+<tr class="odd">
+<td><code>date</code></td>
+<td><code>TEXT</code> with a <code>YYYY-MM-DD</code> pattern</td>
+</tr>
+<tr class="even">
+<td><code>label</code>, <code>hint</code>, <code>required</code></td>
+<td><code>PROMPT</code>, <code>HELP</code>, <code>REQUIRED</code></td>
+</tr>
+<tr class="odd">
+<td><code>relevant</code></td>
+<td><code>CONDITION</code> lines: comparisons with <code>=</code>, <code>!=</code>, <code>selected()</code>, <code>not()</code>, joined by <code>and</code>, or by <code>or</code> (in brackets when mixed with <code>and</code>)</td>
+</tr>
+<tr class="even">
+<td><code>constraint</code>: <code>. &gt;= 0 and . &lt;= 500</code></td>
+<td><code>MIN</code> / <code>MAX</code></td>
+</tr>
+<tr class="odd">
+<td><code>constraint</code>: <code>regex(., '...')</code></td>
+<td><code>PATTERN</code>, with the <code>constraint_message</code> as its <code>PATTERN_MESSAGE</code></td>
+</tr>
+<tr class="even">
+<td><code>constraint</code>: <code>. &lt;= ${other}</code></td>
+<td>a soft check, with the <code>constraint_message</code> as its message</td>
+</tr>
+<tr class="odd">
+<td><code>begin_group</code> / <code>end_group</code></td>
+<td>sections</td>
+</tr>
+<tr class="even">
+<td><code>settings</code> sheet: <code>form_id</code>, <code>form_title</code>, <code>version</code></td>
+<td><code>TABLE</code>, <code>DESCRIPTION</code>, <code>VERSION</code></td>
+</tr>
+</tbody>
+</table>
+<p>A question named like an ID (<code>id</code>, <code>specimen_id</code>, <code>catalogue_no</code>, <code>find_number</code>…) becomes the record ID. Otherwise an <code>ID</code> field is added first.</p>
+<p>Anything that can’t be converted is listed in the import notes rather than lost silently: <code>select_multiple</code> becomes text, while calculations, repeats, notes, device metadata and more complex expressions are skipped. One difference to remember: in ODK a <code>!=</code> condition is true when the other question is empty, but in RStone it isn’t (see <a href="#7-conditions-when-a-question-is-asked">§7</a>).</p>
+<p>An example form is in <a href="https://github.com/ArmandoFalcucci/RStoneCollector/blob/main/examples/lithic-form-xlsform-example.xlsx"><code>examples/lithic-form-xlsform-example.xlsx</code></a>.</p>
+</section>
+<section id="16-compatibility-with-e5" class="level1">
+<h1>16. Compatibility with E5</h1>
+<p>RStone reads the CFG format of E5 by Shannon McPherron (<a href="https://github.com/surf3s/E5" class="uri">https://github.com/surf3s/E5</a>): blocks, <code>TYPE</code>, <code>PROMPT</code>, <code>MENU</code>, <code>MENU_FILE</code> (one per line), <code>CONDITION</code>s with <code>NOT</code>/<code>OR</code>, <code>CARRY</code>, <code>UNIQUE</code> and <code>REQUIRED</code>. E5’s other settings are ignored. RStone adds sections, <code>HELP</code>, quoted menu options, menu files with codes/labels/definitions, <code>MIN</code>/<code>MAX</code>, <code>PATTERN</code> (with <code>PATTERN_MESSAGE</code>), <code>REQUIRED_IF</code>, <code>CHECK</code>s, and the <code>VERSION</code>/<code>DESCRIPTION</code>/<code>AUTHOR</code> project settings.</p>
+</section>
+<section id="17-checking-a-schema-errors-and-warnings" class="level1">
+<h1>17. Checking a schema: errors and warnings</h1>
+<p>RStone checks a schema whenever it’s validated, saved, uploaded or loaded.</p>
+<p><strong>Errors</strong> are mistakes that would stop questions from working. <em>Validate</em> lists them all, <em>Apply &amp; save</em> and the Add / Edit / Reorder / Delete field forms refuse to save while there are any, and if a schema with errors is loaded (for example after editing it in a text editor), a dialog lists them before anyone records.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Error</th>
+<th>What it means and how to fix it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>Schema has no field definitions</em></td>
+<td>Add at least one <code>[FIELD]</code> block.</td>
+</tr>
+<tr class="even">
+<td><em>X is defined more than once</em></td>
+<td>Two blocks have the same name, and the second would silently replace the first. Rename or remove one.</td>
+</tr>
+<tr class="odd">
+<td><em>X: CONDITION1 refers to Y, which isn’t a field in this schema</em></td>
+<td>A misspelt or deleted field: the question would never be asked. Correct the name, or remove the condition. The same for <code>REQUIRED_IF</code>.</td>
+</tr>
+<tr class="even">
+<td><em>X: CONDITION1=… should be a field name then its values</em></td>
+<td>Write it as <code>FIELD value1,value2</code>, for example <code>BLANK Flake,Blade</code>.</td>
+</tr>
+<tr class="odd">
+<td><em>X: CONDITION1 refers to the field itself</em></td>
+<td>A question can’t depend on its own answer.</td>
+</tr>
+<tr class="even">
+<td><em>X: PATTERN=… isn’t a valid regular expression</em></td>
+<td>Data entry would fail on this question. Check the brackets; see <a href="#10-record-ids">§10</a> for examples.</td>
+</tr>
+<tr class="odd">
+<td><em>X: PATTERN_MESSAGE= is the message for a PATTERN=, and there’s no PATTERN= here</em></td>
+<td>Add the <code>PATTERN=</code>, or remove the message.</td>
+</tr>
+<tr class="even">
+<td><em>X: MIN=… isn’t a number</em> / <em>MIN is larger than MAX</em></td>
+<td>Correct the range.</td>
+</tr>
+<tr class="odd">
+<td><em>X is a MENU with no options</em></td>
+<td>Add <code>MENU=</code> or <code>MENU_FILE=</code>, or change the type.</td>
+</tr>
+<tr class="even">
+<td><em>X: the menu file … wasn’t found</em></td>
+<td>Check the path, relative to <code>schemas/</code>, and that the file was copied along with the <code>.cfg</code>.</td>
+</tr>
+<tr class="odd">
+<td><em>X: menu option ‘Y’ is listed twice</em></td>
+<td>Remove the duplicate from <code>MENU=</code> or the menu file.</td>
+</tr>
+<tr class="even">
+<td><em>X: CHECK refers to unknown field ‘Y’</em></td>
+<td>Correct the field name in the check. Field names aren’t case-sensitive.</td>
+</tr>
+<tr class="odd">
+<td><em>Field X: can’t read the check ‘…’</em></td>
+<td>Write it as <code>FIELD &lt;= OTHERFIELD \| message</code>, with one of <code>&lt; &lt;= &gt; &gt;= = !=</code>.</td>
+</tr>
+<tr class="even">
+<td><em>[X Y]: a field name can’t contain spaces, commas, quotes or ‘=’</em></td>
+<td>Use letters, digits and underscores, for example <code>EDGE_ANGLE</code>.</td>
+</tr>
+<tr class="odd">
+<td><em>SCHEMAVERSION is filled in by RStone</em></td>
+<td>Rename the field.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Warnings</strong> are probably typos, but might be intended. They’re listed by <em>Validate</em>, under the editor after saving, and in a notification when the schema loads. They don’t block anything.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Warning</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>X: CONDITION1 uses Y, which is not an option of Z</em></td>
+<td>The question is never asked for that value. Usually a typo or a difference in capitals (conditions use the codes, exactly).</td>
+</tr>
+<tr class="even">
+<td><em>X: TYPE=… isn’t a known type</em></td>
+<td>The question is asked as a text answer. Known types are in <a href="#4-field-types">§4</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>Other messages:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Message</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>Figure file not found: …</em> (in the pop-up and the codebook)</td>
+<td>Check the <code>FIGURE=</code> path, relative to <code>schemas/</code>, or choose the image again in Edit field.</td>
+</tr>
+<tr class="even">
+<td><em>A figure must be a PNG, JPG, GIF, SVG or WebP image</em></td>
+<td>Save the figure in one of those formats and choose it again.</td>
+</tr>
+<tr class="odd">
+<td><em>The option ‘…’ contains a semicolon</em> (Add / Edit field)</td>
+<td>Use a comma, a dash or a slash instead: in a <code>.cfg</code> file a <code>;</code> starts a comment.</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/armandofalcucci\.github\.io\/RStoneCollector\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>RStone 2.0 · MIT licence</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0).</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

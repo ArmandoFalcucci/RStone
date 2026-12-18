@@ -1,22 +1,20 @@
-# Third-party notices and attributions
+# Third-party notices
 
-RStone is an independent R/Shiny implementation of a conditional data-entry workflow for lithic analysis. It is not affiliated with or endorsed by the original authors of the projects acknowledged below.
+RStone is not affiliated with or endorsed by the authors of the projects below.
 
-## E5 (configuration file format and conditional-entry concept)
+## E5
 
-RStone reuses the configuration file (CFG) format and the conditional data-entry concept originally developed for **E5** by **Shannon P. McPherron** (Max Planck Institute for Evolutionary Anthropology).
+RStone uses the configuration-file (CFG) format and the conditional data-entry approach of E5 by Shannon P. McPherron (Max Planck Institute for Evolutionary Anthropology).
 
 - Project: <https://github.com/surf3s/E5>
-- License: MIT License
+- License: MIT
 - Copyright (c) 2024 Shannon P. McPherron
 
-E5 is itself based on E4 (Shannon McPherron with Harold L. Dibble) and ultimately on Entrer Trois (with Simon Holdaway). The CFG-based wizard approach and the idea of conditional fields auto-skipping when their conditions are not met are taken from this lineage.
+E5 builds on E4 (Shannon McPherron with Harold L. Dibble) and on Entrer Trois (with Simon Holdaway). The idea of a schema-driven sequence of questions, where a question is skipped when its conditions aren't met, comes from this line of programs.
 
-RStone is an **independent re-implementation in R/Shiny**; it does not include any source code from E5. The CFG syntax has been extended with section markers `[*Section Name*]`, numeric ranges `MIN=`/`MAX=`, regex `PATTERN=`, conditional `REQUIRED_IF=`, and external `MENU_FILE=` lookups.
+RStone was written separately in R and Shiny and contains no E5 code. It adds to the CFG syntax: sections (`[*Section Name*]`), numeric ranges (`MIN=`, `MAX=`), patterns (`PATTERN=`), conditional requirements (`REQUIRED_IF=`), option files (`MENU_FILE=`) with labels and definitions, help text, figures and soft checks.
 
-The full text of the E5 MIT License is reproduced below for reference.
-
----
+The E5 license:
 
 ```
 MIT License
@@ -42,19 +40,19 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
----
+## R packages
 
-## R package dependencies
+RStone needs these packages from CRAN. None of their code is included in this repository; `install.R` installs them.
 
-RStone uses the following CRAN packages, each distributed under its own open-source license. Full license texts are available on each package's CRAN page (https://cran.r-project.org/package=PKGNAME):
+- GPL: shiny, shinydashboard, shinyWidgets, DT, base64enc, rmarkdown, foreign
+- MIT: shinyjs, ggplot2, dplyr, readr, tidyr, scales, rlang, later, jsonlite, readxl, zip, testthat, shinyAce (which includes the Ace editor, under a BSD license)
 
-- shiny, shinydashboard, shinyjs (GPL-3)
-- DT, ggplot2, dplyr, readr, tidyr, scales, rlang, later (MIT / GPL)
-- jsonlite, base64enc (MIT)
-- testthat (MIT)
+The exact license of each package is on its CRAN page, `https://cran.r-project.org/package=NAME`.
 
-No code from these packages is bundled with RStone; they are installed at runtime from CRAN.
+## Fonts
 
-## Bundled schemas
+`www/fonts/` contains Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono (Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors, designed for the Braille Institute of America), under the SIL Open Font License 1.1. The license texts are in `www/fonts/OFL-AtkinsonHyperlegibleNext.txt` and `www/fonts/OFL-AtkinsonHyperlegibleMono.txt`. The font files are unmodified copies from Fontsource.
 
-RStone ships with `schemas/default.cfg`, a generic lithic-analysis starter written for RStone. Worked, site-specific schemas live in `schemas/examples/` — for example a Boomplaas Cave assemblage schema (`schemas/examples/boomplaas.cfg`), if provided. In any such schema the variable list, menu options, and condition structure are the schema author's; the conditional-entry framework around them is RStone's. Reuse or replace these schemas freely with your own CFG.
+## Schemas and example data included
+
+`schemas/default.cfg`, its menu files in `schemas/menus/default/` and the drawing `schemas/figures/TERMINATION.svg` were written and drawn for RStone. The menu definitions are short working definitions in common use. The example data in `examples/example-data.csv` are invented: 60 made-up pieces, not from any real site or collection. Use all of these, change them or replace them with your own.

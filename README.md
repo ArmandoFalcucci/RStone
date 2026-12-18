@@ -1,226 +1,139 @@
-# RStone
-**Development version, testing phase.**
+# <img src="www/rstone-logo.svg" alt="" height="56" align="top"> RStone
 
-**A wizard-style data-entry and quality-control app for lithic analysis.** RStone walks you through recording one field at a time — conditional fields auto-skip when they don't apply, values carry forward sensibly, and each attribute appears in a live panel on the right as you confirm it. Your data lives in a plain CSV (with a parallel JSON copy) that you can back up, version, and push to GitHub straight from the app. Beyond data entry, RStone edits records in several ways, gives you quick visual and data-quality checks to catch recording errors early, and exports everything — figures, tables, and the underlying **R code** — so the real analysis you do downstream is reproducible.
+RStone records lithic attributes piece by piece, and lets you analyse them as the data come in: you can check, chart and test the assemblage at the end of every session, not only once recording is over. It is written in R, runs on your own computer, and every chart, table and test it shows comes with the R code that reproduces it. RStone is being tested on real assemblages, so things may still change.
 
-The variable set is **fully user-configurable**. RStone reads its schema from a plain-text CFG file that you can edit right inside the app (or in any text editor), and the wizard adapts automatically — no code changes needed. RStone ships with [`schemas/default.cfg`](schemas/default.cfg) as a generic starting point; drop any additional `.cfg` files into `schemas/` and switch between them in Settings.
+![The data entry screen](docs/images/data-entry.png)
 
-The conditional data-entry concept and CFG format originate in **E5** by Shannon McPherron (<https://github.com/surf3s/E5>). RStone is an independent R/Shiny re-implementation that extends the idea considerably — see [What RStone adds](#what-rstone-adds) below and [`NOTICE.md`](NOTICE.md) for full attribution.
+**Recording.** The app asks one question at a time and skips the ones that don't apply to the piece in hand, so there are no platform questions for a chip, for example. Most answers take a single key press. Everything entered so far for the piece is listed beside the question, and any answer can be clicked and changed. Records are saved to a plain CSV file (with a JSON copy) in the project folder, which you can back up, open anywhere and keep under Git.
 
-> **Setting up RStone for your own project?** See [DISTRIBUTION.md](DISTRIBUTION.md) — it walks you through cloning, pointing the project at your own GitHub repo, and the daily commit workflow.
+**Checking and first analysis.** Next to data entry, **Explore & check** works on the records as they stand:
 
----
+- a data quality check lists rule breaks, skipped questions and unusual measurements, and each record opens with a click to fix it
+- charts, summary tables and exploratory tests with effect sizes, for any question or measurement and any subset of the records
+- a report builder turns the charts you choose into a Quarto document (your text, with the R code for every figure, table and test) that renders as a web page or a Word file, or into a PDF handout
 
-## What RStone adds
+The exported R code reproduces exactly what the app shows, so a first look at the data can grow into the analysis you publish.
 
-RStone keeps the one-question-at-a-time, auto-skip philosophy of E5 and builds a full analysis environment around it:
+![A chart, its table and an exploratory test in Build your own](docs/images/explore.png)
 
-- **Edit your schema live in the app.** The Schema tab lets you add, edit, reorder, and delete fields through friendly forms — with validation before anything is written — or edit the raw CFG directly. No restart, no external tools.
-- **A live attribute panel.** As you confirm each field, it appears in the **Current Record** panel on the right, so you always see what you've entered so far.
-- **Several ways to edit records.** Fix the last record, duplicate one as the basis for the next, edit any row from the table, or **mass-edit** every record matching a filter at once — all validated and audit-logged.
-- **Quick checks, not a stats suite.** Auto overview charts and a **Build-Your-Own** plot builder for eyeballing distributions and spotting errors, plus a **Data Quality** panel that flags missing values, rule-breaking entries, duplicate IDs, and numeric outliers so you fix them before analysis. Serious statistics happen downstream in R — see the next point.
-- **Reproducible by design.** Every analysis exports as a runnable **R script**, alongside publication-ready **PNG/JPG at 300 dpi** and **CSV** tables. A **Report Builder** compiles captured plots into a single PDF.
-- **Your data stays safe.** Atomic CSV writes (no half-written files), automatic **rolling `.bak` backups**, a lock file for shared drives, structured logging, and a full **audit log** of every change.
-- **Version control from the app.** Commit and push your CSV, JSON, and audit log to **GitHub** directly from the Export & Git tab — your off-machine backup and full history in one step.
-- **Images, sections, and validation.** `IMAGE` fields with inline previews, `[*Section*]` breadcrumbs, and per-field rules (`MIN`/`MAX`, regex `PATTERN`, menu membership, conditional-required).
+**The schema.** The questions are defined in a text file, the schema, which you can edit in the app or in a text editor. `schemas/default.cfg` records the attributes most lithic studies have in common, and uses every kind of setting a schema can have. It's both a worked example and a starting point to adapt to your own recording system.
 
-## Folder layout
+The idea of conditional, one-question-at-a-time entry and the CFG schema format come from [E5](https://github.com/surf3s/E5) by Shannon McPherron. RStone is a separate program written in R and doesn't contain any E5 code (see [Credits](#credits)).
 
-```
-RStone/
-├── app.R                    ← Shiny UI + bootstrap (~580 lines)
-├── helpers.R                ← parsing, validation, atomic I/O, audit
-├── stats_helpers.R          ← ANOVA / chi-square / PCA / CA
-├── install.R                ← one-time package installer
-├── README.md
-├── NOTICE.md                ← third-party attributions + E5 license
-├── DISTRIBUTION.md          ← per-user setup & git workflow
-├── CITATION.cff             ← how to cite RStone
-├── LICENSE                  ← MIT
-├── .gitignore
-├── config.example.json      ← copy of the settings the app creates on first run
-├── modules/
-│   ├── ui_panels.R
-│   ├── filter_module.R      ← reusable dynamic multi-select filters
-│   ├── script_export.R      ← R-script generation for reproducibility
-│   ├── server_wizard.R
-│   ├── server_view.R
-│   ├── server_reports.R
-│   ├── server_builder.R     ← Build-Your-Own + Report Builder
-│   ├── server_schema.R
-│   └── server_meta.R        ← settings, export, git
-├── schemas/
-│   ├── default.cfg          ← generic starter (shipped)
-│   └── README.md            ← CFG syntax guide
-├── assets/                  ← optional logo.(svg|png|jpg)
-├── data/                    ← your CSV + JSON (+ images/) — committed
-├── backups/                 ← rolling backups (gitignored)
-├── log/                     ← rstone.log (gitignored)
-└── tests/
-    └── testthat/
-        └── test-helpers.R
+## Getting started
+
+You need R 4.2 or later. RStudio is recommended but not required. In RStudio, open the folder by double-clicking `RStone.Rproj` (or **File → Open Project…**), so R always works from the RStone folder. Then run:
+
+```r
+source("install.R")   # once per computer: installs the R packages
+shiny::runApp()       # each time you want to record
 ```
 
-Runtime files created on first launch: `config.json` (gitignored by default — see below), `audit.log`, and `captured_plots.rds`.
+On the first run a dialog asks for the site name, your name, the data file and the schema. Press `?` in the app to see the keyboard shortcuts.
 
----
+To look around before setting up a project of your own, choose **Open the example project** in that dialog. It opens 60 made-up pieces recorded with `default.cfg`, so the charts, the data quality check and the plot builder have something to show. See [examples/README.md](examples/README.md) for what to look at.
 
-## First-time setup
+## Documentation
 
-1. **Install R** (≥ 4.2) and optionally RStudio: <https://posit.co/download/rstudio-desktop/>
-2. From this folder, in R/RStudio:
-   ```r
-   source("install.R")   # installs shiny, shinyWidgets, DT, ggplot2, base64enc, testthat, …
-   shiny::runApp()
-   ```
-3. In the welcome dialog: pick **site name**, **analyst name** (recorded in the audit log), **data file**, and **schema**. Click *Start*.
+The documentation is also a small website: open `docs/index.html` in your browser, or click **User guide** in the app's sidebar. To put it online, turn on GitHub Pages for the repository (Settings → Pages → Deploy from a branch → `main`, folder `/docs`). The website is built with [Quarto](https://quarto.org) from the same `.md` files GitHub shows; after editing them, run `quarto render docs` to update it.
 
-To re-run the welcome dialog later: **Settings → Run Welcome Setup**.
+- [User guide](docs/USER_GUIDE.md): recording, editing, checking and exploring data, settings, exports, team rules, backups and troubleshooting. Read it before the first session.
+- [Schema reference](docs/SCHEMA_REFERENCE.md): everything a schema can contain, for whoever designs the questions. [`schemas/default.cfg`](schemas/default.cfg) uses every setting, and [section 14](docs/SCHEMA_REFERENCE.md#14-a-complete-example-the-default-schema) walks through it.
+- [DISTRIBUTION.md](DISTRIBUTION.md): keeping each project in its own Git repository, and getting updates to the app.
 
-> `config.json` stores your per-machine settings and is **gitignored** so the template stays clean; the app recreates it from the welcome dialog. Want it versioned in your own repo? `git add -f config.json`.
+## Features
 
----
+Recording:
 
-## Daily use — the wizard
+- skip logic, and values carried over from the previous piece (square, unit, bag and so on)
+- short codes in the data (`CHT`) and readable labels on screen (`Chert`), with a definition for each option so that everyone applies the same criteria
+- optional help text and figures with a question, e.g. drawings of the categories or how a measurement is taken
+- hard rules (required answers, ranges, patterns, unique IDs) and soft checks for values that are usually mistakes, such as a width larger than the length; a soft check can be overridden when the value is right
+- decimal point or comma, USB calipers that type their reading, and a tablet mode with large buttons and a number pad
 
-The **Data Entry** tab asks one field at a time.
+Keeping the data safe:
 
-| Action | How |
-|---|---|
-| Next | Click *Next →*, press `Enter`, or pick a menu option (auto-advances) |
-| Back | Click *← Back* or press `Shift+Enter` (outside a notes field) |
-| Skip (non-required) | Click *Skip* or press `Esc` |
-| Duplicate last record | `Ctrl+D` from anywhere (or *Duplicate Selected* in View Records) |
-| Edit last record | Sidebar button or *Edit Selected* in View Records |
-| New blank record | Sidebar button |
+- every save locks the file, reads it again and applies only that one change, so two windows, or two people working on a shared drive, can't overwrite each other's records
+- each write is checked before it replaces the file. If a save fails (most often because the CSV is open in Excel), you are told and the answers stay on screen
+- a damaged data file is refused, with the line that is wrong, and never written over
+- the last 50 versions are kept as backups, plus one copy per day, and an audit log records every change, including the old values of edited and deleted records
 
-When you reach the end of the applicable fields the record is **saved automatically** — no review step. The right-hand **Current Record** panel shows only fields you have *confirmed* this record; the field you're currently editing is highlighted.
+Checking and using the data:
 
-**Record IDs are always unique.** If you enter an ID that already exists, RStone refuses it — you're warned the moment you press Next on the ID field, and again at save — so you can never overwrite an existing record by accident. How the next record's ID is pre-filled is your choice in **Settings → Record IDs**:
+- a records table with filters, editing, duplication, deletion and editing many records at once
+- a question added partway through a project can be answered for the earlier records, one key press each
+- each record stores the version of the schema it was entered with, and every version is archived
+- a data quality panel (rule breaks, missing and skipped answers, duplicate IDs, unusual measurements, overridden warnings), where each record opens with a click
+- charts, summary tables and exploratory tests (with effect sizes) for any question or measurement, in a colour-blind-safe palette, as PNG or vector PDF. Each comes with the R code that makes it, and that code reproduces exactly what the app shows
+- a report builder that writes a Quarto document (your text plus the code for every figure, table and test, rendered to HTML or Word) or a PDF handout
+- export to CSV and JSON, figures at 300 dpi, PDF reports, a printable codebook, and a data package in the [Frictionless Data](https://frictionlessdata.io) format for repositories such as Zenodo
+- import of ODK and KoboToolbox forms (XLSForm) as schemas
+- existing records brought in from E5, E4 or a spreadsheet (CSV, Excel), matched to your schema and checked before anything is written
+- commit and push to GitHub from the app
 
-- **Kept the same** (default) — the previous ID carries over so you can edit it (e.g. type the next bag/find number, or change the last digit). This suits IDs that come from excavation records rather than a running counter.
-- **Auto-incremented** — trailing digits increment automatically (`BPA-001 → BPA-002`) for consecutive numbering.
+## Files
 
-**Notes gate pattern.** The default schema demonstrates a Yes/No gate: a `HasNotes` field appears first, and only if you answer Yes does the `Notes` textarea appear. Reuse it for any optional verbose entry.
-
----
-
-## Schema tab
-
-Four sub-tabs:
-
-- **Editor** — raw CFG with Validate / Apply & Save / Reload. Every save validates the whole file first, so a malformed edit can never corrupt the file on disk.
-- **Add Field** — friendly form (type, prompt, menu options, MIN/MAX, regex, required, carry, dynamic condition rows).
-- **Edit Field** — pick a field, see its properties pre-filled, change any subset, save.
-- **Reorder / Delete** — move a field up/down or delete it (with confirmation).
-
-Any `.cfg` file you place in `schemas/` appears in **Settings → Active schema** automatically. Uploading a CFG from Settings lands it in `schemas/` too.
-
-**Full CFG syntax reference and a "designing your own schema" walkthrough:** [`schemas/README.md`](schemas/README.md).
-
----
-
-## View Records
-
-All columns with horizontal scroll and a frozen first column, multi-select field→value filters with Clear All, and row-level **Edit / Duplicate / Delete**. **Mass-edit** applies a validated new value to every record matching the current filter, each change audit-logged.
-
----
-
-## Explore & Check
-
-This section is for *checking your data*, not for final analysis — the goal is to catch recording errors while they're still cheap to fix, then hand clean data to R for the real work.
-
-- **Overview** — auto bar charts for the categorical fields you choose and violin+box for numerics, a summary table, and a multi-page **PDF report**. Pick exactly which fields to chart in *Choose what to display* (saved per project). Export the stats as CSV or the whole thing as a runnable **R script**.
-- **Build Your Own** — a quick-look plot builder (bar, box, violin, histogram, scatter…) with facets and cross-schema presets, ideal for spotting outliers and miscodes. An **optional** exploratory test annotation is available but off by default; treat it as a sanity check, not a result. Per-plot exports: add to the PDF queue, **PNG / JPG at 300 dpi**, **table CSV**, or an **R script**.
-- **Data Quality** — scans the whole dataset and reports completeness per field, numeric ranges and outliers (1.5×IQR), and a **"records to review"** table listing every entry that breaks a schema rule (invalid menu value, out-of-range number, bad pattern), is missing a required value, or duplicates an ID. Download the issues as CSV, then fix them in View Records. The checks use the schema's own rules, so they match what the wizard enforces on entry.
-- **Report Builder** — plots you capture from Build Your Own land here; reorder, add section headings, and compile one **PDF** (or a **combined R script**). Captures persist across sessions in `captured_plots.rds`.
-
-> For principal components, correspondence analysis, and other multivariate work, export the R script (or the CSV) and run it in R — RStone gets your data clean and hands off; it doesn't try to be a statistics package.
-
----
-
-## What happens on save
-
-1. **Required** fields (incl. `REQUIRED_IF`) checked.
-2. Every entered value passed through `validate_value` (range, pattern, menu membership).
-3. `.lock` acquired on the CSV path (10-minute stale detection; save aborts if another live process holds it).
-4. **Rolling backup** rotated into `backups/` (10 kept).
-5. **Atomic CSV write** (`data.csv.tmp.<pid>` → `file.rename`).
-6. Parallel JSON written the same way.
-7. **Audit line** appended to `audit.log` (action / record ID / analyst / timestamp).
-8. Lock released.
-
-Any failure is logged to `log/rstone.log` and shown as a red toast — the app stays alive.
-
----
-
-## Database format
-
-- `data/<site>.csv` — primary, git-diffable, opens everywhere.
-- `data/<site>.json` — parallel JSON dump preserving structure.
-- `audit.log` — JSONL audit trail.
-- `backups/` — last 10 timestamped CSV backups (gitignored).
-
-Migration to SQLite is a one-function swap in `helpers.R::save_data_to` if you ever go multi-user concurrent.
-
----
-
-## Version control with GitHub
-
-```bash
-cd path/to/RStone
-git init
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
-git add .
-git commit -m "Initial RStone setup"
-git push -u origin main
+```
+app.R              interface and start-up
+helpers.R          schema parsing, validation, saving, backups, audit log
+install.R          installs the R packages
+modules/           page layouts and server code for each tab, filters, the code
+                   behind every chart, table and test, the codebook, the XLSForm import and
+                   bringing in data from E5, E4 or spreadsheets
+schemas/           your schemas; menus/ (option lists), figures/, and history/
+                   (a copy of every schema version used, written by the app)
+examples/          example data (60 made-up pieces) and an XLSForm to try the import with
+docs/              user guide and schema reference, as .md files and as a website (index.html)
+www/               stylesheet, browser code and fonts
+assets/            optional project logo
+data/              your records: the CSV, its JSON copy and images/
+tests/testthat/    unit tests
 ```
 
-From **Export & Git** in the app: **Pull from GitHub** fetches and reloads; **Commit & Push** stages CSV, JSON, and `audit.log` and pushes with a message including the record count and analyst name.
+The app also creates `config.json` (this computer's settings), `audit.log`, `backups/` and `log/` when it runs. `config.json`, `backups/` and `log/` are kept out of Git by `.gitignore`. Section 9 of the [user guide](docs/USER_GUIDE.md#9-where-your-data-lives-and-how-its-protected) explains each file and how to recover from a mistake.
 
----
+## Data format
 
-## Running tests
+- `data/<site>.csv` is the main file: one row per piece, one column per question. Text is stored exactly as typed (a value of `NA` stays `NA`); only empty cells count as missing. Columns that aren't in the current schema are kept.
+- `data/<site>.json` holds the same records as JSON.
+- `audit.log` has one JSON line per change.
+
+All writes go through `modify_data_file()` in `helpers.R`.
+
+## Tests
 
 ```r
 testthat::test_dir("tests/testthat")
 ```
 
-Covers the schema parser, condition evaluator (AND/OR precedence, NOT, empty fields), validation (range/pattern/menu), `REQUIRED_IF`, `next_id` auto-increment, reorder/delete CFG rewriting, and the atomic save round-trip.
+The tests cover schema parsing and checking, conditions and validation, saving, editing and deleting (including two windows working on the same file), damaged data files, figures, the codebook and data package, the XLSForm import, and bringing in data from E5, E4 and spreadsheets.
 
----
+## Citation
 
-## Troubleshooting
+If you use RStone in your research, please cite it:
 
-| Symptom | Fix |
-|---|---|
-| "could not find function 'X'" at launch | re-run `source("install.R")` |
-| "Locked by another process" | Check no other RStone is open on the same CSV; if certain it's stale, delete the `.lock` next to the CSV |
-| Wrong site / wrong CSV opens | Settings → fix paths → Save Settings, or **Run Welcome Setup** |
-| Schema changes don't take effect | Schema tab → **Apply & Save** |
-| Numeric field rejects a value | Check the field's `MIN=` / `MAX=` in the CFG |
-| Reset everything | Settings → Run Welcome Setup (preserves data), or delete `config.json` manually |
+> Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. https://github.com/ArmandoFalcucci/RStoneCollector
 
-The full log is at `log/rstone.log` — share it when reporting bugs.
+```bibtex
+@software{falcucci_rstone_2026,
+  author  = {Falcucci, Armando},
+  title   = {{RStone}: recording and first analysis of lithic attributes},
+  version = {2.0},
+  year    = {2026},
+  url     = {https://github.com/ArmandoFalcucci/RStoneCollector}
+}
+```
 
----
-
-## Citing RStone
-
-If RStone helps your research, please cite it — see [`CITATION.cff`](CITATION.cff) (GitHub renders a "Cite this repository" button from it). Add your ORCID, affiliation, and the release version/date before publishing.
-
----
+The same reference is in [`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this repository"), in the **Export & Git** tab, and in every report, R script, codebook and data package RStone makes, so it travels with the data and the figures.
 
 ## Credits
 
-RStone reuses the configuration-file (CFG) format and the conditional data-entry concept originally developed for **E5** by **Shannon P. McPherron** (Max Planck Institute for Evolutionary Anthropology), distributed under the MIT License — see <https://github.com/surf3s/E5>. E5 is itself the descendant of E4 (Shannon McPherron with Harold L. Dibble) and Entrer Trois (with Simon Holdaway).
+The configuration-file format and the conditional data-entry approach come from E5 by Shannon P. McPherron (Max Planck Institute for Evolutionary Anthropology), released under the MIT License: <https://github.com/surf3s/E5>. E5 descends from E4 (Shannon McPherron and Harold L. Dibble) and Entrer Trois (with Simon Holdaway).
 
-RStone is an **independent re-implementation in R/Shiny** by **Armando Falcucci**. No source code from E5 is included; the CFG syntax has been extended with section markers, numeric ranges, regex patterns, conditional-required, and external menu lookups. Features built on top include the wizard's live summary panel, quick-look Build-Your-Own plots, a data-quality panel, reproducible R-script export, the Report Builder, mass-edit, the audit log, atomic writes with rolling backups, and direct git integration.
+RStone was written by Armando Falcucci in R and Shiny, without using E5 code. From E5 it takes the schema format and the idea of asking only the questions that apply; the data checks, the analysis with the R code behind it, the reports, the schema editor, schema versions and the safeguards on the data file are RStone's own. It extends the CFG format with sections, numeric ranges, patterns, conditional requirements, option files with labels and definitions, figures and soft checks. It was built with the help of Claude (Anthropic).
 
-RStone was built with the help of **Claude Opus 4.8** (Anthropic).
-
-See [`NOTICE.md`](NOTICE.md) for full third-party attributions and the E5 license text.
+[`NOTICE.md`](NOTICE.md) lists third-party credits and includes the E5 license.
 
 ## License
 
-RStone is released under the **MIT License** — see [`LICENSE`](LICENSE). In short: do what you like with it, including commercial use or modification, as long as the copyright notice and license are kept with any substantial copy.
+MIT, see [`LICENSE`](LICENSE). You can use, change and share RStone, also commercially, as long as the copyright notice and license go with it.

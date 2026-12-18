@@ -1,0 +1,50 @@
+# The documentation website. The pages are the .md files in this folder (the
+# same files GitHub shows), plus index.qmd. To rebuild it after editing them,
+# run in a terminal from the RStone folder:   quarto render docs
+# The HTML goes into this folder, so GitHub Pages can publish it from /docs.
+project:
+  type: website
+  output-dir: .
+  render:
+    - index.qmd
+    - USER_GUIDE.md
+    - SCHEMA_REFERENCE.md
+
+website:
+  title: "RStone"
+  site-url: "https://armandofalcucci.github.io/RStoneCollector/"
+  repo-url: "https://github.com/ArmandoFalcucci/RStoneCollector"
+  search: true
+  favicon: images/rstone-mark.svg
+  navbar:
+    logo: images/rstone-mark.svg
+    logo-alt: RStone logo
+    left:
+      - href: index.qmd
+        text: Home
+      - href: USER_GUIDE.md
+        text: User guide
+      - href: SCHEMA_REFERENCE.md
+        text: Schema reference
+    right:
+      - icon: github
+        href: "https://github.com/ArmandoFalcucci/RStoneCollector"
+        aria-label: RStone on GitHub
+  page-footer:
+    left: "RStone 2.0 · MIT licence"
+    right: "Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0)."
+
+format:
+  html:
+    from: markdown+gfm_auto_identifiers
+    theme: [cosmo, site.scss]
+    toc: true
+    toc-depth: 3
+    toc-expand: 2
+    toc-title: "On this page"
+    # the guides start with a level-1 heading: it becomes the page title
+    shift-heading-level-by: -1
+    smooth-scroll: true
+
+filters:
+  - links.lua

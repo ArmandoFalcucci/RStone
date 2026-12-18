@@ -1,24 +1,30 @@
 cff-version: 1.2.0
 message: "If you use RStone in your research, please cite it as below."
-title: "RStone: a wizard-style data-entry app for lithic analysis"
+title: "RStone: recording and first analysis of lithic attributes"
 abstract: >-
-  RStone is an R/Shiny application for conditional, one-question-at-a-time
-  data entry in lithic analysis. It reads a user-configurable CFG schema
-  (based on the E5 format by S. McPherron), auto-skips fields whose
-  conditions are not met, validates entries (ranges, patterns, menus),
-  stores data as plain CSV plus a parallel JSON, and includes reporting
-  tools (Build-Your-Own plots with statistical annotations, PCA,
-  correspondence analysis) with reproducible R-script export.
+  RStone is an R/Shiny application for recording lithic attributes piece by
+  piece and for a first analysis of the data while recording continues.
+  Questions come from a configurable CFG schema (based on the E5 format by
+  S. P. McPherron), one at a time, and are skipped when their conditions are
+  not met. Entries are checked against ranges, patterns and option lists, and
+  soft checks warn about unusual values that can still be kept. Records are
+  kept as plain CSV with a JSON copy, saved under a lock with verified
+  writes, backups and an audit log, and each record stores the schema version
+  it was entered with. Alongside data entry, RStone checks data quality and
+  produces charts, summary tables and exploratory tests with effect sizes,
+  whose exported R code reproduces them exactly; a report builder writes
+  Quarto documents with that code. A printable codebook and a Frictionless
+  data package support publication.
 type: software
 authors:
   - family-names: "Falcucci"
     given-names: "Armando"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"   # <- add your ORCID
-    # affiliation: "Your institution"                    # <- add your affiliation
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    # affiliation: "University"
 license: MIT
-repository-code: "https://github.com/YOUR-USERNAME/RStone"   # <- update after publishing
-version: "6.1.0"
-date-released: "2026-07-16"                                   # <- update to release date
+repository-code: "https://github.com/ArmandoFalcucci/RStoneCollector"
+version: "2.0"
+date-released: "2026-12-18"
 keywords:
   - lithic analysis
   - archaeology
@@ -33,6 +39,6 @@ references:
         given-names: "Shannon P."
     repository-code: "https://github.com/surf3s/E5"
     notes: >-
-      RStone reuses the CFG configuration-file format and the conditional
-      data-entry concept from E5. RStone is an independent re-implementation
-      in R/Shiny and contains no E5 source code.
+      RStone uses the CFG configuration-file format and the conditional
+      data-entry approach of E5. RStone is a separate implementation in
+      R/Shiny and contains no E5 code.

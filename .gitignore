@@ -1,33 +1,24 @@
-# ── RStone runtime artifacts ────────────────────────────────
-# Debug/info log (rotating) — local only
+# RStone writes these while it runs; they stay on each computer.
 log/
-
-# Rolling CSV backups — local crash-recovery only
 backups/
-
-# Lock files guarding the data CSV on shared drives
+captured_plots.rds
 *.lock
-
-# In-flight atomic writes
 *.tmp.*
 
-# Per-machine project settings. RStone recreates this from the
-# welcome dialog on first launch, so the template stays clean.
-# Want your settings versioned in your OWN repo? Commit it with:
-#     git add -f config.json
+# This computer's settings. The app recreates it from the welcome dialog.
+# To keep it in your own project repository: git add -f config.json
 config.json
 
-# Uploaded field images can get large; track them only if you
-# want them in git. Uncomment the next line to ignore them.
+# Images can get large. Uncomment to keep them out of Git.
 # data/images/
 
-# ── R / RStudio ─────────────────────────────────────────────
+# R and RStudio
 .Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
-*.Rproj
 
-# ── OS cruft ────────────────────────────────────────────────
+# System files
 .DS_Store
 Thumbs.db
+Rplots.pdf

@@ -1,157 +1,124 @@
 # Setting up RStone for your own project
 
-Each user owns their own copy of RStone — code + data + schema — in their own git repository. The app folder *is* the project folder. One project = one repository.
+Each project is one copy of the RStone folder: the app, the schema and the data together, in one Git repository. For a second site or season, make a second copy in its own folder. Copies don't share anything.
 
-If you want to run multiple projects, clone the repo multiple times into separate folders (e.g. `~/SiteX/`, `~/SiteY/`). They are fully independent.
+## Setting up a project
 
----
+You need R 4.2 or later (RStudio recommended), [Git](https://git-scm.com/downloads), and an account on GitHub or another Git host such as GitLab or your institution's server.
 
-## One-time setup
+1. Get the code. In a terminal, or the Terminal tab in RStudio:
 
-### 1. Install prerequisites
+   ```bash
+   git clone https://github.com/ArmandoFalcucci/RStoneCollector.git MyProject
+   cd MyProject
+   ```
 
-- **R** (≥ 4.2): https://posit.co/download/rstudio-desktop/
-- **Git**: https://git-scm.com/downloads
-- A free **GitHub** account (or any git host: GitLab, Bitbucket, your institution's git server)
+2. Install the R packages, in R from inside `MyProject/`:
 
-### 2. Get the code
+   ```r
+   source("install.R")
+   ```
 
-Open a terminal (or the **Terminal** tab in RStudio):
+3. Point the copy at your own repository. Create an empty repository on GitHub (no README, no license, nothing in it), keep it private while the data are unpublished, then:
 
-```bash
-# Replace with the upstream URL provided by the RStone maintainer
-git clone https://github.com/SOMEONE/RStone.git MyProject
-cd MyProject
-```
+   ```bash
+   git remote set-url origin https://github.com/YOU/MyProject.git
+   git push -u origin main
+   ```
 
-You now have a folder `MyProject/` containing the app code and an empty `data/` folder.
+   From now on, pushes from this folder go to your repository, not to RStone's.
 
-### 3. Install R packages
+4. Start the app with `shiny::runApp()`. The welcome dialog asks for:
 
-In R/RStudio, from inside `MyProject/`:
+   - the site name, e.g. "Trial Cave" or "Site X 2024"
+   - your name as analyst, which goes into the audit log
+   - the data file: the suggested `data/data.csv` is fine, though a name after the site (`data/sitex.csv`) helps when you have several projects
+   - the schema: start from `default.cfg` and adapt it in the Schema tab, or upload your own. `default.cfg` uses every setting, and the [schema reference](docs/SCHEMA_REFERENCE.md) explains them.
 
-```r
-source("install.R")
-```
+   *Start* creates `config.json` and an empty data file, and you can begin recording. Everyone who records should read the [user guide](docs/USER_GUIDE.md) first, especially the team rules.
 
-This installs every R package the app needs.
+## Committing your work
 
-### 4. Point the project at your own GitHub repo
+After each session, use **Commit & push** in the Export & Git tab. It commits the data file and its JSON copy, `audit.log` and the `schemas/` folder (including `schemas/history/`, the archive of every schema version used), with a message giving the record count and your name, and pushes.
 
-Create an empty repository on GitHub (or your git host). Don't initialise it with a README — leave it completely empty. Then:
-
-```bash
-# Replace with your own URL
-git remote set-url origin https://github.com/YOU/MyProject.git
-git push -u origin main
-```
-
-That detaches your copy from the upstream RStone repo and points it at your own. From now on, `git push` from inside your project goes to *your* repo, not the maintainer's.
-
-### 5. Launch and configure
-
-In R/RStudio, from inside `MyProject/`:
-
-```r
-shiny::runApp()
-```
-
-The welcome dialog appears. Fill in:
-
-- **Site name**: e.g. "Trial Cave", "SiteX 2024 season"
-- **Analyst**: your name (saved in the audit log)
-- **Data file**: leave as default (`data/<site>.csv`) unless you have a reason to change it
-- **Schema**: start with `default.cfg` (or an `[example]` schema from `schemas/examples/`), then adapt it in the Schema tab — or upload your own CFG
-
-Click *Start*. The app creates `config.json`, an empty CSV+JSON pair, and you're ready to enter records.
-
----
-
-## Daily use — commit your work
-
-After a data-entry session, commit your changes from inside the project folder:
+From a terminal, the same thing is:
 
 ```bash
 git add -A
-git commit -m "Boomplaas: 47 flakes from Unit 3"
+git commit -m "Unit 3: 47 flakes"
 git push
 ```
 
-Or use the **Export & Git** tab inside the app:
-- **Commit & Push** stages `data/*.csv`, `data/*.json`, and `audit.log`, makes a commit with the record count + your analyst name, and pushes.
+`git add -A` also picks up `data/images/`. To keep images out of Git, uncomment the `data/images/` line in `.gitignore`.
 
-What ends up in git:
-- `data/*.csv` and `data/*.json` (your records)
-- `audit.log` (who changed what, when)
-- `captured_plots.rds` (your PDF report queue, persists across sessions)
-- `schemas/*.cfg` (any schemas you edited or added)
+These stay on your computer and are never committed:
 
-What stays local (gitignored, not committed):
-- `config.json` (per-machine project settings). The app recreates it from the
-  welcome dialog on any machine. If you *do* want your settings versioned in
-  your own repo, force-add it once: `git add -f config.json`
-- `log/` (rotating debug log)
-- `backups/` (last 10 timestamped CSV backups, kept locally for crash recovery)
-- `*.lock` files
-- `*.tmp.*` (in-flight atomic writes)
+- `config.json`, this computer's settings. The app recreates it from the welcome dialog. To keep it in your own repository anyway, add it once with `git add -f config.json`.
+- `log/`, the technical log
+- `captured_plots.rds`, the charts waiting in the Report builder
+- `backups/`, the last 50 versions of the data file plus a daily copy in `backups/daily/`
+- `*.lock` and `*.tmp.*` files, used while saving
 
----
+## Getting updates to the app
 
-## Receiving updates to the app
-
-When the RStone maintainer publishes a new version, you can pull just the code changes without touching your data:
+To take a newer version of RStone without touching your data, add the RStone repository once as `upstream`, then merge from it whenever you want to update:
 
 ```bash
-# Add the upstream remote (one-time)
-git remote add upstream https://github.com/SOMEONE/RStone.git
+git remote add upstream https://github.com/ArmandoFalcucci/RStoneCollector.git   # once
 
-# Each time you want to update
 git fetch upstream
 git merge upstream/main
 ```
 
-Git will merge code changes (`*.R` files, modules, schema templates) with your committed data. Conflicts only happen if the maintainer changed the same file you customised — typically only a schema under `schemas/` if you edited one in place. Resolve, commit, push.
+Your data, audit log and your own schemas aren't part of the RStone repository, so they merge without trouble. A conflict can only come up in a file you both changed, usually `schemas/default.cfg` if you edited it in place. To avoid that, save your schema under its own name. If you don't want updates, skip this.
 
-If you'd rather stay isolated and never receive updates: skip this step.
+## Working on more than one computer
 
----
+Clone your project repository on the second computer, run `source("install.R")` once there, then `shiny::runApp()`. Commit and push on one computer before you pull and continue on the other. The audit log records the time and analyst of each change, so you can always see who did what.
 
-## Working from multiple machines
+Don't record on two computers at once into the same file through Git or a synced folder (Dropbox, OneDrive and so on): the changes can't be merged. The [user guide](docs/USER_GUIDE.md#several-people-on-one-dataset) explains the options for several people on one dataset.
 
-Because everything is in git, switching between laptops is trivial:
+## Several projects
 
-```bash
-# On laptop B
-git clone https://github.com/YOU/MyProject.git
-cd MyProject
-source("install.R")          # in R, one-time per machine
-shiny::runApp()              # in R, picks up your data and config
-```
-
-You can also commit your work on laptop A, `git pull` on laptop B, and continue exactly where you left off. The audit log records timestamps and analyst names, so multi-machine work stays traceable.
-
----
-
-## Multiple projects per user
-
-Want a separate project for each site or season? Clone the upstream repo into a new folder, point its `origin` to a new GitHub repo, and treat it as a separate project:
+Clone RStone again into a new folder and point it at a new repository:
 
 ```bash
-git clone https://github.com/SOMEONE/RStone.git SiteX-2024
+git clone https://github.com/ArmandoFalcucci/RStoneCollector.git SiteX-2024
 cd SiteX-2024
 git remote set-url origin https://github.com/YOU/SiteX-2024.git
-# ... and so on
+git push -u origin main
 ```
 
-Each project has its own `config.json`, `data/`, `audit.log`, etc. They never see each other.
+Each project has its own `config.json`, data, audit log and backups.
 
----
+## Starting from a zip
 
-## What if I outgrow the app?
+If you downloaded RStone as a zip instead of cloning it, you can set up Git from RStudio. Once per computer:
 
-Everything lives in two universal formats:
+```r
+install.packages("usethis")
+usethis::use_git_config(user.name = "Your Name", user.email = "you@example.com")
+usethis::create_github_token()   # opens GitHub: generate a token and copy it
+gitcreds::gitcreds_set()         # paste the token
+```
 
-- `data/*.csv` opens in Excel, R, Python, anything.
-- `data/*.json` keeps types intact.
+Then once per project, with the project open:
 
-The schema is plain text in `schemas/*.cfg`. The audit log is JSONL. No proprietary database, no lock-in. If you ever move to a different tool, your data comes with you with zero export effort.
+```r
+usethis::use_git()                    # makes the folder a Git repository (answer yes to the commit)
+usethis::use_github(private = TRUE)   # creates a private repository on GitHub and pushes
+```
+
+## Inside a project that's already on GitHub
+
+If your research project already has a repository, RStone can sit in a subfolder of it, for example `lithics/`:
+
+1. In your local copy of that repository, unzip RStone into `lithics/` and copy your schema into `lithics/schemas/`.
+2. Commit the subfolder once, from RStudio's Git tab or with `git add lithics`, `git commit -m "Add RStone"` and `git push`.
+3. Start RStone from an R project made in the subfolder, or from the main project with `shiny::runApp("lithics")`.
+
+**Commit & push** then commits the data, audit log and schemas into that repository and pushes them. RStone's own `.gitignore` keeps `config.json`, `backups/` and `log/` out. Don't run `usethis::use_git()` or `use_github()` in this case, since the repository already exists.
+
+## Leaving RStone
+
+Nothing is locked into the app. The data are a CSV that opens in Excel, R or Python, with a JSON copy; the schema is a text file; the audit log is one JSON object per line. If you move to another tool, take the `data/` folder with you.

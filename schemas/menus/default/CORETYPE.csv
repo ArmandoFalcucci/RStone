@@ -1,0 +1,9 @@
+code,label,definition
+Tested,Tested nodule,A nodule with only one or two removals.
+SinglePlatform,Single platform,All removals were struck from one platform.
+Opposed,Opposed platforms,Removals from two platforms at opposite ends of the same flaking surface.
+Multiple,Multiple platforms,"Removals from two or more platforms in different directions, not opposed."
+Discoidal,Discoidal,"Removals around the edge of one or both faces, towards the centre."
+Levallois,Levallois,"A flaking surface prepared by removals from its edges, from which one or more flakes of predetermined shape were struck."
+Bipolar,Bipolar,"Worked on an anvil, with crushing and removals at opposite ends."
+Indet,Indeterminate,The type can't be determined.

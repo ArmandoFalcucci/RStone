@@ -17,9 +17,17 @@ setup_meta_server <- function(input, output, session, rv, shared) {
     updateTextInput(session, "set_site",    value = cfg$site_name     %||% "")
     updateTextInput(session, "set_analyst", value = cfg$analyst       %||% "")
     updateTextInput(session, "set_db_file", value = cfg$database_file %||% "")
-    updateRadioButtons(session, "set_theme",      selected = cfg$theme      %||% "light")
-    updateRadioButtons(session, "set_menu_style", selected = cfg$menu_style %||% "buttons")
-    updateRadioButtons(session, "set_id_mode",    selected = cfg$id_mode    %||% "manual")
+    av <- function(k) appearance_value(cfg, k)
+    updateRadioButtons(session, "set_theme",      selected = av("theme"))
+    updateRadioButtons(session, "set_text_size",  selected = av("text_size"))
+    updateRadioButtons(session, "set_density",    selected = av("density"))
+    updateCheckboxInput(session, "set_touch",     value = isTRUE(av("touch")))
+    updateCheckboxInput(session, "set_key_hints", value = isTRUE(av("key_hints")))
+    updateRadioButtons(session, "set_menu_style", selected = av("menu_style"))
+    updateRadioButtons(session, "set_id_mode",    selected = av("id_mode"))
+    updateRadioButtons(session, "set_carry_mode", selected = av("carry_mode"))
+    updateRadioButtons(session, "set_enter_mode", selected = av("enter_mode"))
+    updateRadioButtons(session, "set_feedback",   selected = av("feedback"))
     schemas <- list_schemas(SCHEMAS_DIR)
     if (!length(schemas)) schemas <- setNames(DEFAULT_SCHEMA, basename(DEFAULT_SCHEMA))
     updateSelectInput(session, "set_schema_file",
@@ -27,49 +35,100 @@ setup_meta_server <- function(input, output, session, rv, shared) {
                       selected = cfg$schema_file %||% DEFAULT_SCHEMA)
   })
 
-  # Live theme switch - apply immediately when radio changes, persist to config
-  observeEvent(input$set_theme, {
-    theme <- input$set_theme %||% "light"
-    session$sendCustomMessage("rstone_set_theme", theme)
+  # Save one preference to config.json (only if it changed) and re-apply the
+  # look. Every appearance / data-entry option goes through here.
+  set_pref <- function(key, value) {
     cfg <- rv$config %||% list()
-    if (!identical(cfg$theme %||% "light", theme)) {
-      cfg$theme <- theme
-      save_config(cfg, CONFIG_FILE)
-      rv$config <- cfg
-    }
+    if (identical(appearance_value(cfg, key), value)) return(invisible(FALSE))
+    cfg[[key]] <- value
+    save_config(cfg, CONFIG_FILE)
+    rv$config <- cfg
+    shared$apply_appearance(cfg)
+    invisible(TRUE)
+  }
+  pref_observer <- function(input_id, key, cast = identity, allowed = NULL) {
+    observeEvent(input[[input_id]], {
+      v <- cast(input[[input_id]])
+      if (!is.null(allowed) && !(v %in% allowed)) return()
+      set_pref(key, v)
+    }, ignoreInit = TRUE)
+  }
+  pref_observer("set_theme",      "theme",      allowed = c("light", "dark"))
+  pref_observer("set_text_size",  "text_size",  allowed = c("s", "m", "l", "xl"))
+  pref_observer("set_density",    "density",    allowed = c("roomy", "compact"))
+  pref_observer("set_touch",      "touch",      cast = isTRUE)
+  pref_observer("set_key_hints",  "key_hints",  cast = isTRUE)
+  pref_observer("set_menu_style", "menu_style", allowed = c("buttons", "auto", "dropdown"))
+  pref_observer("set_id_mode",    "id_mode",    allowed = c("manual", "increment"))
+  pref_observer("set_carry_mode", "carry_mode", allowed = c("ask", "accept"))
+  pref_observer("set_enter_mode", "enter_mode", allowed = c("first", "choose"))
+  pref_observer("set_feedback",   "feedback",   allowed = c("flash", "sound", "off"))
+  observeEvent(input$set_accent, {
+    v <- toupper(as.character(input$set_accent)[1])
+    if (!.hex_ok(v)) return()
+    set_pref("accent", v)
   }, ignoreInit = TRUE)
 
-  # Persist menu style on change
-  observeEvent(input$set_menu_style, {
-    ms <- input$set_menu_style %||% "buttons"
-    cfg <- rv$config %||% list()
-    if (!identical(cfg$menu_style %||% "buttons", ms)) {
-      cfg$menu_style <- ms
-      save_config(cfg, CONFIG_FILE)
-      rv$config <- cfg
+  # ----- project logo -----
+  logo_files <- function() {
+    if (!dir.exists("assets")) return(character(0))
+    list.files("assets", pattern = "^logo\\.(svg|png|jpe?g)$", full.names = TRUE, ignore.case = TRUE)
+  }
+  output$logo_preview <- renderUI({
+    rv$logo_version
+    f <- logo_files()
+    if (!length(f)) return(p(class = "rs-setting-note", "No logo yet - the RStone mark is shown."))
+    div(style = "margin-bottom:8px;",
+        tags$img(class = "rs-logo-preview",
+                 src = sprintf("assets/%s?v=%s", basename(f[1]), as.numeric(file.mtime(f[1]))),
+                 alt = "Current logo"))
+  })
+  observeEvent(input$upload_logo, {
+    up <- input$upload_logo; if (is.null(up)) return()
+    ext <- tolower(tools::file_ext(up$name))
+    if (!ext %in% c("png", "jpg", "jpeg", "svg")) {
+      notify_err("Use a PNG, JPG or SVG image for the logo."); return()
     }
-  }, ignoreInit = TRUE)
+    if (!dir.exists("assets")) dir.create("assets")
+    old <- logo_files()
+    dest <- file.path("assets", paste0("logo.", ext))
+    ok <- isTRUE(file.copy(up$datapath, dest, overwrite = TRUE))
+    if (!ok) { notify_err("Could not save the logo into the assets folder."); return() }
+    for (f in setdiff(old, dest)) try(file.remove(f), silent = TRUE)
+    rv$logo_version <- (rv$logo_version %||% 0) + 1
+    notify_ok("Logo updated.")
+  })
+  observeEvent(input$btn_remove_logo, {
+    f <- logo_files()
+    if (!length(f)) { notify_err("There's no logo to remove."); return() }
+    for (x in f) try(file.remove(x), silent = TRUE)
+    rv$logo_version <- (rv$logo_version %||% 0) + 1
+    notify_ok("Logo removed.")
+  })
 
-  # Persist ID numbering mode on change
-  observeEvent(input$set_id_mode, {
-    im <- input$set_id_mode %||% "manual"
-    cfg <- rv$config %||% list()
-    if (!identical(cfg$id_mode %||% "manual", im)) {
-      cfg$id_mode <- im
-      save_config(cfg, CONFIG_FILE)
-      rv$config <- cfg
-    }
-  }, ignoreInit = TRUE)
+  # ----- audit log table (Settings) -----
+  output$audit_table <- DT::renderDT({
+    rv$data; rv$save_status          # refresh after every change
+    a <- read_audit(300)
+    if (!nrow(a)) return(DT::datatable(data.frame(Message = "No activity recorded yet."),
+                                       rownames = FALSE, options = list(dom = "t")))
+    a <- a[rev(seq_len(nrow(a))), intersect(c("ts", "action", "id", "user", "note"), names(a)), drop = FALSE]
+    names(a) <- c(ts = "When", action = "Action", id = "Record", user = "Analyst", note = "Details")[names(a)]
+    if ("Details" %in% names(a))
+      a$Details <- ifelse(nchar(a$Details) > 90, paste0(substr(a$Details, 1, 90), "\u2026"), a$Details)
+    DT::datatable(a, rownames = FALSE, selection = "none",
+                  options = list(pageLength = 8, dom = "tp", scrollX = TRUE,
+                                 columnDefs = list(list(targets = 2, className = "rs-mono"))))
+  })
 
   observeEvent(input$btn_save_settings, {
     tryCatch({
       cfg <- rv$config %||% list()
       cfg$site_name     <- trimws(input$set_site    %||% "RStone")
       cfg$analyst       <- trimws(input$set_analyst %||% "")
-      cfg$database_file <- trimws(input$set_db_file %||% file.path(DATA_DIR, "data.csv"))
-      cfg$theme         <- input$set_theme      %||% "light"
-      cfg$menu_style    <- input$set_menu_style %||% "buttons"
-      cfg$id_mode       <- input$set_id_mode    %||% "manual"
+      db <- trimws(input$set_db_file %||% "")
+      if (!nzchar(db)) { notify_err("Enter the path of the data file, for example data/data.csv."); return() }
+      cfg$database_file <- db
       save_config(cfg, CONFIG_FILE)
       rv$config <- cfg
       sch <- rv$schema
@@ -91,11 +150,124 @@ setup_meta_server <- function(input, output, session, rv, shared) {
 
   observeEvent(input$upload_schema, {
     f <- input$upload_schema; if (is.null(f)) return()
-    dest <- file.path(SCHEMAS_DIR, f$name)
-    file.copy(f$datapath, dest, overwrite = TRUE)
+    # Never overwrite an existing schema (it may be the one in use).
+    dest <- file.path(SCHEMAS_DIR, f$name); k <- 1
+    while (file.exists(dest)) {
+      k <- k + 1
+      dest <- file.path(SCHEMAS_DIR, sprintf("%s_%d.%s", tools::file_path_sans_ext(f$name), k,
+                                             tools::file_ext(f$name)))
+    }
+    file.copy(f$datapath, dest)
+    sch <- tryCatch(build_schema(dest, SCHEMAS_DIR),
+                    error = function(e) { notify_err(paste("That file isn't a valid schema:", conditionMessage(e))); NULL })
+    if (is.null(sch)) { file.remove(dest); return() }
     updateSelectInput(session, "set_schema_file",
                       choices = list_schemas(SCHEMAS_DIR), selected = dest)
-    notify_ok(paste("Uploaded:", f$name))
+    np <- length(sch$problems$errors) + length(sch$problems$warnings)
+    if (np) notify_err(sprintf(paste0("Uploaded as %s, but RStone found %d thing%s to check (a menu file ",
+                                      "that isn't in schemas/ yet, for example). They are listed when you ",
+                                      "choose Load selected schema."), basename(dest), np, if (np == 1) "" else "s"))
+    else notify_ok(sprintf("Uploaded as %s. Choose Load selected schema to use it.", basename(dest)))
+  })
+
+  # ----- XLSForm (ODK / KoboToolbox) import -----
+  xls_state <- reactiveValues(path = NULL)
+  observeEvent(input$upload_xlsform, {
+    f <- input$upload_xlsform; if (is.null(f)) return()
+    res <- tryCatch(xlsform_to_cfg(f$datapath, source_name = f$name),
+                    error = function(e) { notify_err(paste("XLSForm import:", conditionMessage(e))); NULL })
+    if (is.null(res)) return()
+    path <- save_imported_schema(res, SCHEMAS_DIR)
+    sch <- tryCatch(build_schema(path, SCHEMAS_DIR), error = function(e) e)
+    if (inherits(sch, "error")) {
+      notify_err(paste("The converted schema has a problem:", conditionMessage(sch)))
+      return()
+    }
+    xls_state$path <- path
+    updateSelectInput(session, "set_schema_file", choices = list_schemas(SCHEMAS_DIR), selected = path)
+    showModal(modalDialog(
+      title = sprintf("Imported %s", f$name),
+      p(sprintf("%s Saved as %s. Read these notes before recording:",
+                res$report[1], basename(path))),
+      tags$ul(class = "rs-import-notes", lapply(res$report[-1], tags$li)),
+      p(class = "rs-setting-note",
+        "You can fine-tune the schema in the Schema tab afterwards. Your current schema and data are unchanged."),
+      footer = tagList(modalButton("Not now"),
+                       actionButton("btn_use_imported", "Use this schema", class = "rs-primary",
+                                    icon = icon("check"))),
+      size = "l", easyClose = TRUE))
+  })
+  # ----- Bring in existing data (E5, E4, spreadsheets) -----
+  imp <- reactiveValues(out = NULL, name = NULL)
+  observeEvent(input$import_data_file, {
+    f <- input$import_data_file; sch <- rv$schema
+    if (is.null(f) || is.null(sch)) return()
+    df <- tryCatch(read_import_file(f$datapath, f$name, table = sch$site_name),
+                   error = function(e) { notify_err(paste("Can't read the file:", conditionMessage(e))); NULL })
+    if (is.null(df)) return()
+    if (!nrow(df)) { notify_err("The file has no records."); return() }
+    m <- match_import(sch, df)
+    if (!length(m$map)) {
+      notify_err(paste("None of the file's columns match a question of the active schema.",
+                       "Load the schema that goes with this data first (Settings > Schema file)."))
+      return()
+    }
+    out <- build_import(sch, df, m)
+    probs <- import_problems(sch, out)
+    imp$out <- out; imp$name <- f$name
+    some <- function(x, k = 12) paste(c(utils::head(x, k), if (length(x) > k) sprintf("and %d more", length(x) - k)), collapse = ", ")
+    showModal(modalDialog(
+      title = tags$span(icon("file-import"), sprintf(" Bring in %s", f$name)),
+      div(class = "rs-banner",
+          sprintf("%d records read (%s). %d of the schema's %d questions have a column in the file.",
+                  nrow(out), attr(df, "source") %||% "file", length(m$map), length(sch$fields))),
+      if (length(m$unmatched))
+        p(strong("Columns that aren't questions in the schema, left out: "), paste0(some(m$unmatched), ". "),
+          span(class = "rs-setting-note", "To keep them, add them as questions in the Schema tab first, then bring the file in again.")),
+      if (length(m$missing))
+        p(strong("Questions with no column, left empty: "), paste0(some(m$missing), ".")),
+      if (nrow(probs)) tagList(
+        p(strong("To look at: "), "these records go in as they are, and Explore & check \u2192 Data quality lists them afterwards, so you can fix them there."),
+        tags$table(class = "table table-condensed rs-import-problems",
+          tags$thead(tags$tr(lapply(c("Question", "Problem", "Records", "For example"), tags$th))),
+          tags$tbody(lapply(seq_len(nrow(probs)), function(i) tags$tr(
+            tags$td(probs$Question[i]), tags$td(probs$Problem[i]), tags$td(probs$Records[i]), tags$td(probs$Examples[i]))))))
+      else p(strong("No problems found"), " in IDs, menu answers or numbers."),
+      textInput("import_target", "New data file:", value = import_target_path(f$name), width = "100%"),
+      p(class = "rs-setting-note", "Your current data file isn't changed. After the import RStone switches to the new file; ",
+        "to go back, change the data file in Settings."),
+      footer = tagList(modalButton("Cancel"),
+                       actionButton("btn_import_go", sprintf("Bring in %d records", nrow(out)),
+                                    class = "rs-primary", icon = icon("file-import"))),
+      size = "l", easyClose = FALSE))
+  })
+  observeEvent(input$btn_import_go, {
+    out <- imp$out; if (is.null(out)) return()
+    path <- trimws(input$import_target %||% "")
+    if (!nzchar(path)) { notify_err("Give the new data file a name."); return() }
+    if (!grepl("\\.csv$", path, ignore.case = TRUE)) path <- paste0(path, ".csv")
+    ok <- tryCatch({ write_import(out, path); TRUE },
+                   error = function(e) { notify_err(paste("Not imported:", conditionMessage(e))); FALSE })
+    if (!ok) return()
+    removeModal()
+    cfg <- rv$config; cfg$database_file <- path
+    save_config(cfg, CONFIG_FILE)
+    shared$reload_schema_with(cfg)
+    audit("import", "", rv$config$analyst %||% "", note = sprintf("%d records from %s", nrow(out), imp$name))
+    notify_ok(sprintf("Brought in %d records. RStone now uses %s.", nrow(out), path))
+    imp$out <- NULL
+  })
+
+  observeEvent(input$btn_use_imported, {
+    path <- xls_state$path; if (is.null(path)) return()
+    removeModal()
+    cfg <- rv$config
+    sch <- build_schema(path, SCHEMAS_DIR)
+    cfg$schema_file <- path
+    cfg$database_file <- sch$suggested_db
+    save_config(cfg, CONFIG_FILE)
+    shared$reload_schema_with(cfg)
+    notify_ok(sprintf("Now using %s. New records go to %s.", basename(path), sch$suggested_db))
   })
 
   # ===== Export =====
@@ -112,12 +284,33 @@ setup_meta_server <- function(input, output, session, rv, shared) {
     content = function(f) jsonlite::write_json(rv$data, f, pretty = TRUE,
                                                 na = "null", dataframe = "rows")
   )
+  output$dl_codebook <- downloadHandler(
+    filename = function() sprintf("%s_codebook_%s.html",
+                                  .slug(rv$config$site_name %||% "rstone"), format(Sys.Date(), "%Y%m%d")),
+    content = function(file) {
+      sch <- rv$schema
+      html <- codebook_html(sch, rv$data, site = rv$config$site_name,
+                            data_file = rv$config$database_file %||% sch$suggested_db)
+      writeLines(enc2utf8(html), file, useBytes = TRUE)
+    })
+  output$dl_datapackage <- downloadHandler(
+    filename = function() sprintf("%s_datapackage_%s.zip",
+                                  .slug(rv$config$site_name %||% "rstone"), format(Sys.Date(), "%Y%m%d")),
+    content = function(file) {
+      sch <- rv$schema
+      tryCatch(
+        write_data_package(file, sch, rv$data, site = rv$config$site_name,
+                           data_file = rv$config$database_file %||% sch$suggested_db,
+                           schema_file = sch$schema_file),
+        error = function(e) { notify_err(paste("Data package:", conditionMessage(e))); stop(e) })
+    })
+
   output$dl_audit <- downloadHandler(
     filename = function() sprintf("%s_audit_%s.log",
                                   rv$config$site_name %||% "RStone",
                                   format(Sys.time(), "%Y%m%d_%H%M")),
     content = function(f) {
-      if (file.exists(AUDIT_FILE)) file.copy(AUDIT_FILE, f, overwrite = TRUE)
+      if (file.exists(audit_file())) file.copy(audit_file(), f, overwrite = TRUE)
       else writeLines("", f)
     }
   )
@@ -126,16 +319,33 @@ setup_meta_server <- function(input, output, session, rv, shared) {
     p <- rv$config$database_file %||% "-"
     json <- sub("\\.csv$", ".json", p, ignore.case = TRUE)
     paste0("CSV : ", p, "\nJSON: ", json,
-           "\nBackups: backups/  (rolling, last 10)",
-           "\nAudit log: ", AUDIT_FILE)
+           "\nBackups: backups/  (rolling, last 50) + backups/daily/ (one per day)",
+           "\nAudit log: ", audit_file())
   })
 
   # ===== Git =====
+  # Run git with each argument quoted (paths and the commit message can
+  # contain spaces). Returns the output, with attr "failed" when git failed.
   run_git <- function(...) {
-    if (Sys.which("git") == "") return("git not found - install git.")
-    paste(tryCatch(system2("git", c(...), stdout = TRUE, stderr = TRUE),
-                   error = function(e) e$message), collapse = "\n")
+    if (Sys.which("git") == "") return(structure("git not found - install git.", failed = TRUE))
+    res <- tryCatch(suppressWarnings(system2("git", shQuote(c(...)), stdout = TRUE, stderr = TRUE)),
+                    error = function(e) structure(e$message, status = 1L))
+    out <- paste(res, collapse = "\n")
+    st <- attr(res, "status")
+    if (!is.null(st) && st != 0) attr(out, "failed") <- TRUE
+    out
   }
+  git_failed <- function(x) isTRUE(attr(x, "failed"))
+
+  # A branch that has never been pushed has no upstream, and a plain
+  # `git push` refuses; push it to the remote and remember it (-u).
+  push_args <- function() {
+    if (!git_failed(run_git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}"))) return("push")
+    r <- run_git("remote"); r <- trimws(strsplit(r, "\n", fixed = TRUE)[[1]]); r <- r[nzchar(r)]
+    if (!length(r)) return("push")
+    c("push", "-u", if ("origin" %in% r) "origin" else r[1], "HEAD")
+  }
+
   observeEvent(input$git_push, {
     tryCatch({
       p <- rv$config$database_file %||% "."
@@ -143,22 +353,31 @@ setup_meta_server <- function(input, output, session, rv, shared) {
                      nrow(rv$data), format(Sys.time(), "%Y-%m-%d %H:%M:%S"),
                      rv$config$analyst %||% "unknown")
       json_p <- sub("\\.csv$", ".json", p, ignore.case = TRUE)
-      out1 <- run_git("add", p)
-      out_j <- if (file.exists(json_p)) run_git("add", json_p) else ""
-      out_a <- if (file.exists(AUDIT_FILE)) run_git("add", AUDIT_FILE) else ""
-      out2 <- run_git("commit", "-m", msg)
-      out3 <- run_git("push")
-      rv$git_log <- paste(out1, out_j, out_a, out2, out3, sep = "\n---\n")
-      notify_ok("Pushed to GitHub.")
+      steps <- list()     # the data file doesn't exist until the first record is saved
+      if (file.exists(p)) steps <- c(steps, list(run_git("add", p)))
+      if (file.exists(json_p)) steps <- c(steps, list(run_git("add", json_p)))
+      if (file.exists(audit_file())) steps <- c(steps, list(run_git("add", audit_file())))
+      # Schemas travel with the data: the CFG files, option lists, figures and
+      # the archived versions in schemas/history/ give the codes their meaning.
+      if (dir.exists(SCHEMAS_DIR)) steps <- c(steps, list(run_git("add", SCHEMAS_DIR)))
+      commit <- run_git("commit", "-m", msg)
+      nothing <- grepl("nothing to commit|nothing added to commit|no changes added", commit)
+      push <- if (git_failed(commit) && !nothing) structure("(not pushed: the commit failed)", failed = TRUE)
+              else do.call(run_git, as.list(push_args()))
+      rv$git_log <- paste(c(unlist(steps), commit, push), collapse = "\n---\n")
+      bad <- Filter(git_failed, c(steps, list(if (!nothing) commit), list(push)))
+      if (length(bad)) notify_err("Git: not pushed. The details are under the buttons.")
+      else if (nothing) notify_ok("Nothing new to commit; pushed anything not yet pushed.")
+      else notify_ok("Committed and pushed.")
     }, error = function(e) notify_err(paste("Git:", e$message)))
   })
   observeEvent(input$git_pull, {
     tryCatch({
-      rv$git_log <- run_git("pull")
-      sch <- rv$schema
-      if (!is.null(sch))
-        rv$data <- load_data_for(rv$config$database_file, c("DATEOFDATAENTRY", sch$fields))
-      notify_ok("Pulled & refreshed.")
+      out <- run_git("pull")
+      rv$git_log <- out
+      if (git_failed(out)) { notify_err("Git: pull failed. The details are under the buttons."); return() }
+      shared$reload_schema()     # the pull may bring schema changes as well as data
+      notify_ok("Pulled and refreshed.")
     }, error = function(e) notify_err(paste("Git:", e$message)))
   })
 

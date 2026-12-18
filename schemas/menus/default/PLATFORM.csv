@@ -1,0 +1,8 @@
+code,label,definition
+Cortical,Cortical,The platform is covered by cortex.
+Plain,Plain,"A single flat surface, from one removal."
+Dihedral,Dihedral,Two facets meeting at a ridge.
+Faceted,Faceted,"Three or more small facets, from preparing the platform."
+Punctiform,Punctiform,"A very small, point-like platform, about 2 mm across or less."
+Linear,Linear,"A narrow, line-like platform with almost no thickness."
+Crushed,Crushed,"Crushed or shattered on impact, so its type can't be seen."

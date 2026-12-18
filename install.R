@@ -3,11 +3,16 @@
 #     or: source("install.R")   (inside R)
 
 pkgs <- c(
-  "shiny", "shinydashboard", "shinyjs", "shinyWidgets",   # shinyWidgets is NEW
+  "shiny", "shinydashboard", "shinyjs", "shinyWidgets",
   "DT",
   "ggplot2", "dplyr", "readr", "tidyr",
   "jsonlite", "later", "rlang", "scales",
   "base64enc",   # for IMAGE field preview
+  "readxl",      # for importing XLSForms and Excel data
+  "foreign",     # for importing E4 .dbf tables (usually comes with R)
+  "shinyAce",    # the Schema file editor: line numbers, colours, find and replace
+  "zip",         # for the data-package download
+  "rmarkdown",   # to render the Quarto report (Quarto itself comes with RStudio)
   "testthat"     # for unit tests in tests/testthat/
 )
 

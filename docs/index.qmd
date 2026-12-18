@@ -1,0 +1,100 @@
+---
+title: "RStone"
+subtitle: "Recording and first analysis of lithic attributes"
+toc: false
+shift-heading-level-by: 0
+---
+
+::: {.rs-lead}
+RStone records lithic attributes piece by piece, and lets you analyse them as the data come in. You can check, chart and test the assemblage at the end of every session, not only once recording is over, and every chart, table and test comes with the R code that reproduces it.
+:::
+
+![Data entry: one question at a time, with every answer so far listed beside it.](images/data-entry.png)
+
+## What it does
+
+::: {.rs-cards}
+::: {}
+### Record
+One question at a time, skipping the ones that don't apply to the piece in hand. Most answers take a single key press. Definitions and figures with the questions, values carried over from the last piece, and checks that catch slips while the piece is still in your hand.
+:::
+
+::: {}
+### Check
+A data quality check for the end of every session: answers that break a rule, questions left blank, and measurements far from the rest. Each record opens with a click to fix it.
+:::
+
+::: {}
+### Explore
+Charts, summary tables and exploratory tests with effect sizes, for any question or measurement, on all the records or a subset: one layer, one raw material, the blades only.
+:::
+
+::: {}
+### Report and share
+A Quarto report with your text and the R code for every figure, table and test, rendered as a web page or a Word file. A PDF handout, a printable codebook, and a data package ready for a repository such as Zenodo.
+:::
+:::
+
+## Checking and first analysis
+
+Recording and analysis don't have to wait for each other. After a session, **Data quality** lists what needs a look, so slips are fixed while the bags are still out.
+
+![Data quality: records to review, questions left blank, and unusual measurements.](images/data-quality.png)
+
+**Build your own** draws a chart from any question or measurement, with the table behind it and an exploratory test. The R script you download makes exactly the same chart, table and test from your data file, so a first look can grow into the analysis you publish.
+
+![Build your own: length by artifact class, with a Kruskal-Wallis test and its effect size.](images/explore.png)
+
+The charts you keep go to the **Report builder**, where you order them, add headings and a paragraph to each, and make a Quarto report or a PDF handout. The report always uses the data as they are when you make it.
+
+![The Report builder.](images/report-builder.png)
+
+## Your data stay yours
+
+- RStone runs on your own computer and needs no internet connection.
+- Records are saved in a plain CSV file, with a JSON copy, that you can open anywhere and keep under Git.
+- Every save locks the file and checks the result, the last 50 versions are kept as backups, and an audit log records every change.
+- Each record stores the version of the schema it was entered with, and every version is archived, so old records can always be read correctly.
+
+## The schema
+
+The questions come from a plain-text schema that you can edit in the app or in a text editor: the options and their definitions, when each question is asked, what is required, and the checks. The default schema records the attributes most lithic studies have in common and doubles as a worked example. The [schema reference](SCHEMA_REFERENCE.md) explains every setting.
+
+Already recording with E5 or E4? RStone reads your `.cfg` as it is, and brings in the records you have so far from E5's database, an E4 table or a spreadsheet, so you can switch in the middle of a project. See [Bring in existing data](USER_GUIDE.md#bring-in-existing-data).
+
+![Editing a question in the Schema tab: what it is on the left, when it is asked on the right, with its lines in the schema file.](images/schema.png)
+
+## Get started
+
+You need R 4.2 or later; RStudio is recommended. Open `RStone.Rproj` (double-click it), so that R works from the RStone folder, then:
+
+```r
+source("install.R")   # once per computer
+shiny::runApp()       # each time you record
+```
+
+The first time, a welcome dialog asks for the site, your name, the data file and the schema. To look around first, choose **Open the example project**: 60 made-up pieces, so every part of the app has something to show.
+
+![The welcome dialog, with the example project.](images/welcome.png)
+
+Then read the [user guide](USER_GUIDE.md) before the first real session.
+
+## Cite RStone
+
+If you use RStone in your research, please cite it:
+
+> Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. <https://github.com/ArmandoFalcucci/RStoneCollector>
+
+```bibtex
+@software{falcucci_rstone_2026,
+  author  = {Falcucci, Armando},
+  title   = {{RStone}: recording and first analysis of lithic attributes},
+  version = {2.0},
+  year    = {2026},
+  url     = {https://github.com/ArmandoFalcucci/RStoneCollector}
+}
+```
+
+## Credits
+
+Conditional, one-question-at-a-time entry and the CFG schema format come from [E5](https://github.com/surf3s/E5) by Shannon McPherron. RStone is a separate program written in R and contains no E5 code: the data checks, the analysis with its R code, the reports, the schema editor, schema versions and the safeguards on the data file are its own. RStone is released under the MIT licence.

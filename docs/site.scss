@@ -1,0 +1,22 @@
+/*-- scss:defaults --*/
+$primary: #2E5E7E;
+$link-color: #2E5E7E;
+$navbar-bg: #ffffff;
+$navbar-fg: #23292F;
+$body-color: #23292F;
+$font-size-root: 17px;
+
+/*-- scss:rules --*/
+.navbar { border-bottom: 1px solid #D4D9D2; }
+.navbar-brand { font-weight: 700; }
+h1.title, h1 { font-weight: 700; }
+main img { border: 1px solid #D4D9D2; border-radius: 8px; }
+.rs-lead { font-size: 1.2rem; color: #3b444b; }
+.rs-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 1.5rem 0; }
+@media (max-width: 700px) { .rs-cards { grid-template-columns: 1fr; } }
+.rs-cards > div, .rs-cards > section { border: 1px solid #D4D9D2; border-radius: 10px; padding: 14px 16px; }
+.rs-cards h3 { font-size: 1.05rem; margin-top: 0; }
+blockquote { border-left: 3px solid #2E5E7E; color: #3b444b; }
+
+// the logo in the navbar (an SVG with no size of its own)
+.navbar-brand-logo .navbar-logo { height: 30px; width: auto; max-height: none; }

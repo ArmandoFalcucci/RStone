@@ -1,0 +1,61 @@
+DATEOFDATAENTRY,ID,SQUARE,LAYER,RAWMATERIAL,RAWOTHER,BURNT,ARTIFACTCLASS,TOOLBLANK,COMPLETENESS,CORTEX,DORSALSCARS,SCARPATTERN,PLATFORM,PLATFORMWIDTH,PLATFORMTHICKNESS,BULB,TERMINATION,TOOLTYPE,RETOUCHPOSITION,RETOUCHLOCATION,RETOUCHEXTENT,CORETYPE,CORESCARS,COREPRODUCT,MAXLENGTH,MAXWIDTH,MAXTHICKNESS,MASS,PHOTOGRAPHED,PHOTO,HASNOTES,NOTES,SCHEMAVERSION
+2026-11-03 09:16:44,EX-0001,C4,II,Indet,,No,Retouched,Blade,Proximal,0%,5,Unidirectional,Crushed,,,Diffuse,,Endscraper,Direct,Distal,Invasive,,,,22.3,19,4.6,2.2,No,,No,,1.0@7c2431e8
+2026-11-03 09:18:34,EX-0002,C4,II,Chert,,No,Flake,,Complete,0%,4,Unidirectional,Cortical,13.4,1.7,Diffuse,Feather,,,,,,,,34.3,28,5.4,6.3,No,,Yes,Refits onto core EX-0014.,1.0@7c2431e8
+2026-11-03 09:22:20,EX-0003,C4,II,Volcanic,,No,Blade,,Medial,0%,4,Unidirectional,,,,,,,,,,,,,41.7,16.6,6,4.5,No,,No,,1.0@7c2431e8
+2026-11-03 09:24:54,EX-0004,C4,II,Flint,,No,Retouched,Blade,Complete,0%,2,Bidirectional,Crushed,,,Pronounced,Plunging,Endscraper,Direct,Distal,Marginal,,,,47.9,21.1,5.5,6.7,No,,No,,1.0@7c2431e8
+2026-11-03 09:26:04,EX-0005,C4,II,Quartz,,No,Flake,,Complete,0%,6,Unidirectional,Plain,9.6,,Diffuse,Feather,,,,,,,,36.6,31.7,8.8,12.6,No,,Yes,"Small removals along the left edge, possibly from use.",1.0@7c2431e8
+2026-11-03 09:28:09,EX-0006,C4,II,Flint,,No,Core,,,51-75%,,,,,,,,,,,,SinglePlatform,7,Bladelets,45.8,34.6,24.6,49.8,No,,No,,1.0@7c2431e8
+2026-11-03 09:29:33,EX-0007,C4,II,Chert,,No,Flake,,Complete,0%,5,Crossed,Plain,14.1,3.3,Pronounced,Feather,,,,,,,,41.5,32.4,8.6,10.6,No,,No,,1.0@7c2431e8
+2026-11-03 09:32:14,EX-0008,C4,II,Quartz,,No,Flake,,Proximal,0%,4,Unidirectional,Punctiform,1.5,1.5,Diffuse,,,,,,,,,24.2,22.5,5.5,3.5,No,,No,,1.0@7c2431e8
+2026-11-03 09:35:44,EX-0009,C4,II,Flint,,No,Blade,,Distal,1-25%,6,Unidirectional,,,,,Feather,,,,,,,,28,20.8,5.3,3.8,No,,No,,1.0@7c2431e8
+2026-11-03 09:37:29,EX-0010,C4,II,Flint,,No,Flake,,Distal,76-99%,2,Bidirectional,,,,,Feather,,,,,,,,12.4,17.2,3.5,0.8,No,,No,,1.0@7c2431e8
+2026-11-03 09:39:38,EX-0011,C4,II,Quartzite,,No,Core,,,1-25%,,,,,,,,,,,,Opposed,9,Blades,48.9,36.8,21.3,54.1,No,,No,,1.0@7c2431e8
+2026-11-03 09:41:07,EX-0012,C4,II,Flint,,No,Flake,,Complete,0%,4,Indeterminate,Dihedral,11.2,3.9,Diffuse,Plunging,,,,,,,,30.1,23.1,5.3,4.2,No,,No,,1.0@7c2431e8
+2026-11-03 09:43:09,EX-0013,C4,II,Quartzite,,No,Core,,,51-75%,,,,,,,,,,,,Multiple,12,Flakes,112,95.5,64.1,877.7,No,,Yes,"The largest core in the sample: weighed twice, the mass is right.",1.0@7c2431e8
+2026-11-03 09:44:32,EX-0014,C4,II,Chert,,No,Core,,,26-50%,,,,,,,,,,,,Discoidal,10,Flakes,42.8,36.7,23.3,52,No,,Yes,Flake EX-0002 refits onto it.,1.0@7c2431e8
+2026-11-03 09:48:20,EX-0015,C4,III,Flint,,No,Retouched,Blade,Complete,26-50%,2,Unidirectional,Crushed,,,Diffuse,Feather,Burin,Direct,Distal,Marginal,,,,61.9,15.5,4,4.3,No,,No,,1.0@7c2431e8
+2026-11-03 09:50:09,EX-0016,C4,III,Flint,,No,Bladelet,,Proximal,0%,1,,Plain,5.1,2.2,Diffuse,,,,,,,,,11.3,9,3.6,0.4,No,,No,,1.0@7c2431e8
+2026-11-03 09:53:02,EX-0017,C4,III,Flint,,No,Flake,,Medial,0%,3,Centripetal,,,,,,,,,,,,,9.5,13.8,4.5,0.6,No,,No,,1.0@7c2431e8
+2026-11-03 09:56:28,EX-0018,C4,III,Flint,,No,Flake,,Proximal,26-50%,7,Crossed,Crushed,,,Diffuse,,,,,,,,,17.3,28.8,7.5,3.6,No,,No,,1.0@7c2431e8
+2026-11-03 09:59:12,EX-0019,C4,III,Quartzite,,No,Flake,,Distal,0%,3,Crossed,,,,,Feather,,,,,,,,8.3,15.2,2.7,0.3,No,,No,,1.0@7c2431e8
+2026-11-03 10:00:35,EX-0020,C4,III,Flint,,No,Bladelet,,Proximal,1-25%,4,Unidirectional,Plain,4.9,1.8,Absent,,,,,,,,,13.1,8.6,2.4,0.3,No,,No,,1.0@7c2431e8
+2026-11-03 10:04:11,EX-0021,C4,III,Quartzite,,Indeterminate,Blade,,Proximal,1-25%,4,Unidirectional,Plain,4.6,1.7,Diffuse,,,,,,,,,46,18.2,4.5,3.9,No,,No,,1.0@7c2431e8
+2026-11-03 10:07:37,EX-0022,C4,III,Flint,,No,Flake,,Complete,0%,4,Bidirectional,Crushed,,,Absent,Feather,,,,,,,,18,12.7,2.1,0.6,No,,No,,1.0@7c2431e8
+2026-11-03 10:09:08,EX-0023,C4,III,Quartzite,,Yes,Bladelet,,Complete,0%,1,,Punctiform,1.9,1.2,Absent,Feather,,,,,,,,31.4,5.8,6.1,1.1,No,,Yes,"Crested bladelet with a triangular section: thicker than wide, checked and kept.",1.0@7c2431e8
+2026-11-03 10:10:42,EX-0024,C4,III,Quartzite,,No,Retouched,Flake,Complete,51-75%,0,,Plain,5.5,3.7,Pronounced,Feather,Sidescraper,Direct,Left,Invasive,,,,26.1,19,4.9,2.5,No,,No,,1.0@7c2431e8
+2026-11-03 10:12:47,EX-0025,C4,III,Flint,,Yes,Bladelet,,Proximal,0%,4,Bidirectional,Crushed,,,Absent,,,,,,,,,9.5,10.2,2.8,0.3,No,,No,,1.0@7c2431e8
+2026-11-03 10:16:16,EX-0026,C4,III,Flint,,No,Blade,,Medial,0%,3,Unidirectional,,,,,,,,,,,,,35.5,23.7,8.5,7.9,No,,No,,1.0@7c2431e8
+2026-11-03 10:18:48,EX-0027,C4,III,Quartzite,,No,Blade,,Complete,0%,6,Bidirectional,Plain,7.1,1.5,Absent,Feather,,,,,,,,74.1,23.3,4.7,8.5,No,,No,,1.0@7c2431e8
+2026-11-03 10:20:21,EX-0028,D4,II,Volcanic,,No,Debris,,,0%,,,,,,,,,,,,,,,9.2,6.3,3.8,0.2,No,,No,,1.0@7c2431e8
+2026-11-03 10:23:18,EX-0029,D4,II,Quartzite,,No,Core,,,26-50%,,,,,,,,,,,,Bipolar,4,Flakes,42,32,21.1,39.4,No,,No,,1.0@7c2431e8
+2026-11-03 10:25:13,EX-0030,D4,II,Quartzite,,No,Debris,,,1-25%,,,,,,,,,,,,,,,18.5,13.8,11.1,3.2,No,,No,,1.0@7c2431e8
+2026-11-04 09:07:18,EX-0031,D4,II,Flint,,No,Flake,,Proximal,26-50%,4,Bidirectional,Crushed,,,Pronounced,,,,,,,,,12.1,15.2,2.8,0.5,No,,No,,1.0@7c2431e8
+2026-11-04 09:09:20,EX-0032,D4,II,Obsidian,,No,Retouched,Flake,Complete,26-50%,2,Centripetal,Plain,8.2,2.5,Diffuse,Feather,Denticulate,Direct,Right,Marginal,,,,38.9,32.3,6.3,10.2,No,,No,,1.0@7c2431e8
+2026-11-04 09:11:30,EX-0033,D4,II,Quartzite,,Yes,Debris,,,0%,,,,,,,,,,,,,,,12,8,7.1,0.7,No,,No,,1.0@7c2431e8
+2026-11-04 09:13:33,EX-0034,D4,II,Quartzite,,No,Retouched,Flake,Complete,1-25%,4,Unidirectional,Plain,8.1,1.8,Diffuse,Plunging,Notch,Inverse,Right,Marginal,,,,19.5,15,2.5,0.8,No,,No,,1.0@7c2431e8
+2026-11-04 09:17:13,EX-0035,D4,II,Quartzite,,No,Flake,,Split,0%,5,Convergent,,,,,,,,,,,,,17.2,7.4,4.5,0.7,No,,No,,1.0@7c2431e8
+2026-11-04 09:20:13,EX-0036,D4,II,Quartzite,,No,Retouched,Bladelet,Proximal,1-25%,4,Unidirectional,Plain,6.1,2.3,Absent,,Backed,Direct,Left,Marginal,,,,15,11.4,4.9,0.9,No,,No,,1.0@7c2431e8
+2026-11-04 09:22:27,EX-0037,D4,II,Quartz,,No,Flake,,Complete,0%,6,Convergent,Faceted,18.2,5.4,Diffuse,Step,,,,,,,,47.6,31.3,8.6,153,No,,No,,1.0@7c2431e8
+2026-11-04 09:24:31,EX-0038,D4,II,Quartz,,No,Blade,,Medial,26-50%,5,Unidirectional,,,,,,,,,,,,,49.2,16.6,5.4,5.7,No,,No,,1.0@7c2431e8
+2026-11-04 09:27:08,EX-0039,D4,II,Flint,,No,Flake,,Distal,26-50%,3,Indeterminate,,,,,Step,,,,,,,,11.5,16.4,2.5,0.6,No,,No,,1.0@7c2431e8
+2026-11-04 09:30:16,EX-0040,D4,II,Volcanic,,No,Blade,,Proximal,0%,3,Bidirectional,Punctiform,1.6,1.5,Diffuse,,,,,,,,,34.1,23.4,5.4,4.9,No,,No,,1.0@7c2431e8
+2026-11-04 09:33:47,EX-0041,D4,II,Other,"Green, very fine-grained, with dark specks. Possibly a metamorphic rock.",No,Debris,,,0%,,,,,,,,,,,,,,,20.9,13.7,9.9,3.6,No,,No,,1.0@7c2431e8
+2026-11-04 09:36:17,EX-0042,D4,III,Quartz,,No,Flake,,Proximal,0%,7,Crossed,Faceted,12.5,3.9,Diffuse,,,,,,,,,20,29.8,7.6,4.2,No,,No,,1.0@7c2431e8
+2026-11-04 09:39:41,EX-0043,D4,III,Quartzite,,No,Flake,,Complete,1-25%,5,Centripetal,Crushed,,,Diffuse,Feather,,,,,,,,23.9,18.9,4.2,1.7,No,,No,,1.0@7c2431e8
+2026-11-04 09:43:02,EX-0044,D4,III,Quartz,,No,Flake,,Proximal,76-99%,2,Bidirectional,Plain,11.9,7.4,Diffuse,,,,,,,,,17.5,35.4,10,6.7,No,,No,,1.0@7c2431e8
+2026-11-04 09:45:43,EX-0045,D4,III,Quartzite,,Yes,Flake,,Proximal,0%,7,Centripetal,Faceted,9.8,2.7,Diffuse,,,,,,,,,18.4,16.9,4.8,1.5,No,,Yes,Pot-lid scars on the dorsal face.,1.0@7c2431e8
+2026-11-04 09:49:18,EX-0046,D4,III,Flint,,No,Flake,,Proximal,0%,4,Unidirectional,Crushed,,,Diffuse,,,,,,,,,12,12.2,3.8,0.6,No,,No,,1.0@7c2431e8
+2026-11-04 09:51:49,EX-0047,D4,III,Flint,,No,Flake,,Complete,0%,5,Unidirectional,Linear,2.8,,Diffuse,Feather,,,,,,,,34.1,25.2,4.7,5.2,No,,No,,1.0@7c2431e8
+2026-11-04 09:53:12,EX-0048,D4,III,Flint,,No,Retouched,Bladelet,Complete,1-25%,2,Unidirectional,Linear,4.3,,Absent,Hinge,Backed,Direct,Right,Marginal,,,,19.8,10.7,4.2,0.9,No,,No,,1.0@7c2431e8
+2026-11-04 09:55:11,EX-0049,D4,III,Flint,,No,Debris,,,100%,,,,,,,,,,,,,,,22.4,17.4,11,5.1,No,,No,,1.0@7c2431e8
+2026-11-04 09:57:37,EX-0050,D4,III,Chert,,No,Bladelet,,Complete,0%,3,Bidirectional,Crushed,,,Absent,Step,,,,,,,,28.7,6,2,0.4,No,,No,,1.0@7c2431e8
+2026-11-04 10:01:10,EX-0051,D4,III,Flint,,No,Flake,,Complete,1-25%,5,Indeterminate,Plain,12.5,3.3,Diffuse,Feather,,,,,,,,31.7,28.2,4.3,4.1,No,,No,,1.0@7c2431e8
+2026-11-04 10:03:35,EX-0052,D4,III,Quartzite,,No,Flake,,Complete,26-50%,6,Indeterminate,Linear,2.1,,Pronounced,Hinge,,,,,,,,39.4,23.2,6.9,6.6,No,,No,,1.0@7c2431e8
+2026-11-04 10:06:42,EX-0053,D4,III,Flint,,No,Flake,,Complete,51-75%,0,,Crushed,,,Diffuse,Hinge,,,,,,,,27.2,23,5.7,4.6,No,,No,,1.0@7c2431e8
+2026-11-04 10:08:12,EX-0054,D4,III,Flint,,Yes,Flake,,Proximal,0%,3,Unidirectional,Plain,9.3,,Diffuse,,,,,,,,,30.9,35.3,6.9,7.1,No,,No,,1.0@7c2431e8
+2026-11-04 10:11:58,EX-0055,D4,III,Obsidian,,No,Blade,,Proximal,0%,6,Unidirectional,Plain,9.9,2.3,Diffuse,,,,,,,,,34.2,16.5,3.4,1.9,No,,No,,1.0@7c2431e8
+2026-11-04 10:15:04,EX-0056,D4,III,Chert,,No,Core,,,1-25%,,,,,,,,,,,,Tested,2,Indeterminate,57.9,50.1,41.5,154.1,No,,No,,1.0@7c2431e8
+2026-11-04 10:16:41,EX-0057,D4,III,Flint,,No,Retouched,Indeterminate,,26-50%,,,,,,,,RetouchedBlank,Alternating,Several,Marginal,,,,34.6,28.1,8.3,8.6,No,,Yes,The blank is too altered by retouch to identify.,1.0@7c2431e8
+2026-11-04 10:18:29,EX-0058,D4,III,Flint,,No,Flake,,Complete,0%,5,Unidirectional,Dihedral,7,2.2,Pronounced,Feather,,,,,,,,26.3,15,3.2,1.2,No,,No,,1.0@7c2431e8
+2026-11-04 10:20:52,EX-0059,D4,III,Quartzite,,No,Bladelet,,Complete,0%,2,Unidirectional,Plain,2.2,1.5,Diffuse,Feather,,,,,,,,41.5,7.4,3.2,0.9,No,,No,,1.0@7c2431e8
+2026-11-04 10:22:10,EX-0060,D4,III,Indet,,No,Flake,,Distal,0%,2,Centripetal,,,,,Feather,,,,,,,,18,32.5,8,5,No,,No,,1.0@7c2431e8

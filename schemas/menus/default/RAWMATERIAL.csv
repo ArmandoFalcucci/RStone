@@ -1,0 +1,9 @@
+code,label,definition
+Flint,Flint,"Fine-grained siliceous rock formed in chalk or limestone, with a glassy to waxy lustre and a smooth conchoidal fracture."
+Chert,Chert,"Fine-grained siliceous rock, usually more opaque and duller than flint. Many projects count flint as a variety of chert: merge the two if yours does."
+Quartzite,Quartzite,"Cemented or metamorphosed sandstone. Quartz grains are visible on a fresh surface, and the fracture runs through them."
+Quartz,Quartz,"Vein or crystal quartz, translucent to milky white. Fractures irregularly, often along internal planes."
+Obsidian,Obsidian,"Volcanic glass: very glossy, usually black or dark grey, with a sharp conchoidal fracture."
+Volcanic,Fine-grained volcanic,"Fine-grained volcanic rock such as basalt, andesite or rhyolite."
+Other,Other,Any other material. Describe it in the next question.
+Indet,Indeterminate,"The material can't be identified, for example because of burning or a heavy patina."
