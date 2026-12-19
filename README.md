@@ -6,7 +6,10 @@ RStone records lithic attributes piece by piece, and lets you analyse them as th
 
 **Documentation:** [armandofalcucci.github.io/RStone](https://armandofalcucci.github.io/RStone/), with the user guide and the schema reference.
 
-![The data entry screen](docs/images/data-entry.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/data-entry-dark.png">
+  <img alt="The data entry screen" src="docs/images/data-entry.png">
+</picture>
 
 **Recording.** The app asks one question at a time and skips the ones that don't apply to the piece in hand, so there are no platform questions for a chip, for example. Most answers take a single key press. Everything entered so far for the piece is listed beside the question, and any answer can be clicked and changed. Records are saved to a plain CSV file (with a JSON copy) in the project folder, which you can back up, open anywhere and keep under Git.
 
@@ -18,7 +21,10 @@ RStone records lithic attributes piece by piece, and lets you analyse them as th
 
 The exported R code reproduces exactly what the app shows, so a first look at the data can grow into the analysis you publish.
 
-![A chart, its table and an exploratory test in Build your own](docs/images/explore.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/explore-dark.png">
+  <img alt="A chart, its table and an exploratory test in Build your own" src="docs/images/explore.png">
+</picture>
 
 **The schema.** The questions are defined in a text file, the schema, which you can edit in the app or in a text editor. `schemas/default.cfg` records the attributes most lithic studies have in common, and uses every kind of setting a schema can have. It's both a worked example and a starting point to adapt to your own recording system.
 
