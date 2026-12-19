@@ -19,3 +19,21 @@ function Pandoc(doc)
   end
   return doc
 end
+
+-- A screenshot with a dark version beside it (images/<name>-dark.png next to
+-- images/<name>.png) carries the dark file's path; theme-images.html shows it
+-- whenever the page is in dark mode.
+local function exists(path)
+  local f = io.open(path, "r")
+  if f then f:close() return true end
+  return false
+end
+function Image(el)
+  local dark = el.src:gsub("%.png$", "-dark.png")
+  if dark == el.src then return el end
+  local input = (quarto and quarto.doc and quarto.doc.input_file) or PANDOC_STATE.input_files[1] or "."
+  if exists(pandoc.path.join({pandoc.path.directory(input), dark})) then
+    el.attributes["data-dark-src"] = dark
+  end
+  return el
+end

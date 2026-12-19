@@ -1,0 +1,16 @@
+<script>
+// Screenshots with a dark version follow the page's theme (the toggle in the
+// navbar, or the visitor's system setting).
+(function () {
+  function apply() {
+    var dark = document.body.classList.contains('quarto-dark');
+    document.querySelectorAll('img[data-dark-src]').forEach(function (img) {
+      if (!img.dataset.lightSrc) img.dataset.lightSrc = img.getAttribute('src');
+      var want = dark ? img.dataset.darkSrc : img.dataset.lightSrc;
+      if (img.getAttribute('src') !== want) img.setAttribute('src', want);
+    });
+  }
+  apply();
+  new MutationObserver(apply).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>

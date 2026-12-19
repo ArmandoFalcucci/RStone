@@ -1,0 +1,53 @@
+// Dark theme of the documentation website: the colours of RStone's own dark
+// theme. The light theme is site.scss; keep the rules of the two files alike.
+/*-- scss:defaults --*/
+$primary: #8CA6B8;
+$link-color: #8CA6B8;
+$body-bg: #1B2024;
+$body-color: #E4E8E5;
+$navbar-bg: #151A1D;
+$navbar-fg: #E4E8E5;
+$footer-bg: #151A1D;
+$footer-fg: #A1ABB1;
+$border-color: #37414A;
+$table-border-color: #37414A;
+$code-block-bg: #232A30;
+$code-bg: #2A3238;
+$code-color: #E9C77B;
+$input-bg: #232A30;
+$input-color: #E4E8E5;
+$input-border-color: #4C5862;
+$dropdown-bg: #232A30;
+$dropdown-color: #E4E8E5;
+$dropdown-link-color: #E4E8E5;
+$dropdown-link-hover-bg: #2F4352;
+$font-size-root: 17px;
+$rs-line: #37414A;
+$rs-soft-text: #A1ABB1;
+$rs-accent: #8CA6B8;
+
+/*-- scss:rules --*/
+.navbar { border-bottom: 1px solid $rs-line; }
+.navbar-brand { font-weight: 700; }
+h1.title, h1 { font-weight: 700; }
+main img { border: 1px solid $rs-line; border-radius: 8px; }
+.rs-lead { font-size: 1.2rem; color: $rs-soft-text; }
+.rs-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 1.5rem 0; }
+@media (max-width: 700px) { .rs-cards { grid-template-columns: 1fr; } }
+.rs-cards > div, .rs-cards > section { border: 1px solid $rs-line; border-radius: 10px; padding: 14px 16px; }
+.rs-cards h3 { font-size: 1.05rem; margin-top: 0; }
+blockquote { border-left: 3px solid $rs-accent; color: $rs-soft-text; }
+
+// the logo in the navbar (an SVG with no size of its own)
+.navbar-brand-logo .navbar-logo { height: 30px; width: auto; max-height: none; }
+
+// a lighter mark on the dark navbar
+.navbar-brand-logo .navbar-logo { filter: brightness(1.9) saturate(0.8); }
+// screenshots of the app are light: a quiet frame keeps them from glaring
+main img { box-shadow: 0 0 0 1px #37414A; }
+// the selected search result: dark accent behind light text, not light behind light
+li.aa-Item[aria-selected="true"],
+li.aa-Item[aria-selected="true"] .search-item,
+li.aa-Item[aria-selected="true"] .search-item *:not(mark) { background-color: #2F4352 !important; }
+li.aa-Item[aria-selected="true"] * { color: #E4E8E5 !important; }
+li.aa-Item[aria-selected="true"] mark { background-color: #4C5862 !important; }

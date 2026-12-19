@@ -37,7 +37,12 @@ website:
 format:
   html:
     from: markdown+gfm_auto_identifiers
-    theme: [cosmo, site.scss]
+    # light and dark themes, with a toggle in the navbar; the site follows
+    # the visitor's system setting until they choose
+    theme:
+      light: [cosmo, site.scss]
+      dark: [cosmo, site-dark.scss]
+    respect-user-color-scheme: true
     toc: true
     toc-depth: 3
     toc-expand: 2
@@ -45,6 +50,8 @@ format:
     # the guides start with a level-1 heading: it becomes the page title
     shift-heading-level-by: -1
     smooth-scroll: true
+    # screenshots switch to their dark versions in dark mode
+    include-after-body: theme-images.html
 
 filters:
   - links.lua
