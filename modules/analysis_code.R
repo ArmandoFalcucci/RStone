@@ -8,7 +8,7 @@
   for (p in c(rel, file.path("..", "..", rel))) if (file.exists(p)) return(p)
   rel
 }
-RS_HELPERS_FILE <- .rs_find(file.path("modules", "analysis_helpers.R"))
+RS_HELPERS_FILE <- normalizePath(.rs_find(file.path("modules", "analysis_helpers.R")), mustWork = FALSE)
 RS_HELPER_ENV <- local({
   e <- new.env(parent = globalenv())
   sys.source(RS_HELPERS_FILE, envir = e, keep.source = FALSE)
@@ -394,7 +394,9 @@ charts_script <- function(specs, meta, title = "RStone charts") {
 
 # The Quarto report: text to rework, figures, tables and tests, methods and references.
 quarto_report <- function(items, meta) {
-  specs <- Filter(Negate(is.null), lapply(items, `[[`, "spec"))
+  is_counts <- function(it) identical(it$type, "counts") && !is.null(it$cspec)
+  specs <- Filter(Negate(is.null), lapply(Filter(Negate(is_counts), items), `[[`, "spec"))
+  has_counts <- any(vapply(items, is_counts, logical(1)))
   yaml_str <- function(x) .q(x)
   out <- c("---",
     paste("title:", yaml_str(meta$title %||% "RStone report")),
@@ -423,11 +425,24 @@ quarto_report <- function(items, meta) {
     "file named in the first code chunk.",
     "-->", "",
     "```{r}", "#| label: setup", "#| include: false",
-    .setup_lines(meta), "", rs_helper_lines(), "", labels_code(specs), "```", "",
-    "<!-- Write the introduction here: the assemblage, the questions, what the report shows. -->", "")
-  k <- 0
+    .setup_lines(meta), "", rs_helper_lines(), "", if (has_counts) c(counts_helper_lines(), ""),
+    labels_code(specs), "```", "",
+    if (nzchar(meta$intro %||% "")) c(meta$intro, "")
+    else "<!-- Write the introduction here: the assemblage, the questions, what the report shows. -->", "")
+  k <- 0; kc <- 0
   for (it in items) {
     if (identical(it$type, "heading")) { out <- c(out, paste("#", it$label), ""); next }
+    if (is_counts(it)) {
+      kc <- kc + 1
+      is_chart <- isTRUE(it$cspec$chart)
+      out <- c(out, paste("##", it$label), "",
+               if (nzchar(it$text %||% "")) c(it$text, "")
+               else c(sprintf("<!-- Describe what this %s shows. -->", if (is_chart) "figure" else "table"), ""),
+               "```{r}", sprintf("#| label: counts-%d", kc), counts_code(it$cspec),
+               if (is_chart) "p" else "report_table(tab)", "```", "",
+               if (!is_chart) c("`r if (!is.null(attr(tab, \"note\"))) paste0(\"*\", attr(tab, \"note\"), \"*\")`", ""))
+      next
+    }
     if (is.null(it$spec)) next
     k <- k + 1; code <- chart_code(it$spec)
     out <- c(out, paste("##", it$label), "",
@@ -443,6 +458,8 @@ quarto_report <- function(items, meta) {
     sprintf("The data are %s, entered with RStone %s [@rstone] using the schema %s. %s",
             "`r nrow(df)` records", meta$version %||% "", meta$schema %||% "",
             "Each figure gives the number of records it uses and any filter applied."),
+    if (has_counts) paste("Following the sampling strategy, other pieces were counted per bag, by raw material and category, rather than recorded one by one:",
+                          "`r nrow(cn$bags)` bags with `r format(sum(counts_long(cn)$COUNT), big.mark = ',')` pieces."),
     "Answers are shown with their labels; the data file stores short codes, listed in the project codebook.",
     "The tests are exploratory: chi-square or Fisher's exact test with Cram\u00e9r's V for two categorical variables, the Kruskal-Wallis test with epsilon-squared for a measurement across groups, and Spearman's rank correlation for two measurements. They are run one at a time, without correction for multiple comparisons.",
     "", "## References", "",
@@ -450,4 +467,84 @@ quarto_report <- function(items, meta) {
     "`r format(citation(), style = 'text')`", "",
     "`r format(citation('ggplot2'), style = 'text')`", "")
   sub("\\[@rstone\\]", "(Falcucci 2026)", out)
+}
+
+# ---- bag counts tables ---------------------------------------------------------
+# A table of totals from Bag counts → Summary, for the Report builder. Like a
+# chart, it's kept as a specification and made by R code (counts_helpers.R),
+# which the app runs and the report and scripts contain.
+
+RS_COUNTS_HELPERS_FILE <- normalizePath(.rs_find(file.path("modules", "counts_helpers.R")), mustWork = FALSE)
+RS_COUNTS_ENV <- local({
+  e <- new.env(parent = RS_HELPER_ENV)
+  sys.source(RS_COUNTS_HELPERS_FILE, envir = e, keep.source = FALSE)
+  e
+})
+counts_helper_lines <- function() readLines(RS_COUNTS_HELPERS_FILE, encoding = "UTF-8", warn = FALSE)
+
+# chart = TRUE: a bar chart of the totals instead of the table; percent = TRUE
+# makes each bar 100%.
+counts_table_spec <- function(by, records = FALSE, filters = list(), layout = "long",
+                              labels = character(), value_labels = list(), counts_file = "counts/bags.csv",
+                              chart = FALSE, percent = FALSE) {
+  chart <- isTRUE(chart) && length(by) > 0
+  list(by = as.character(by), records = isTRUE(records), filters = filters[lengths(filters) > 0],
+       layout = if (!chart && identical(layout, "cross") && length(by) >= 2) "cross" else "long",
+       labels = labels, value_labels = value_labels, counts_file = counts_file,
+       chart = chart, percent = chart && isTRUE(percent))
+}
+
+counts_table_title <- function(spec, name_of = function(x) x) {
+  what <- if (length(spec$by)) paste("Pieces by", paste(tolower(vapply(spec$by, name_of, "")), collapse = " and ")) else "All pieces"
+  paste0(what, if (spec$records) ", counted and recorded" else ", counted")
+}
+
+.r_vec <- function(x) if (!length(x)) "character()" else
+  sprintf("c(%s)", paste(if (is.null(names(x)) || !any(nzchar(names(x)))) .q(x)
+                         else sprintf("%s = %s", .q(names(x)), .q(x)), collapse = ", "))
+.r_list <- function(l) if (!length(l)) "list()" else
+  sprintf("list(%s)", paste(sprintf("%s = %s", .q(names(l)), vapply(l, .r_vec, "")), collapse = ",\n       "))
+
+# The code that makes the table (tab), from the counts file and, when the
+# recorded pieces are added, the records (df).
+counts_code <- function(spec) {
+  c(sprintf("cn <- read_counts(%s)", .q(spec$counts_file)),
+    "tab <- counts_table(cn,",
+    sprintf("  by = %s,", .r_vec(spec$by)),
+    sprintf("  records = %s,", if (spec$records) "df" else "NULL"),
+    sprintf("  filters = %s,", .r_list(spec$filters)),
+    sprintf("  layout = %s,", .q(spec$layout)),
+    sprintf("  labels = %s,", .r_vec(spec$labels)),
+    sprintf("  value_labels = %s%s)", .r_list(spec$value_labels), if (isTRUE(spec$chart)) ", total = FALSE" else ""),
+    if (isTRUE(spec$chart)) sprintf("p <- counts_chart(tab, percent = %s)", if (isTRUE(spec$percent)) "TRUE" else "FALSE"))
+}
+
+# Runs that code, as an exported script would: the counts file named in the
+# spec, and the records in df.
+run_counts_table <- function(spec, df, cn = NULL) {
+  env <- new.env(parent = RS_COUNTS_ENV)
+  env$df <- df
+  tryCatch({
+    code <- counts_code(spec)
+    if (!is.null(cn)) { env$cn <- cn; code <- code[-1] }
+    eval(parse(text = code), env)
+    list(table = env$tab, plot = if (isTRUE(spec$chart)) env$p, error = NULL)
+  }, error = function(e) list(table = NULL, plot = NULL, error = conditionMessage(e)))
+}
+
+counts_script <- function(spec, title, meta) {
+  c(.header_lines(paste("RStone bag counts:", title), meta),
+    if (spec$records) c(.setup_lines(meta), "") else
+      c("# The counts file, relative to the RStone folder. Run this from that folder,",
+        "# or write the file's full path in read_counts() below.", ""),
+    counts_helper_lines(), "",
+    if (isTRUE(spec$chart)) c(
+      "# ---- the chart ----", counts_code(spec), "print(p)", "",
+      "# Save it, e.g. for a publication:",
+      "# ggplot2::ggsave(\"counts_chart.pdf\", p, width = 8, height = 5)",
+      "# ggplot2::ggsave(\"counts_chart.png\", p, width = 8, height = 5, dpi = 300)")
+    else c(
+      "# ---- the table ----", counts_code(spec), "print(tab)", "if (!is.null(attr(tab, \"note\"))) cat(attr(tab, \"note\"), \"\\n\")", "",
+      "# Save it, e.g. to open in a spreadsheet:",
+      "# utils::write.csv(tab, \"counts_table.csv\", row.names = FALSE)"))
 }

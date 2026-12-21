@@ -93,6 +93,11 @@ $(function () {
     if (open) $help.find('.rs-help').attr('tabindex', '-1').focus();
   }
   $(document).on('click', '.rs-open-help', function (e) { e.preventDefault(); toggleHelp(true); });
+  // A box that opens and closes: a click anywhere on its header does it
+  $(document).on('click', '.rs-collapsible > .box > .box-header', function (e) {
+    if ($(e.target).closest('.box-tools').length) return;
+    $(this).find('.box-tools [data-widget="collapse"]').first().trigger('click');
+  });
   $help.on('click', function (e) { if (e.target === this || $(e.target).closest('.rs-close-help').length) toggleHelp(false); });
 
   /* ================= data-entry wizard ================= */

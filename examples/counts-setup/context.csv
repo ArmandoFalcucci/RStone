@@ -1,0 +1,4 @@
+field,label,type,options,required,carry,key,pattern
+BAGNUMBER,Bag number,text,,yes,no,yes,
+SQUARE,Square,list,,no,yes,no,
+LAYER,Layer,list,,no,yes,no,

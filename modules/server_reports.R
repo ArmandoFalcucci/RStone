@@ -100,6 +100,10 @@ setup_reports_server <- function(input, output, session, rv, shared) {
     if (!length(sel)) all else sel
   })
 
+  output$ov_choice_summary <- renderText({
+    nb <- length(ov_bar_fields()); nm <- length(ov_meas_fields())
+    sprintf("%d question%s as bar charts, %d measurement%s", nb, if (nb == 1) "" else "s", nm, if (nm == 1) "" else "s")
+  })
   output$ov_controls_ui <- renderUI({
     sch <- rv$schema
     if (is.null(sch)) return(tags$em("Load a schema to configure the overview."))
@@ -303,6 +307,37 @@ setup_reports_server <- function(input, output, session, rv, shared) {
     if (is.null(iss) || !length(k) || k[1] > nrow(iss)) return()
     DT::selectRows(DT::dataTableProxy("dq_issues"), NULL)
     open_dq_record(iss$Record[k[1]])
+  })
+
+  # Bag counts and records: the same bag field (square, layer...) spelled
+  # differently on the two sides, which would split them in every total.
+  output$dq_counts_ui <- renderUI({
+    if (!isTRUE(rv$config$counts) || !is.function(shared$counts_bags)) return(NULL)
+    bags <- shared$counts_bags(); s <- shared$counts_setup(); df <- rv$data
+    if (is.null(bags) || is.null(s) || is.null(df)) return(NULL)
+    sc <- intersect(setdiff(s$context$field, key_field(s)), names(df))
+    pairs <- counts_spelling_pairs(bags, s, df)
+    lab <- function(f) s$context$label[match(f, s$context$field)]
+    body <- if (!length(sc)) p(class = "rs-setting-note",
+                "The bag fields of the counts and the questions of the schema have no name in common, so there's nothing to compare.")
+      else if (!nrow(pairs)) div(class = "rs-banner", icon("circle-check"),
+                sprintf("No differences found: %s are spelled the same way in the counts and the records.",
+                        paste(tolower(lab(sc)), collapse = " and ")))
+      else tagList(
+        p("These values look like the same thing spelled two ways. Totals keep them apart, so make them match: ",
+          "in Bag counts, Bags, ", strong("Replace a value"), ", or in View records, ", strong("Change several records"), "."),
+        tags$table(class = "table table-condensed rs-import-problems",
+          tags$thead(tags$tr(lapply(c("Field", "In the counts", "Bags", "In the records", "Records"), tags$th))),
+          tags$tbody(lapply(seq_len(nrow(pairs)), function(i) tags$tr(
+            tags$td(lab(pairs$FIELD[i])), tags$td(class = "rs-mono", pairs$COUNTS[i]), tags$td(pairs$BAGS[i]),
+            tags$td(class = "rs-mono", pairs$RECORDS[i]), tags$td(pairs$N_RECORDS[i]))))))
+    m <- if (!is.null(rv$schema)) schema_match(s, rv$schema) else NULL
+    raw_note <- if (!is.null(m) && m$n_raw > 0) div(class = "rs-banner warn", icon("circle-exclamation"),
+      sprintf(paste0("%s %s raw material%s in the counts but not in the schema, so %s counts are kept apart from the ",
+                     "records when the two are totalled together. Bag counts, Setup, Match your schema changes %s."),
+              paste(m$raws$code[!m$raws$ok], collapse = ", "), if (m$n_raw == 1) "is a" else "are",
+              if (m$n_raw == 1) "" else "s", if (m$n_raw == 1) "its" else "their", if (m$n_raw == 1) "it" else "them"))
+    fluidRow(column(12, box(width = 12, title = "Bag counts and records", status = "info", solidHeader = TRUE, raw_note, body)))
   })
 
   output$dq_summary <- renderUI({

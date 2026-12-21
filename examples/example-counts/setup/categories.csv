@@ -1,0 +1,7 @@
+code,label,group,ARTIFACTCLASS,CORTEXPRESENCE
+chip,No cortex,Chip (under 1 cm),Chip,No
+chip_ctx,Cortex,Chip (under 1 cm),Chip,Yes
+debris,No cortex,Debris (chunk or shatter),Debris,No
+debris_ctx,Cortex,Debris (chunk or shatter),Debris,Yes
+flake_frag,No cortex,Flake fragment,Flake,No
+flake_frag_ctx,Cortex,Flake fragment,Flake,Yes

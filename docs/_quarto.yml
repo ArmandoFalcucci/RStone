@@ -31,8 +31,8 @@ website:
         href: "https://github.com/ArmandoFalcucci/RStone"
         aria-label: RStone on GitHub
   page-footer:
-    left: "RStone 2.0 · MIT licence"
-    right: "Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0)."
+    left: "RStone 2.1 · MIT licence"
+    right: "Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.1)."
 
 format:
   html:

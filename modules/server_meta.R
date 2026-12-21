@@ -28,6 +28,8 @@ setup_meta_server <- function(input, output, session, rv, shared) {
     updateRadioButtons(session, "set_carry_mode", selected = av("carry_mode"))
     updateRadioButtons(session, "set_enter_mode", selected = av("enter_mode"))
     updateRadioButtons(session, "set_feedback",   selected = av("feedback"))
+    updateCheckboxInput(session, "set_counts_on", value = isTRUE(cfg$counts))
+    updateTextInput(session, "set_counts_file", value = cfg$counts_file %||% COUNTS_DEFAULT_FILE)
     schemas <- list_schemas(SCHEMAS_DIR)
     if (!length(schemas)) schemas <- setNames(DEFAULT_SCHEMA, basename(DEFAULT_SCHEMA))
     updateSelectInput(session, "set_schema_file",
@@ -68,6 +70,32 @@ setup_meta_server <- function(input, output, session, rv, shared) {
     if (!.hex_ok(v)) return()
     set_pref("accent", v)
   }, ignoreInit = TRUE)
+
+  # ----- Bag counts -----
+  observeEvent(input$set_counts_on, {
+    cfg <- rv$config; if (is.null(cfg)) return()
+    on <- isTRUE(input$set_counts_on)
+    if (identical(isTRUE(cfg$counts), on)) return()
+    cfg$counts <- on
+    if (is.null(cfg$counts_file)) cfg$counts_file <- COUNTS_DEFAULT_FILE
+    save_config(cfg, CONFIG_FILE)
+    rv$config <- cfg
+    if (on) notify_ok(sprintf("Bag counts is in the menu now, under View records. The counts go to %s.", cfg$counts_file))
+    else notify_ok("Bag counts is hidden. Its file and setup are kept as they are.")
+  }, ignoreInit = TRUE)
+  observeEvent(input$btn_counts_file, {
+    cfg <- rv$config; if (is.null(cfg)) return()
+    f <- gsub("\\\\", "/", trimws(input$set_counts_file %||% ""))
+    if (!nzchar(f)) { notify_err("Enter the counts file, for example counts/bags.csv."); return() }
+    if (!grepl("\\.csv$", f, ignore.case = TRUE)) f <- paste0(f, ".csv")
+    if (identical(normalizePath(f, mustWork = FALSE), normalizePath(cfg$database_file %||% "", mustWork = FALSE))) {
+      notify_err("That's the records file. The counts need a file of their own, for example counts/bags.csv."); return() }
+    cfg$counts_file <- f
+    save_config(cfg, CONFIG_FILE)
+    rv$config <- cfg
+    updateTextInput(session, "set_counts_file", value = f)
+    notify_ok(sprintf("Bag counts now uses %s, with its setup in %s.", f, counts_setup_dir(f)))
+  })
 
   # ----- project logo -----
   logo_files <- function() {
@@ -320,7 +348,11 @@ setup_meta_server <- function(input, output, session, rv, shared) {
     json <- sub("\\.csv$", ".json", p, ignore.case = TRUE)
     paste0("CSV : ", p, "\nJSON: ", json,
            "\nBackups: backups/  (rolling, last 50) + backups/daily/ (one per day)",
-           "\nAudit log: ", audit_file())
+           "\nAudit log: ", audit_file(),
+           if (isTRUE(rv$config$counts)) {
+             cf <- rv$config$counts_file %||% COUNTS_DEFAULT_FILE
+             paste0("\nBag counts: ", cf, "\nIts setup: ", counts_setup_dir(cf), "/")
+           })
   })
 
   # ===== Git =====
@@ -336,6 +368,23 @@ setup_meta_server <- function(input, output, session, rv, shared) {
     out
   }
   git_failed <- function(x) isTRUE(attr(x, "failed"))
+  `%|e|%` <- function(a, b) if (nzchar(a)) a else b
+  # A plain-language reason for the commonest failures, or "" if none applies.
+  git_hint <- function(log) {
+    if (grepl("git not found", log, fixed = TRUE))
+      return("Git isn't installed on this computer, or R can't find it. Install Git and restart RStudio.")
+    if (grepl("not a git repository", log, ignore.case = TRUE))
+      return("This folder isn't a Git repository yet. DISTRIBUTION.md, in the RStone folder, explains how to set one up.")
+    if (grepl("No configured push destination|does not appear to be a git repository|no upstream", log, ignore.case = TRUE))
+      return("The repository isn't connected to GitHub yet. DISTRIBUTION.md, in the RStone folder, explains how.")
+    if (grepl("index.lock", log, fixed = TRUE))
+      return("Another Git command was running at the same time. Try again in a moment.")
+    if (grepl("Authentication failed|could not read Username|returned error: 403", log, ignore.case = TRUE))
+      return("GitHub refused the login: your token may have expired. Run gitcreds::gitcreds_set() with a new one.")
+    if (grepl("rejected|fetch first|non-fast-forward", log, ignore.case = TRUE))
+      return("GitHub has changes this computer doesn't have yet. Click Pull first, then Commit & push again.")
+    ""
+  }
 
   # A branch that has never been pushed has no upstream, and a plain
   # `git push` refuses; push it to the remote and remember it (-u).
@@ -360,13 +409,19 @@ setup_meta_server <- function(input, output, session, rv, shared) {
       # Schemas travel with the data: the CFG files, option lists, figures and
       # the archived versions in schemas/history/ give the codes their meaning.
       if (dir.exists(SCHEMAS_DIR)) steps <- c(steps, list(run_git("add", SCHEMAS_DIR)))
+      # Bag counts, when they're used: the counts file and its setup.
+      if (isTRUE(rv$config$counts)) {
+        cf <- rv$config$counts_file %||% COUNTS_DEFAULT_FILE
+        if (file.exists(cf)) steps <- c(steps, list(run_git("add", cf)))
+        if (dir.exists(counts_setup_dir(cf))) steps <- c(steps, list(run_git("add", counts_setup_dir(cf))))
+      }
       commit <- run_git("commit", "-m", msg)
       nothing <- grepl("nothing to commit|nothing added to commit|no changes added", commit)
       push <- if (git_failed(commit) && !nothing) structure("(not pushed: the commit failed)", failed = TRUE)
               else do.call(run_git, as.list(push_args()))
       rv$git_log <- paste(c(unlist(steps), commit, push), collapse = "\n---\n")
       bad <- Filter(git_failed, c(steps, list(if (!nothing) commit), list(push)))
-      if (length(bad)) notify_err("Git: not pushed. The details are under the buttons.")
+      if (length(bad)) notify_err(paste("Git: not pushed.", git_hint(rv$git_log) %|e|% "The details are under the buttons."))
       else if (nothing) notify_ok("Nothing new to commit; pushed anything not yet pushed.")
       else notify_ok("Committed and pushed.")
     }, error = function(e) notify_err(paste("Git:", e$message)))
@@ -375,8 +430,9 @@ setup_meta_server <- function(input, output, session, rv, shared) {
     tryCatch({
       out <- run_git("pull")
       rv$git_log <- out
-      if (git_failed(out)) { notify_err("Git: pull failed. The details are under the buttons."); return() }
+      if (git_failed(out)) { notify_err(paste("Git: pull failed.", git_hint(out) %|e|% "The details are under the buttons.")); return() }
       shared$reload_schema()     # the pull may bring schema changes as well as data
+      if (is.function(shared$reload_counts)) shared$reload_counts()
       notify_ok("Pulled and refreshed.")
     }, error = function(e) notify_err(paste("Git:", e$message)))
   })

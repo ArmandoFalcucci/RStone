@@ -15,6 +15,7 @@ normalize_captured_entry <- function(e, idx = 1L) {
     label           = e$label %||% sprintf("Item %d", idx),
     type            = e$type %||% (if (!is.null(e$spec) || !is.null(e$plot)) "plot" else "heading"),
     spec            = e$spec,
+    cspec           = e$cspec,                                # a table from Bag counts
     text            = e$text %||% "",
     plot            = if (is.null(e$spec)) e$plot else NULL,   # items from earlier versions
     filter_snapshot = e$filter_snapshot %||% list(),
@@ -85,6 +86,17 @@ rs_pdf_contents <- function(lines, meta, page) {
   .rs_footer(meta, page)
 }
 
+# A page of text (the introduction).
+rs_pdf_text <- function(text, title, meta, page) {
+  grid::grid.newpage()
+  grid::grid.text(title, x = 0.08, y = 0.9, just = "left", gp = grid::gpar(fontsize = 20, fontface = "bold", col = "grey10"))
+  lines <- unlist(lapply(strsplit(text, "\n\\s*\n")[[1]], function(par) c(strwrap(par, 130), "")))
+  if (length(lines) > 34) lines <- c(lines[1:33], "\u2026")
+  grid::grid.text(paste(lines, collapse = "\n"), x = 0.08, y = 0.83, just = c("left", "top"),
+                  gp = grid::gpar(fontsize = 11, col = "grey15", lineheight = 1.3))
+  .rs_footer(meta, page)
+}
+
 rs_pdf_heading <- function(text, meta, page, accent = "#2C6E8F") {
   grid::grid.newpage()
   grid::grid.rect(x = 0.06, y = 0.5, width = 0.006, height = 0.12, gp = grid::gpar(fill = accent, col = NA))
@@ -111,7 +123,7 @@ rs_pdf_chart <- function(plot, meta, page, test = NA_character_, text = "") {
 }
 
 # A table drawn with grid: header, light rules, as many pages as needed.
-rs_pdf_table <- function(tab, title, meta, page, rows_per_page = 20) {
+rs_pdf_table <- function(tab, title, meta, page, rows_per_page = 20, note = "") {
   tab <- as.data.frame(tab, check.names = FALSE)
   fmt <- lapply(tab, function(col) if (is.numeric(col) && !is.integer(col))
                                      formatC(col, format = "f", digits = 2) else as.character(col))
@@ -124,8 +136,15 @@ rs_pdf_table <- function(tab, title, meta, page, rows_per_page = 20) {
     grid::grid.newpage()
     grid::grid.text(title, x = 0.06, y = 0.92, just = "left",
                     gp = grid::gpar(fontsize = 16, fontface = "bold", col = "grey10"))
-    rows <- s:min(s + rows_per_page - 1, nrow(cells))
+    rows <- if (nrow(cells)) s:min(s + rows_per_page - 1, nrow(cells)) else integer(0)
     y <- 0.84
+    if (s == 1 && nzchar(note %||% "")) {
+      lines <- strwrap(note, 150)
+      if (length(lines) > 4) lines <- c(lines[1:3], paste0(lines[4], " \u2026"))
+      grid::grid.text(paste(lines, collapse = "\n"), x = 0.06, y = 0.875, just = c("left", "top"),
+                      gp = grid::gpar(fontsize = 10, col = "grey25", lineheight = 1.2))
+      y <- y - 0.024 * length(lines)
+    }
     for (j in seq_along(cells)) grid::grid.text(names(cells)[j], x = x[j], y = y, just = "left",
                                                gp = grid::gpar(fontsize = 10, fontface = "bold", col = "grey20"))
     grid::grid.lines(x = c(0.06, 0.94), y = y - 0.02, gp = grid::gpar(col = "grey40", lwd = 0.8))
@@ -195,7 +214,14 @@ setup_builder_server <- function(input, output, session, rv, shared) {
     m$title <- trimws(input$builder_report_title %||% "")
     if (!nzchar(m$title)) m$title <- if (nzchar(m$site)) m$site else "RStone report"
     m$subtitle <- trimws(input$builder_report_subtitle %||% "")
+    m$intro <- trimws(input$builder_report_intro %||% "")
     m
+  }
+  item_script <- function(it) if (identical(it$type, "counts")) counts_script(it$cspec, it$label, meta()) else chart_script(it$spec, meta())
+  run_counts_item <- function(it) {
+    r <- run_counts_table(it$cspec, rv$data %||% data.frame())
+    if (is.null(r$error) && (is.null(r$table) || !nrow(r$table))) r$error <- "No pieces to show with these settings."
+    r
   }
   run_item <- function(it) {
     df <- rv$data
@@ -209,29 +235,40 @@ setup_builder_server <- function(input, output, session, rv, shared) {
     if (!length(items))
       return(div(class = "rs-rb-empty",
         tags$p(tags$strong("The report is empty.")),
-        tags$p("Make a chart in Build your own, then choose Add to report.")))
+        tags$p("Make a chart in Build your own, or a table in Bag counts \u2192 Summary, then choose Add to report.")))
     btn <- function(cid, action, ic, title, cls = "")
       sprintf('<button type="button" class="rs-rb-btn %s" title="%s" aria-label="%s" data-act="%s" data-id="%s"><i class="fa %s"></i></button>',
               cls, title, title, action, cid, ic)
     rows <- vapply(seq_along(items), function(i) {
       it <- items[[i]]; cid <- it$id
       is_head <- identical(it$type, "heading")
-      legacy <- !is_head && is.null(it$spec)
+      is_cnt <- identical(it$type, "counts") && !is.null(it$cspec)
+      legacy <- !is_head && !is_cnt && is.null(it$spec)
       sub <- if (is_head) "Section heading"
+             else if (is_cnt) paste0(if (isTRUE(it$cspec$chart)) "Chart from Bag counts" else "Table from Bag counts",
+                                     if (length(it$cspec$filters)) paste0(" \u00b7 only ", paste(vapply(names(it$cspec$filters), function(f)
+                                       sprintf("%s %s", tolower(f), paste(it$cspec$filters[[f]], collapse = " or ")), ""), collapse = "; ")),
+                                     "")
              else paste0(if (length(it$filter_snapshot)) paste("Filter:", paste(vapply(it$filter_snapshot, function(p)
                            sprintf("%s is %s", p$label, paste(p$values, collapse = " or ")), ""), collapse = "; "))
                          else "All records",
-                         if (nzchar(it$text %||% "")) " · has text" else "",
+                         "",
                          if (legacy) " · made with an earlier version: add it again for the Quarto report" else "")
       sprintf('<div class="rs-rb-item%s%s">
   <input type="checkbox" class="rs-rb-inc" data-id="%s" %s aria-label="Include in the report">
-  <div class="rs-rb-main"><div class="rs-rb-title"><i class="fa %s"></i> %s</div><div class="rs-rb-sub">%s</div></div>
+  <div class="rs-rb-main"><div class="rs-rb-title"><i class="fa %s"></i> %s</div><div class="rs-rb-sub">%s</div>%s</div>
   <div class="rs-rb-actions">%s%s%s%s%s%s</div>
 </div>',
         if (is_head) " heading" else "", if (isTRUE(it$include)) "" else " excluded",
         cid, if (isTRUE(it$include)) "checked" else "",
-        if (is_head) "fa-heading" else "fa-chart-column",
+        if (is_head) "fa-heading" else if (is_cnt && !isTRUE(it$cspec$chart)) "fa-table" else "fa-chart-column",
         htmltools::htmlEscape(it$label %||% ""), htmltools::htmlEscape(sub),
+        if (is_head) "" else {
+          tx <- it$text %||% ""
+          sprintf('<div class="rs-rb-text">%s<button type="button" class="rs-rb-btn rs-rb-link" data-act="edit" data-id="%s">%s</button></div>',
+                  if (nzchar(tx)) sprintf('<span class="rs-rb-snippet">%s</span> ', htmltools::htmlEscape(if (nchar(tx) > 110) paste0(substr(tx, 1, 110), "\u2026") else tx)) else "",
+                  cid, if (nzchar(tx)) "Edit the text" else "Write a paragraph about it")
+        },
         btn(cid, "up", "fa-arrow-up", "Move up"), btn(cid, "down", "fa-arrow-down", "Move down"),
         btn(cid, "edit", "fa-pen", "Title and text"),
         if (!is_head && !legacy) btn(cid, "view", "fa-eye", "Preview") else "",
@@ -263,12 +300,24 @@ setup_builder_server <- function(input, output, session, rv, shared) {
           textInput("builder_edit_title", "Title:", value = it$label, width = "100%"),
           if (!identical(it$type, "heading"))
             textAreaInput("builder_edit_text", "Text (optional):", value = it$text %||% "", width = "100%",
-                          rows = 6, placeholder = "What the chart shows. It appears with the chart in the PDF and the Quarto report."),
+                          rows = 6, placeholder = if (identical(it$type, "counts")) "What the table shows. It appears with the table in the PDF and the Quarto report."
+                                                  else "What the chart shows. It appears with the chart in the PDF and the Quarto report."),
           footer = tagList(modalButton("Cancel"),
                            actionButton("builder_edit_save", "Save", icon = icon("check"), class = "rs-primary")),
           size = "m", easyClose = TRUE))
       },
-      view = {
+      view = if (identical(it$type, "counts")) {
+        r <- run_counts_item(it)
+        if (isTRUE(it$cspec$chart)) local({ pl <- r$plot; output$builder_preview_plot <- renderPlot(draw_plot(pl)) })
+        else local({ tb <- r$table; output$builder_preview_table <- DT::renderDT(
+          DT::datatable(tb, rownames = FALSE, selection = "none", options = list(dom = "t", paging = FALSE, ordering = FALSE, scrollX = TRUE))) })
+        showModal(modalDialog(
+          title = it$label,
+          if (!is.null(r$error)) div(class = "rs-banner danger", r$error)
+          else if (isTRUE(it$cspec$chart)) plotOutput("builder_preview_plot", height = "480px")
+          else DT::DTOutput("builder_preview_table"),
+          size = "l", easyClose = TRUE, footer = modalButton("Close")))
+      } else {
         r <- run_item(it)
         local({ p <- r$plot; output$builder_preview_plot <- renderPlot(draw_plot(p)) })
         showModal(modalDialog(
@@ -281,8 +330,9 @@ setup_builder_server <- function(input, output, session, rv, shared) {
         edit_state$rcode_id <- act$id
         showModal(modalDialog(
           title = paste("R code:", it$label),
-          p(class = "rs-setting-note", "Run it from the RStone folder to make this chart, its table and its test."),
-          tags$pre(class = "rs-code", paste(chart_script(it$spec, meta()), collapse = "\n")),
+          p(class = "rs-setting-note", if (identical(it$type, "counts")) sprintf("Run it from the RStone folder to make this %s.", if (isTRUE(it$cspec$chart)) "chart" else "table")
+                                       else "Run it from the RStone folder to make this chart, its table and its test."),
+          tags$pre(class = "rs-code", paste(item_script(it), collapse = "\n")),
           footer = tagList(downloadButton("builder_dl_selected_r", "Download as .R", icon = icon("download"), class = "rs-primary"),
                            modalButton("Close")),
           size = "l", easyClose = TRUE))
@@ -307,7 +357,7 @@ setup_builder_server <- function(input, output, session, rv, shared) {
     },
     content = function(file) {
       idx <- find_item(isolate(edit_state$rcode_id))
-      txt <- if (length(idx)) chart_script(rv$captured_plots[[idx]]$spec, meta()) else "# Item not found."
+      txt <- if (length(idx)) item_script(rv$captured_plots[[idx]]) else "# Item not found."
       writeLines(enc2utf8(txt), file, useBytes = TRUE)
     })
 
@@ -340,7 +390,8 @@ setup_builder_server <- function(input, output, session, rv, shared) {
   output$builder_dl_qmd <- downloadHandler(
     filename = function() paste0(slug(meta()$title), ".qmd"),
     content = function(file) {
-      items <- Filter(function(it) identical(it$type, "heading") || !is.null(it$spec), included())
+      items <- Filter(function(it) identical(it$type, "heading") || !is.null(it$spec) ||
+                        (identical(it$type, "counts") && !is.null(it$cspec)), included())
       writeLines(enc2utf8(quarto_report(items, meta())), file, useBytes = TRUE)
     })
 
@@ -349,19 +400,37 @@ setup_builder_server <- function(input, output, session, rv, shared) {
     filename = function() paste0(slug(meta()$title), ".pdf"),
     content = function(file) {
       m <- meta(); items <- included(); acc <- shared$chart_accent()
+      # tables first, to know how many pages each takes
+      tabs <- lapply(items, function(it) if (identical(it$type, "counts")) run_counts_item(it) else NULL)
+      is_tab <- function(it) identical(it$type, "counts") && !isTRUE(it$cspec$chart)
+      n_pages <- vapply(seq_along(tabs), function(i) { r <- tabs[[i]]
+        if (is.null(r) || !is.null(r$error) || !is_tab(items[[i]])) 1L else as.integer(max(1, ceiling(nrow(r$table) / 18))) }, 1L)
+      n_tab <- sum(vapply(items, is_tab, TRUE))
+      n_chart <- sum(vapply(items, function(it) !identical(it$type, "heading") && !is_tab(it), TRUE))
+      what <- c(if (n_chart || !n_tab) sprintf("%d chart%s", n_chart, if (n_chart == 1) "" else "s"),
+                if (n_tab) sprintf("%d table%s", n_tab, if (n_tab == 1) "" else "s"))
       rs_pdf_open(file); on.exit(grDevices::dev.off(), add = TRUE)
-      rs_pdf_cover(m, m$title, m$subtitle, acc,
-                   extra = c(Contents = sprintf("%d chart%s", sum(vapply(items, function(it) !identical(it$type, "heading"), TRUE)),
-                                                if (sum(vapply(items, function(it) !identical(it$type, "heading"), TRUE)) == 1) "" else "s")))
+      rs_pdf_cover(m, m$title, m$subtitle, acc, extra = c(Contents = paste(what, collapse = ", ")))
       if (!length(items)) {
         grid::grid.newpage(); grid::grid.text("The report is empty: add charts from Build your own.")
         return()
       }
-      toc <- list(); pg <- 3
-      for (it in items) { toc[[length(toc) + 1]] <- list(text = it$label, heading = identical(it$type, "heading"), page = pg); pg <- pg + 1 }
+      has_intro <- nzchar(m$intro %||% "")
+      toc <- list(); pg <- 3 + has_intro
+      for (i in seq_along(items)) { it <- items[[i]]
+        toc[[length(toc) + 1]] <- list(text = it$label, heading = identical(it$type, "heading"), page = pg); pg <- pg + n_pages[i] }
       rs_pdf_contents(toc, m, 2)
-      page <- 3
-      for (it in items) {
+      if (has_intro) rs_pdf_text(m$intro, "Introduction", m, 3)
+      page <- 3 + has_intro
+      for (i in seq_along(items)) { it <- items[[i]]
+        if (identical(it$type, "counts")) {
+          r <- tabs[[i]]
+          if (!is.null(r$error)) rs_pdf_chart(message_plot(r$error) + ggplot2::labs(title = it$label), m, page, text = it$text)
+          else if (isTRUE(it$cspec$chart)) rs_pdf_chart(r$plot + ggplot2::labs(title = it$label), m, page, text = it$text)
+          else rs_pdf_table(r$table, it$label, m, page, rows_per_page = 18,
+                            note = paste(c(if (nzchar(it$text %||% "")) it$text, attr(r$table, "note")), collapse = " "))
+          page <- page + n_pages[i]; next
+        }
         if (identical(it$type, "heading")) rs_pdf_heading(it$label, m, page, acc)
         else if (!is.null(it$spec)) {
           r <- run_item(it)

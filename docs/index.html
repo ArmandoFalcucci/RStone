@@ -390,7 +390,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="rs-cards">
 <section id="record" class="level3">
 <h3 class="anchored" data-anchor-id="record">Record</h3>
-<p>One question at a time, skipping the ones that don’t apply to the piece in hand. Most answers take a single key press. Definitions and figures with the questions, values carried over from the last piece, and checks that catch slips while the piece is still in your hand.</p>
+<p>One question at a time, skipping the ones that don’t apply to the piece in hand. Most answers take a single key press. Definitions and figures with the questions, values carried over from the last piece, and checks that catch slips while the piece is still in your hand. Pieces your sampling strategy counts rather than records, such as chips and debris, are counted per bag.</p>
 </section>
 <section id="check" class="level3">
 <h3 class="anchored" data-anchor-id="check">Check</h3>
@@ -430,11 +430,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </figure>
 </div>
 </section>
+<section id="counting-per-bag" class="level2">
+<h2 class="anchored" data-anchor-id="counting-per-bag">Counting per bag</h2>
+<p>Which pieces are recorded one by one and which are counted per bag is decided by a project’s sampling strategy: by size, class or excavation unit, for example. <strong>Bag counts</strong>, switched on in Settings, is for the counted pieces: for each bag, type the counts into a grid of raw materials and categories (chips, debris, flake fragments, with and without cortex, or whatever your project counts), with the totals kept as you type, and the bag’s weight. The bag fields offer the squares and layers already used in your records, so the two are spelled the same way, and Data quality points out any value that’s spelled two ways.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/bag-counts.png" class="img-fluid figure-img" data-dark-src="images/bag-counts-dark.png"></p>
+<figcaption>Bag counts: one bag’s counts by raw material and category, with its totals beside the grid.</figcaption>
+</figure>
+</div>
+<p>The counts have their own file, saved with the same care as the records, and a setup made to fit your schema; <em>Match your schema</em> checks the names and codes and fixes them in one click. <strong>Summary</strong> totals the counts by any bag field, raw material or category, with or without the pieces recorded one by one: the composition of the whole assemblage, as a list, a cross table or a chart, which go to the report with the R code that makes them. The export gives one row per counted piece, with the same columns as the records, ready to join with them in R.</p>
+</section>
 <section id="your-data-stay-yours" class="level2">
 <h2 class="anchored" data-anchor-id="your-data-stay-yours">Your data stay yours</h2>
 <ul>
 <li>RStone runs on your own computer and needs no internet connection.</li>
-<li>Records are saved in a plain CSV file, with a JSON copy, that you can open anywhere and keep under Git.</li>
+<li>Records are saved in a plain CSV file, with a JSON copy, that you can open anywhere and keep under Git. Bag counts have a CSV file of their own.</li>
 <li>Every save locks the file and checks the result, the last 50 versions are kept as backups, and an audit log records every change.</li>
 <li>Each record stores the version of the schema it was entered with, and every version is archived, so old records can always be read correctly.</li>
 </ul>
@@ -455,7 +466,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>You need R 4.2 or later; RStudio is recommended. Open <code>RStone.Rproj</code> (double-click it), so that R works from the RStone folder, then:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"install.R"</span>)   <span class="co"># once per computer</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>()       <span class="co"># each time you record</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The first time, a welcome dialog asks for the site, your name, the data file and the schema. To look around first, choose <strong>Open the example project</strong>: 60 made-up pieces, so every part of the app has something to show.</p>
+<p>The first time, a welcome dialog asks for the site, your name, the data file and the schema. To look around first, choose <strong>Open the example project</strong>: 60 made-up pieces and 16 bags of counts, so every part of the app has something to show.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/welcome.png" class="img-fluid figure-img" data-dark-src="images/welcome-dark.png"></p>
@@ -468,18 +479,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="cite-rstone">Cite RStone</h2>
 <p>If you use RStone in your research, please cite it:</p>
 <blockquote class="blockquote">
-<p>Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25384281" class="uri">https://doi.org/10.5281/zenodo.25384281</a></p>
+<p>Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.1) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25384280" class="uri">https://doi.org/10.5281/zenodo.25384280</a></p>
 </blockquote>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">@software{falcucci_rstone_2026,</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">  author  = {Falcucci, Armando},</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">  title   = {{RStone}: recording and first analysis of lithic attributes},</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">  version = {2.0},</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">  version = {2.1},</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">  year    = {2026},</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">  publisher = {Zenodo},</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">  doi     = {10.5281/zenodo.25384281},</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">  doi     = {10.5281/zenodo.25384280},</span></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">  url     = {https://github.com/ArmandoFalcucci/RStone}</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>That DOI is for version 2.0, the version to name when you report what you used. To refer to RStone in general, use <a href="https://doi.org/10.5281/zenodo.25384280">10.5281/zenodo.25384280</a>, which stands for all versions and always leads to the latest.</p>
+<p>That DOI stands for all versions of RStone and always leads to the latest; name the version you used, as above. Each version also has a DOI of its own, listed on the <a href="https://doi.org/10.5281/zenodo.25384280">Zenodo page</a> (version 2.0 is <a href="https://doi.org/10.5281/zenodo.25384281">10.5281/zenodo.25384281</a>).</p>
 </section>
 <section id="credits" class="level2">
 <h2 class="anchored" data-anchor-id="credits">Credits</h2>
@@ -1033,13 +1044,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>RStone 2.0 · MIT licence</p>
+<p>RStone 2.1 · MIT licence</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0).</p>
+<p>Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.1).</p>
 </div>
   </div>
 </footer>

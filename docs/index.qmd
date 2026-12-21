@@ -16,7 +16,7 @@ RStone records lithic attributes piece by piece, and lets you analyse them as th
 ::: {.rs-cards}
 ::: {}
 ### Record
-One question at a time, skipping the ones that don't apply to the piece in hand. Most answers take a single key press. Definitions and figures with the questions, values carried over from the last piece, and checks that catch slips while the piece is still in your hand.
+One question at a time, skipping the ones that don't apply to the piece in hand. Most answers take a single key press. Definitions and figures with the questions, values carried over from the last piece, and checks that catch slips while the piece is still in your hand. Pieces your sampling strategy counts rather than records, such as chips and debris, are counted per bag.
 :::
 
 ::: {}
@@ -49,10 +49,18 @@ The charts you keep go to the **Report builder**, where you order them, add head
 
 ![The Report builder.](images/report-builder.png)
 
+## Counting per bag
+
+Which pieces are recorded one by one and which are counted per bag is decided by a project's sampling strategy: by size, class or excavation unit, for example. **Bag counts**, switched on in Settings, is for the counted pieces: for each bag, type the counts into a grid of raw materials and categories (chips, debris, flake fragments, with and without cortex, or whatever your project counts), with the totals kept as you type, and the bag's weight. The bag fields offer the squares and layers already used in your records, so the two are spelled the same way, and Data quality points out any value that's spelled two ways.
+
+![Bag counts: one bag's counts by raw material and category, with its totals beside the grid.](images/bag-counts.png)
+
+The counts have their own file, saved with the same care as the records, and a setup made to fit your schema; *Match your schema* checks the names and codes and fixes them in one click. **Summary** totals the counts by any bag field, raw material or category, with or without the pieces recorded one by one: the composition of the whole assemblage, as a list, a cross table or a chart, which go to the report with the R code that makes them. The export gives one row per counted piece, with the same columns as the records, ready to join with them in R.
+
 ## Your data stay yours
 
 - RStone runs on your own computer and needs no internet connection.
-- Records are saved in a plain CSV file, with a JSON copy, that you can open anywhere and keep under Git.
+- Records are saved in a plain CSV file, with a JSON copy, that you can open anywhere and keep under Git. Bag counts have a CSV file of their own.
 - Every save locks the file and checks the result, the last 50 versions are kept as backups, and an audit log records every change.
 - Each record stores the version of the schema it was entered with, and every version is archived, so old records can always be read correctly.
 
@@ -73,7 +81,7 @@ source("install.R")   # once per computer
 shiny::runApp()       # each time you record
 ```
 
-The first time, a welcome dialog asks for the site, your name, the data file and the schema. To look around first, choose **Open the example project**: 60 made-up pieces, so every part of the app has something to show.
+The first time, a welcome dialog asks for the site, your name, the data file and the schema. To look around first, choose **Open the example project**: 60 made-up pieces and 16 bags of counts, so every part of the app has something to show.
 
 ![The welcome dialog, with the example project.](images/welcome.png)
 
@@ -83,21 +91,21 @@ Then read the [user guide](USER_GUIDE.md) before the first real session.
 
 If you use RStone in your research, please cite it:
 
-> Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.0) [Computer software]. Zenodo. <https://doi.org/10.5281/zenodo.25384281>
+> Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.1) [Computer software]. Zenodo. <https://doi.org/10.5281/zenodo.25384280>
 
 ```bibtex
 @software{falcucci_rstone_2026,
   author  = {Falcucci, Armando},
   title   = {{RStone}: recording and first analysis of lithic attributes},
-  version = {2.0},
+  version = {2.1},
   year    = {2026},
   publisher = {Zenodo},
-  doi     = {10.5281/zenodo.25384281},
+  doi     = {10.5281/zenodo.25384280},
   url     = {https://github.com/ArmandoFalcucci/RStone}
 }
 ```
 
-That DOI is for version 2.0, the version to name when you report what you used. To refer to RStone in general, use [10.5281/zenodo.25384280](https://doi.org/10.5281/zenodo.25384280), which stands for all versions and always leads to the latest.
+That DOI stands for all versions of RStone and always leads to the latest; name the version you used, as above. Each version also has a DOI of its own, listed on the [Zenodo page](https://doi.org/10.5281/zenodo.25384280) (version 2.0 is [10.5281/zenodo.25384281](https://doi.org/10.5281/zenodo.25384281)).
 
 ## Credits
 

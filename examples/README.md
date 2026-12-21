@@ -22,6 +22,15 @@ To open them, choose **Open the example project** in the welcome dialog. It appe
   - EX-0037 is a flake of 153 g: a slipped decimal point, it should be 15.3 g. No check catches it, but **Measurements** lists it among the cores as far from the rest. Click its ID to open the record and correct it.
 - **View records:** filters, editing several records at once, and **Fill in a question**.
 - **Data entry:** press **New record** and record a piece yourself. Square and layer are carried over from the last record, and the side panel lists every answer as you go.
+- **Bag counts:** count a bag yourself (B-117 is the next number), look at the 16 bags in **Bags**, and in **Summary** tick *Add the pieces recorded one by one* to see the counted and the recorded pieces together.
+
+## example-counts/
+
+Sixteen made-up bags of counted chips, debris and flake fragments from the same two squares and layers as the example records, for **Bag counts**: `example-bags.csv`, one row per bag, and `setup/`, what is counted. The example project switches Bag counts on and works on a copy in `data/example-counts/`. To start it afresh, delete that folder.
+
+## counts-setup/
+
+The setup a new Bag counts project starts from: a bag number, square and layer, the raw materials of `default.cfg`, and chips, debris and flake fragments with and without cortex. RStone copies it next to the counts file the first time Bag counts is switched on, with the bag fields and raw materials of your schema in place of these when it has them, and you change the copy in **Bag counts → Setup**. This original stays as it is.
 
 ## lithic-form-xlsform-example.xlsx
 

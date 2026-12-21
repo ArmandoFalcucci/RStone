@@ -35,6 +35,9 @@ source("modules/server_meta.R",      local = TRUE)
 source("modules/codebook.R",         local = TRUE)
 source("modules/import_data.R",      local = TRUE)
 source("modules/xlsform.R",          local = TRUE)
+source("modules/counts.R",           local = TRUE)
+source("modules/ui_counts.R",        local = TRUE)
+source("modules/server_counts.R",    local = TRUE)
 
 options(shiny.sanitize.errors = FALSE)
 
@@ -53,7 +56,7 @@ log_info("RStone starting")
 # Styles and browser behaviour live in www/rstone.css and www/rstone.js
 # (Shiny serves the www/ folder automatically). Fonts are bundled in
 # www/fonts so the app looks the same offline.
-RSTONE_VERSION <- "2.0"
+RSTONE_VERSION <- "2.1"
 # Register www/ under its own prefix so the styles and scripts load however
 # the app is started (runApp(), the RStudio button, or source("app.R")).
 addResourcePath("rstone-static", normalizePath("www"))
@@ -89,6 +92,10 @@ KEY_HELP <- div(id = "rs_help", class = "rs-overlay", `aria-hidden` = "true",
       tags$tr(tags$td(span(class = "kc", "\u2190"), span(class = "kc", "\u2192"), span(class = "kc", "\u2191"), span(class = "kc", "\u2193")),
               tags$td("Move between options")),
       tags$tr(tags$td(span(class = "kc", "Ctrl"), span(class = "kc", "D")), tags$td("Start a new record from the last one (next ID)")),
+      tags$tr(class = "rs-help-counts", tags$td(span(class = "kc", "+"), span(class = "kc", "\u2212")),
+              tags$td("Bag counts: add 1 to the count in a cell, or take 1 away (Space adds 1 too)")),
+      tags$tr(class = "rs-help-counts", tags$td(span(class = "kc", "Ctrl"), span(class = "kc", "S")),
+              tags$td("Bag counts: save the bag")),
       tags$tr(tags$td(span(class = "kc", "?")), tags$td("Show or hide this list")))),
     div(class = "rs-help-foot",
         "To change an answer you've already given, click it in ",
@@ -109,6 +116,8 @@ ui <- dashboardPage(
     sidebarMenu(id = "tabs",
       menuItem("Data entry",   tabName = "entry",    icon = icon("pen-to-square")),
       menuItem("View records", tabName = "view",     icon = icon("table")),
+      tagAppendAttributes(menuItem("Bag counts", tabName = "counts", icon = icon("boxes-stacked")),
+                          class = "rs-counts-menu"),
       menuItem("Explore & check", tabName = "reports",  icon = icon("chart-bar")),
       menuItem("Schema",       tabName = "schema",   icon = icon("sliders")),
       menuItem("Settings",     tabName = "settings", icon = icon("gear")),
@@ -132,7 +141,8 @@ ui <- dashboardPage(
       tags$meta(name = "viewport", content = "width=device-width, initial-scale=1"),
       tags$link(rel = "stylesheet", href = paste0("rstone-static/rstone.css?v=", RSTONE_VERSION)),
       tags$link(rel = "icon", type = "image/svg+xml", href = "rstone-static/rstone-mark.svg"),
-      tags$script(src = paste0("rstone-static/rstone.js?v=", RSTONE_VERSION))),
+      tags$script(src = paste0("rstone-static/rstone.js?v=", RSTONE_VERSION)),
+      tags$script(src = paste0("rstone-static/counts.js?v=", RSTONE_VERSION))),
     tags$script(HTML("document.body.classList.add('rs-keyhints','rs-size-m');")),
     div(id = "notif_ok",  class = "alert alert-success alert-float", style = "display:none;",
         role = "status", textOutput("notif_ok_txt")),
@@ -142,6 +152,7 @@ ui <- dashboardPage(
     tabItems(
       tabItem(tabName = "entry",    wizard_ui()),
       tabItem(tabName = "view",     view_ui()),
+      tabItem(tabName = "counts",   counts_ui()),
       tabItem(tabName = "reports",  reports_ui()),
       tabItem(tabName = "schema",   schema_ui()),
       tabItem(tabName = "settings", settings_ui()),
@@ -242,6 +253,8 @@ server <- function(input, output, session) {
     div(class = "rs-status",
         span(class = "rs-hide-narrow", strong(rv$config$site_name %||% "RStone")),
         span(class = "rs-hide-narrow", sprintf("%d record%s", nrow(rv$data), if (nrow(rv$data) == 1) "" else "s")),
+        if (isTRUE(rv$config$counts) && is.function(shared$counts_bags) && !is.null(nb <- shared$counts_bags()))
+          span(class = "rs-hide-narrow", sprintf("%d bag%s", nrow(nb), if (nrow(nb) == 1) "" else "s")),
         if (nzchar(rv$config$analyst %||% ""))
           span(class = "rs-hide-narrow", icon("user"), " ", rv$config$analyst),
         chip)
@@ -305,7 +318,7 @@ server <- function(input, output, session) {
         " (upload it in Settings), then bring your records in with Settings \u2192 Bring in existing data."),
       div(class = "rs-welcome-example",
         p(strong("Just looking?"), " Open the example project: 60 made-up stone tools recorded with ",
-          code("default.cfg"), ", so every part of the app has something to show. ",
+          code("default.cfg"), " and 16 bags of counted chips and debris, so every part of the app has something to show. ",
           "It opens a copy, ", code("data/example-data.csv"), ", and doesn't touch your own data."),
         actionButton("setup_example", "Open the example project", icon = icon("box-open"))),
       footer = tagList(modalButton("Cancel"),
@@ -416,7 +429,8 @@ server <- function(input, output, session) {
 
   # The example project: a copy of examples/example-data.csv, opened with
   # default.cfg. An existing copy is reopened as it is, so changes made while
-  # trying the app are kept. Delete data/example-data.csv to start it afresh.
+  # trying the app are kept. Delete data/example-data.csv (and the folder
+  # data/example-counts) to start it afresh.
   observeEvent(input$setup_example, {
     src  <- file.path("examples", "example-data.csv")
     dest <- EXAMPLE_DATA_FILE
@@ -427,8 +441,16 @@ server <- function(input, output, session) {
       }
       if (!isTRUE(file.copy(src, dest))) { notify_err(paste("Could not copy the example data to", dest)); return() }
     }
+    # Its bag counts: a copy of examples/example-counts, kept the same way.
+    cdest <- EXAMPLE_COUNTS_FILE
+    if (!file.exists(cdest) && dir.exists(EXAMPLE_COUNTS_SRC)) {
+      dir.create(dirname(cdest), recursive = TRUE, showWarnings = FALSE)
+      file.copy(file.path(EXAMPLE_COUNTS_SRC, "setup"), dirname(cdest), recursive = TRUE)
+      file.copy(file.path(EXAMPLE_COUNTS_SRC, basename(cdest)), cdest)
+    }
     cfg <- list(site_name = "Example site", analyst = trimws(input$setup_analyst %||% ""),
-                schema_file = DEFAULT_SCHEMA, database_file = dest)
+                schema_file = DEFAULT_SCHEMA, database_file = dest,
+                counts = file.exists(cdest), counts_file = cdest)
     save_config(cfg, CONFIG_FILE)
     apply_config(cfg)
     removeModal()
@@ -444,6 +466,7 @@ server <- function(input, output, session) {
   session$onFlushed(function() {
     setup_wizard_server(input, output, session, rv, shared)
     setup_view_server(input, output, session, rv, shared)
+    setup_counts_server(input, output, session, rv, shared)
     setup_reports_server(input, output, session, rv, shared)
     setup_builder_server(input, output, session, rv, shared)
     setup_schema_server(input, output, session, rv, shared)

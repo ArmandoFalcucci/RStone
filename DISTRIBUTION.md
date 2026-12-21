@@ -39,7 +39,7 @@ You need R 4.2 or later (RStudio recommended), [Git](https://git-scm.com/downloa
 
 ## Committing your work
 
-After each session, use **Commit & push** in the Export & Git tab. It commits the data file and its JSON copy, `audit.log` and the `schemas/` folder (including `schemas/history/`, the archive of every schema version used), with a message giving the record count and your name, and pushes.
+After each session, use **Commit & push** in the Export & Git tab. It commits the data file and its JSON copy, `audit.log` and the `schemas/` folder (including `schemas/history/`, the archive of every schema version used), and, if you use Bag counts, the counts file and its setup folder, with a message giving the record count and your name, and pushes.
 
 From a terminal, the same thing is:
 

@@ -1,0 +1,5 @@
+key,value
+weight_by_rawmaterial,no
+piece_id,{BAG}_count_{N}
+next_bag,yes
+ask_weight,yes

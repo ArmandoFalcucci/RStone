@@ -1,6 +1,6 @@
 # RStone user guide
 
-How to record lithic data with RStone, check it and take a first look at it as it comes in, from installing the app to publishing the dataset. Read it once before your first session. The team rules in [section 8](#8-working-as-a-team) are what keep everyone's data consistent.
+How to record lithic data with RStone, check it and take a first look at it as it comes in, from installing the app to publishing the dataset. Read it once before your first session. The team rules in [section 9](#9-working-as-a-team) are what keep everyone's data consistent.
 
 - Analysts recording data: sections 1–4 and 10–11.
 - Project leads: everything, plus the [schema reference](SCHEMA_REFERENCE.md).
@@ -11,14 +11,15 @@ Contents:
 2. [The data entry screen](#2-the-data-entry-screen)
 3. [Recording](#3-recording)
 4. [Fixing and managing records](#4-fixing-and-managing-records)
-5. [Checking and exploring your data](#5-checking-and-exploring-your-data)
-6. [Settings](#6-settings)
-7. [Exporting and sharing](#7-exporting-and-sharing)
-8. [Working as a team](#8-working-as-a-team)
-9. [Where your data lives and how it's protected](#9-where-your-data-lives-and-how-its-protected)
-10. [Troubleshooting](#10-troubleshooting)
-11. [Keyboard shortcuts](#11-keyboard-shortcuts)
-12. [Glossary](#12-glossary)
+5. [Bag counts: pieces counted per bag](#5-bag-counts-pieces-counted-per-bag)
+6. [Checking and exploring your data](#6-checking-and-exploring-your-data)
+7. [Settings](#7-settings)
+8. [Exporting and sharing](#8-exporting-and-sharing)
+9. [Working as a team](#9-working-as-a-team)
+10. [Where your data lives and how it's protected](#10-where-your-data-lives-and-how-its-protected)
+11. [Troubleshooting](#11-troubleshooting)
+12. [Keyboard shortcuts](#12-keyboard-shortcuts)
+13. [Glossary](#13-glossary)
 
 ## 1. Install and start
 
@@ -69,9 +70,9 @@ You can change all of these later in **Settings**. If you close the dialog with 
 
 ### The example project
 
-To try RStone before setting up a project, choose **Open the example project** in the welcome dialog. It opens 60 made-up pieces (flakes, blades, bladelets, cores, tools and debris) recorded with `default.cfg`, so every part of the app has something to show. Look at the charts in **Explore & check**, open a record from **Data quality**, or record a few pieces yourself to get a feel for the keyboard.
+To try RStone before setting up a project, choose **Open the example project** in the welcome dialog. It opens 60 made-up pieces (flakes, blades, bladelets, cores, tools and debris) recorded with `default.cfg`, and 16 bags of counted chips and debris in Bag counts, so every part of the app has something to show. Look at the charts in **Explore & check**, open a record from **Data quality**, or record a few pieces yourself to get a feel for the keyboard.
 
-The example works on a copy, `data/example-data.csv`, and keeps its own audit log, `data/example-audit.log`. The original in `examples/` stays as it is, and nothing you do in the example reaches your own data or your project's `audit.log`. To start the example afresh, or to clear it away once you have your own project, delete the files in `data/` whose names start with `example-`. When you're ready to record for real, go to **Settings → Run welcome setup** and start your own project. [examples/README.md](../examples/README.md) lists what the example data contain.
+The example works on copies, `data/example-data.csv` and the folder `data/example-counts/`, and keeps its own audit log, `data/example-audit.log`. The original in `examples/` stays as it is, and nothing you do in the example reaches your own data or your project's `audit.log`. To start the example afresh, or to clear it away once you have your own project, delete the files and the folder in `data/` whose names start with `example-`. When you're ready to record for real, go to **Settings → Run welcome setup** and start your own project. [examples/README.md](../examples/README.md) lists what the example data contain.
 
 If the schema has a mistake that would stop questions from working (a condition naming a field that doesn't exist, a menu file that's missing, and so on), a dialog lists it as soon as the project opens. See [Checking a schema](SCHEMA_REFERENCE.md#17-checking-a-schema-errors-and-warnings).
 
@@ -164,12 +165,81 @@ The edit dialog shows every field. If you change the ID, image files named after
 - **Filter:** pick a field, then one or more values. Add more conditions with **Add condition**; all of them must hold. Pick **(blank)** to find records where a field is empty. **Clear all** removes every condition.
 - **Search:** the box above the table searches every column.
 - **Select:** click a row. **Edit**, **Duplicate** and **Delete** become available. Click more rows to select several, to change them together; click a selected row again to unselect it.
-- **Delete** shows the record and asks you to confirm. The deleted values are written to the audit log, and the backups keep the file as it was. See [section 9](#9-where-your-data-lives-and-how-its-protected) for recovery.
+- **Delete** shows the record and asks you to confirm. The deleted values are written to the audit log, and the backups keep the file as it was. See [section 10](#10-where-your-data-lives-and-how-its-protected) for recovery.
 - **Fill in a question** goes through earlier records one at a time and asks one question for each: use it after a question is added to the schema, to answer it for the pieces already recorded. Choose the question; RStone counts the records where it's still empty and applies (within the current filter), then Data entry shows that question for each record in turn, with the record's other answers beside it. Answer with the usual keys; each answer is saved at once. Esc leaves a record as it is, Shift+Enter goes back, *Stop* ends it. A summary shows how many were answered.
 - **Change several records** sets one question to one answer for the rows you selected, or, with none selected, for every record that matches the filter: *Photographed = Yes* for the pieces just photographed, or a missing unit for a whole bag. By default only records where the question is asked (its conditions are met) are changed, and the dialog says how many that is before you confirm. With no rows selected and no filter, it warns you that every record will change. A backup is kept and each change is in the audit log.
 - **Columns** chooses which columns appear and in what order, whether headings show the questions (the default; hover over one to see its field name) or the field names, whether option labels or stored codes are shown, rows per page, compact rows, and whether the first column stays visible while scrolling. The layout is saved for the project.
 
-## 5. Checking and exploring your data
+## 5. Bag counts: pieces counted per bag
+
+Which pieces are recorded one by one and which are counted per bag is decided by the project's sampling strategy: by size, by class, by excavation unit, or a mix of these. A common choice is to record blanks, cores and tools individually and to count chips, debris and small flake fragments. **Bag counts** is for the pieces the strategy counts. For each bag you type the counts into a grid, raw materials down the side and categories across the top, with the totals kept as you type, and its weight.
+
+Bag counts is off until you need it. Switch it on in **Settings → Bag counts → Show Bag counts in the menu**, and **Bag counts** appears in the menu under View records. The counts have a file of their own, `counts/bags.csv`, so your records are never touched from here. What is counted is described in the folder `counts/setup/`. RStone makes it to fit the schema you record with:
+
+- **bag fields:** the questions the schema carries over from one piece to the next (square, layer, unit, bag…), as these are usually the same for a whole bag. One with *BAG* in its name is the bag number; otherwise a *Bag number* field is added;
+- **raw materials,** the rows of the grid: the schema's raw materials (its `RAWMATERIAL` question);
+- **categories,** the columns: chips, debris and flake fragments, each with and without cortex, from `examples/counts-setup/`.
+
+Change it in the **Setup** tab to suit your project, and check there that it matches your schema (see [Setup](#setup-what-is-counted) and [Match your schema](#match-your-schema) below).
+
+### Counting a bag
+
+![Counting a bag: the bag fields, the grid with its totals, and this bag's totals on the right.](images/bag-counts.png)
+
+1. Type the **bag number** and press Enter. In **square** and **layer**, start typing and press Enter to pick from the list. The lists offer the values already used in your records as well as the counts, so the two are spelled the same way. Enter moves on to the grid.
+2. **Type the counts.** Typing replaces the count in a cell. Enter moves to the next cell, then to the next row; the arrow keys move around. `+` or Space adds 1 and `−` takes 1 away, to count piece by piece from the keyboard; holding a key down doesn't repeat. **Tally mode** does the same with the mouse: each click on a cell adds 1, and Shift+click takes 1 away.
+3. Row, column and bag totals update as you type, and **This bag** (right) shows the totals by category and raw material.
+4. Type the **bag weight** in grams (a decimal point or comma both work) and any **notes**.
+5. **Save bag**, or `Ctrl` + `S`. The grid clears, square and layer stay for the next bag, and the next bag number is suggested and selected, ready to type over.
+
+Before saving, RStone asks when something looks wrong:
+
+- a square or layer that's in neither the list nor the records yet: add it, or go back and pick the existing spelling;
+- a bag with no pieces counted (save it anyway to record a bag with no lithics), or no weight;
+- a weight for a raw material with no pieces counted, when raw materials are weighed separately. The weight cell also turns amber as you type, so a count in the wrong row shows up straight away;
+- raw-material weights that don't add up to the bag weight.
+
+**A bag number that's already saved** is never overwritten. You choose: open the saved bag, replace it, or **add these counts to it**, for a bag counted in two sittings.
+
+**To fix a bag,** go to the **Bags** tab, click it and choose **Edit**. It opens in the grid; Save replaces it, and its number can be changed too.
+
+### The other tabs
+
+- **Bags:** every bag with its total, its pieces per raw material, weight, notes, analyst and time. Search and sort, **Edit**, **Delete** (the bag's values stay in the audit log), and **Replace a value**, which changes a value in every bag at once: every layer written `III a` to `IIIa`, for example.
+- **Summary:** totals by any bag field, raw material, category or category attribute, with a chart, filters and a CSV download. The table can have one row per group, with percentages and weights where they can honestly be summed (by bag field, bag weights; by raw material, when raw materials are weighed separately), or be a **cross table**, with the last of *Totals by* across the top and totals both ways. The chart shows pieces, or *Percent of each bar*, which makes groups of different sizes easy to compare. **Add the table to the report** and **Add the chart to the report** send them to the Report builder (see [Counts and records together](#counts-and-records-together)).
+- **Bring in counts:** counts you already have, as a table with one row per piece (CSV or Excel), the long table often made from a counting spreadsheet in R. Match its columns to the bag fields, raw material and category, and RStone shows what it found before anything is written: pieces and bags, raw materials or categories not in the setup, and bags written with two different squares or layers. Choose what happens to bags that are already saved (skip, replace, or add the counts to them). A second box fills in bag weights and notes from another table, matched by bag number.
+- **Setup:** what is counted, described below.
+
+### Setup: what is counted
+
+- **Options**, saved as soon as they change: weigh each raw material separately (a weight column in the grid); suggest the next bag number after saving; ask before saving a bag without a weight; and the pattern of the piece IDs in the one-row-per-piece export, `{BAG}_count_{N}` by default.
+- **Bag fields:** one row per field. *type* is text, list or number; *options* are a list's values, separated by `|`; *required*, a value is needed; *carry*, kept for the next bag; *key*, the bag number (exactly one field); *pattern*, a regular expression the value must match.
+- **Raw materials** are the rows of the grid, and **categories** its columns. A category's *group* puts columns under one heading (Chip: no cortex, cortex). Every column after *group* is an attribute, written for each piece of that category in the one-row-per-piece export. **Add an attribute column** adds one.
+
+Double-click a cell to change it and press Enter, then **Save setup**, as with **Apply & save** in the Schema tab: the tables are checked together before they're saved, and until then the grid uses the saved setup. A note next to the button says when there are changes to save. **Undo changes** goes back to the saved setup. Codes, the short names stored in the counts file, can't be removed or renamed in these tables once a bag has counts for them, but labels can change at any time. To change a code that has counts, use **Match your schema**, which changes the counts file too.
+
+### Match your schema
+
+Counts and records add up together only where they use the same names and codes. The **Match your schema** box at the top of Setup checks this against the schema in use, and fixes what doesn't match, one click each:
+
+- **Bag fields** and **category attributes** should be named like questions of the schema (`UNIT`, `LITHICARTIFACTCLASS`). One that isn't can be renamed to any question the counts don't use yet.
+- **Raw materials** should have the schema's codes. One that doesn't can be changed to a schema raw material; its counts in every bag go with it. If that raw material is already a row of the grid, the counts are added to that row. Raw materials of the schema that aren't rows yet can be added to the grid in one go.
+- **Attribute values** should be options of their question: `FlakeFrag` rather than `Flake fragment`, for example. One that isn't can be changed to an option.
+
+Where RStone sees a likely match (`Indet` for `Indeterminate`, say), it's chosen already and marked *likely*; check it before you click. Changes are saved straight away, in the setup and, where needed, in the counts file, and each one goes to the audit log. Save or undo any changes to the tables first.
+
+Not everything has to match. A category the schema has no class for, such as chips under 1 cm, can stay as it is: its pieces are listed on their own line when counted and recorded pieces are totalled together.
+
+### Counts and records together
+
+Counts and records meet where they use the same names. A bag field called `LAYER` and a schema question called `LAYER` are the same thing to RStone; so are a category attribute called `ARTIFACTCLASS` and the schema's `ARTIFACTCLASS`, and the raw-material codes of the grid and of the schema. [Match your schema](#match-your-schema) checks and fixes this.
+
+- **Summary → Add the pieces recorded one by one** totals counted and recorded pieces together, by whatever they share, with *Recording* (counted or recorded) to tell them apart. As a cross table, by artifact class and recording, for example, this is the composition table of the whole assemblage.
+- **Summary → Add the table to the report** or **Add the chart to the report** sends the table or the chart, as it's set up, to the Report builder. This is the chart of the whole assemblage, counted and recorded pieces together, that *Build your own* can't draw, since it uses the records only. The report gets it with the R code that makes it from the counts file and the records, so it's always made from the data as they are when the report is made, and a filter is stated under it. It's also in the PDF handout, and its R code can be downloaded on its own.
+- **Explore & check → Data quality** has a **Bag counts and records** box that lists values that look like one value spelled two ways, such as `SU-I` in the counts and `SU-1` in the records, so that totals don't split them. It also says when a raw material of the counts isn't one of the schema.
+- **Export & Git → Bag counts → One row per piece** gives every counted piece a row with an ID, its bag fields, raw material and category attributes, the same columns as the records. The box shows the R code to put the two tables together.
+
+## 6. Checking and exploring your data
 
 **Explore & check** is for checking your data and analysing it while you record, not only once recording is over: run Data quality at the end of each session, and look at the charts as the assemblage grows. Every chart, table and test can be downloaded as an R script that makes the same result from the data file, so a first look can grow into the analysis you publish. The filter at the top of Overview also applies to Build your own and to every chart sent to the report. Data quality always checks the whole dataset.
 
@@ -186,17 +256,20 @@ The edit dialog shows every field. If you change the ID, image files named after
   **Questions left blank** shows the questions that were asked but not answered (skipped with Esc, for instance), with the records where they were left blank. A question is only counted for the records it applies to, and not for records entered before it was added to the schema. Tick *Show every question* to see all of them, answered or not.
 
   **Measurements** gives the range and median of each measurement, and the records far from the rest (beyond 1.5 × the interquartile range). These are worth a look, not necessarily mistakes. Both lists can be downloaded as CSV.
-- **Report builder:** the charts you added, in report order. Untick one to leave it out, use the arrows to reorder, add section headings, and click the pen to change a chart's title or write a paragraph about it. Then download:
-  - **Quarto report (.qmd):** a document to finish in RStudio (see below).
-  - **PDF handout:** a cover page, contents, and each chart on its own page with its test and your paragraph.
 
-  Each chart in the report keeps its settings and its filter, not a picture, so the report always uses the data as they are when you make it.
+  With Bag counts switched on, **Bag counts and records** lists values of a bag field that look like one value spelled two ways in the counts and the records (see [section 5](#counts-and-records-together)).
+- **Report builder:** the charts you added, and the tables and charts from Bag counts → Summary, in report order. Untick one to leave it out, use the arrows to reorder, and add section headings. Under each item, **Write a paragraph about it** adds your text (the pen changes the title too). An **Introduction** for the whole report can be written on the right, under the title. Then download:
+  - **Quarto report (.qmd):** a document to finish in RStudio (see below).
+  - **PDF handout:** a cover page, contents, the introduction, and each chart or table on its own page with its test and your paragraph.
+
+  Each chart and table in the report keeps its settings and its filter, not a picture, so the report always uses the data as they are when you make it.
 
 ### Charts, tests and R code
 
 Every chart, table and test in Explore & check is made by R code, and the R script you download is that same code. Run it from the RStone folder and it makes exactly the chart, table and test you saw, from your data file, with the same filter. The script lists the option labels it uses and the small functions that draw the charts, so it runs anywhere R, ggplot2 and dplyr are installed, without RStone.
 
 - Answers appear with their labels, in the order of the schema. Up to eight groups each get their own colour, from a palette chosen to stay distinct for colour-blind readers; scatter plots also give each group its own marker shape. With more than eight groups, the seven most frequent keep their colour and the rest are shown together as *Other*.
+- In the app, charts without groups take the highlight colour of Settings → Appearance, and the group colours are fixed. To change them for a publication, change the R code: in the Quarto report or a downloaded script, the group colours are the line `rs_palette <- c(...)` near the top, and changing it recolours every chart, the Bag counts charts included. A single chart can also take any ggplot2 colour scale, such as `p + ggplot2::scale_fill_viridis_d()`.
 - Every chart gives the number of records it uses (*n*) and the filter, if there is one.
 - The exploratory tests are quick checks, not a planned analysis. For two questions: the chi-square test, or Fisher's exact test when some expected counts are below 5 (its p-value by simulation, with a fixed seed so it's the same every time), with Cramér's V. For a measurement across groups: the Kruskal-Wallis test with epsilon-squared. For two measurements: Spearman's rank correlation, with Pearson's r for comparison. Each test is run on its own, without correction for multiple comparisons.
 
@@ -204,13 +277,15 @@ Every chart, table and test in Explore & check is made by R code, and the R scri
 
 The Quarto report is a text file that combines your writing with the R code for each chart, its test and its table.
 
-1. Save the `.qmd` file in your RStone folder, so it finds the data file.
-2. Open it in RStudio. Notes in the text (`<!-- ... -->`) show where to write: an introduction, and a paragraph under each chart. Paragraphs you wrote in the Report builder are already there.
+1. Save the `.qmd` file in your RStone folder, so it finds the data file (and the counts file, for tables from Bag counts).
+2. Open it in RStudio. Notes in the text (`<!-- ... -->`) show where to write: an introduction, and a paragraph under each chart. The introduction and paragraphs you wrote in the Report builder are already there.
 3. Click **Render**. It makes a web page (HTML) with the figures, tests and tables, a section on data and methods, and references, including R, ggplot2 and RStone. For a Word file, choose *Render DOCX* from the Render menu.
 
 The report is yours to change: rewrite the text, reorder sections, delete a table. For a PDF, save the Word file as PDF, or install a LaTeX distribution (`quarto install tinytex` in a terminal) and add `pdf: default` under `format:` at the top of the file.
 
-## 6. Settings
+## 7. Settings
+
+Throughout RStone, ticks and choices are saved as soon as you change them. Things that are checked before they're used wait for a button: the site and data file (**Save settings**), the counts file (**Use this file**), the schema (**Apply & save**) and the Bag counts setup tables (**Save setup**). Records and bags are saved with **Save** and **Save bag**.
 
 ### Appearance
 
@@ -259,21 +334,26 @@ Records go in as they are, problems included, so nothing is lost. **Data quality
 
 Once the data is in, the Schema tab is where you make it easier to read: give menu codes clearer labels and definitions, and group questions into sections. Labels change what you see, not the codes stored in the file, so existing records stay valid.
 
+### Bag counts
+
+**Show Bag counts in the menu** switches Bag counts on or off (see [section 5](#5-bag-counts-pieces-counted-per-bag)). Switching it off only hides it: the counts and their setup stay as they are. **Counts file** is where the counts are saved, `counts/bags.csv` unless you change it; the setup is kept in a `setup` folder next to it. Choose **Use this file** after changing it. A file that doesn't exist yet is created with the first bag, and a folder without a setup gets the one in `examples/counts-setup/`.
+
 ### Audit log
 
-The most recent activity: every save, edit and deletion, changes to several records at once, and imports, with time, record and analyst.
+The most recent activity: every save, edit and deletion, changes to several records at once, imports, and every change to the bag counts, with time, record or bag, and analyst.
 
-## 7. Exporting and sharing
+## 8. Exporting and sharing
 
 The **Export & Git** tab:
 
 - **Download CSV / JSON / audit log:** copies of the files.
 - **Codebook (HTML, printable):** every field with its question, help, when it's asked, its rules, and each option's code, label, definition and count. Print it (or save it as PDF from the browser) for training, the lab bench, and publication supplements.
 - **Data package (.zip):** the CSV, the codebook, the schema files and a `datapackage.json` in the [Frictionless Data](https://frictionlessdata.io) standard, ready for a repository such as Zenodo.
+- **Bag counts** (when switched on): one row per counted piece, to put next to the records (column names as in RStone or in lower case); the counts per bag, raw material and category; the counts and weights per bag and raw material; the bags as stored; and the R code to put counts and records together.
 - **Cite RStone:** the reference and a BibTeX entry, with buttons to copy them. The same reference is in every report, R script, codebook and data package.
-- **Pull from GitHub / Commit & push:** for projects kept in a Git repository (see `DISTRIBUTION.md`). *Commit & push* sends the data file, its JSON copy, the audit log and the `schemas/` folder, with a message giving the record count and your analyst name. It needs Git installed and the folder set up as a repository with a remote. The first push of a new branch connects it to the remote by itself. If anything fails (no network, a rejected push), a red message says *not pushed* and Git's own explanation appears under the buttons; nothing is reported as pushed unless it was. *Pull* also reloads the schema, in case the pull brought schema changes.
+- **Pull from GitHub / Commit & push:** for projects kept in a Git repository (see `DISTRIBUTION.md`). *Commit & push* sends the data file, its JSON copy, the audit log and the `schemas/` folder (and, with Bag counts switched on, the counts file and its setup folder), with a message giving the record count and your analyst name. It needs Git installed and the folder set up as a repository with a remote. The first push of a new branch connects it to the remote by itself. If anything fails (no network, a rejected push), a red message says *not pushed*, with the likely reason in plain words when RStone recognises it, and Git's own explanation appears under the buttons; nothing is reported as pushed unless it was. *Pull* also reloads the schema and the bag counts, in case the pull brought changes to them.
 
-## 8. Working as a team
+## 9. Working as a team
 
 These rules keep the data consistent when several people record:
 
@@ -295,7 +375,7 @@ These rules keep the data consistent when several people record:
 
 Give them the printed codebook, sections 2–4 of this guide, and ten practice records in a copy of the project. Check those records together in Data quality.
 
-## 9. Where your data lives and how it's protected
+## 10. Where your data lives and how it's protected
 
 | File or folder | What it is | In Git? |
 |---|---|---|
@@ -303,9 +383,11 @@ Give them the printed codebook, sections 2–4 of this guide, and ten practice r
 | `data/<site>.json` | The same records as JSON, updated with every save. | yes |
 | `data/images/` | Uploaded images. | yes (optional) |
 | `audit.log` | Every change: time, action, record, analyst, and the old values for edits and deletions. | yes |
+| `counts/bags.csv` | Bag counts, if you use them: one row per bag. | yes |
+| `counts/setup/` | What is counted: bag fields, raw materials, categories, options. | yes |
 | `schemas/` | Your schemas, `menus/` (option lists), `figures/` (images shown with questions) and `history/` (every schema version used). | yes |
-| `backups/` | The last 50 versions of the CSV, one per save. | no (local) |
-| `backups/daily/` | The CSV as it was before the first change of each day. Never pruned. | no (local) |
+| `backups/` | The last 50 versions of the CSV, one per save, and of the counts file. | no (local) |
+| `backups/daily/` | Each file as it was before the first change of each day. Never pruned. | no (local) |
 | `config.json` | This computer's settings: site, analyst, file paths, appearance. | no |
 | `log/rstone.log` | Technical log. Include it when reporting a problem. | no |
 
@@ -317,19 +399,19 @@ Give them the printed codebook, sections 2–4 of this guide, and ten practice r
 4. The new file is written to a temporary copy, checked, then swapped into place.
 5. The lock is released.
 
-If any step fails, nothing is changed and you see why.
+If any step fails, nothing is changed and you see why. Saving a bag follows the same steps on the counts file.
 
 ### Recovering a mistake
 
 - **A deleted or wrongly edited record:** open `audit.log` in a text editor and search for the record ID. The *delete* or *update* line holds the previous values, which you can re-enter.
 - **Something bigger:** close RStone, copy the file you need from `backups/` or `backups/daily/`, rename it to your data file's name, and put it in `data/`. Keep a copy of the current file first.
 
-## 10. Troubleshooting
+## 11. Troubleshooting
 
 | What you see | What to do |
 |---|---|
 | *NOT saved: … Is it open in another program (e.g. Excel)?* | Close the CSV in Excel or wherever it's open, then press Next or Save again. Your answers are still on screen. |
-| *NOT saved…* with the project in OneDrive, Dropbox or Google Drive | The sync app was copying the file at that moment. Press Next again. To avoid it, set the folder to *Always keep on this device*, and never record on two computers at once (see [section 8](#8-working-as-a-team)). |
+| *NOT saved…* with the project in OneDrive, Dropbox or Google Drive | The sync app was copying the file at that moment. Press Next again. To avoid it, set the folder to *Always keep on this device*, and never record on two computers at once (see [section 9](#9-working-as-a-team)). |
 | *Locked by another process* | Another RStone is saving. Wait a moment and retry. If no other RStone is running, delete the `.lock` file next to the CSV. |
 | A question you expected isn't asked | Its conditions aren't met by your earlier answers. Click the deciding answer in This record to check it. |
 | A value is refused in red | Read the message: it's out of range, the wrong format, or a duplicate ID. |
@@ -339,6 +421,7 @@ If any step fails, nothing is changed and you see why.
 | *The schema file … wasn't found* | The schema named in this computer's settings has been moved or renamed, so `default.cfg` opened instead. Don't record until you've put the file back or chosen the right one in Settings → **Active schema**. |
 | The wrong site or data file opens | Settings → fix the paths → **Save settings**, or **Run welcome setup**. |
 | Schema changes don't show | Schema tab → **Apply & save**, or Settings → **Load selected schema**. |
+| Changes to the Bag counts setup tables don't show in the grid | Bag counts → Setup → **Save setup**. The note next to the button says when there are changes to save. |
 | *could not find function* when starting | Run `source("install.R")` again. |
 | *RStone has lost its connection to R* | Click **Reload**. Saved records are safe; answers to a record that wasn't saved yet may need to be given again. If RStone doesn't come back, R has stopped (RStudio was closed, or the computer slept): open `RStone.Rproj` and run `shiny::runApp()` again. |
 | RStone opens the welcome dialog, or can't find its schema or data, though it worked before | R is working from another folder, so RStone doesn't see its settings. Open `RStone.Rproj`, or `setwd()` to the RStone folder, and start again. |
@@ -347,7 +430,7 @@ If any step fails, nothing is changed and you see why.
 
 When asking for help, include `log/rstone.log` and describe what you did just before the problem.
 
-## 11. Keyboard shortcuts
+## 12. Keyboard shortcuts
 
 | Keys | Action |
 |---|---|
@@ -359,7 +442,17 @@ When asking for help, include `log/rstone.log` and describe what you did just be
 | `Ctrl` + `D` | New record from the last one, with the next ID |
 | `?` | Show or hide the shortcut list |
 
-## 12. Glossary
+In Bag counts:
+
+| Keys | Action |
+|---|---|
+| `0`–`9` | Type a count (replaces what's in the cell) |
+| `+` or Space, `−` | Add 1, take 1 away |
+| `Enter`, `Shift` + `Enter` | Next cell, previous cell |
+| Arrow keys | Move around the grid |
+| `Ctrl` + `S` | Save the bag |
+
+## 13. Glossary
 
 - **Schema:** the list of questions and their rules, in a `.cfg` file. See the [schema reference](SCHEMA_REFERENCE.md).
 - **Field:** one question, and one column in the data file.
@@ -371,3 +464,6 @@ When asking for help, include `log/rstone.log` and describe what you did just be
 - **Schema version:** the `SCHEMAVERSION` stored with each record, identifying exactly which schema it was entered with.
 - **Codebook:** the printable description of every field and option, generated from the schema and the data.
 - **Data package:** the zip of data, codebook and schema in the Frictionless Data standard, for publication.
+- **Bag counts:** pieces counted per bag, by raw material and category, where the sampling strategy counts them rather than records them one by one. See [section 5](#5-bag-counts-pieces-counted-per-bag).
+- **Bag field:** something recorded once for a whole bag in Bag counts, such as its number, square or layer.
+- **Category:** a column of the counting grid (chips without cortex, for example), with attributes written for each of its pieces in the export.
