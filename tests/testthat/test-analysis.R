@@ -105,9 +105,10 @@ test_that("the Quarto report has text slots, the code, methods and the citation"
 })
 
 test_that("the citation is the same everywhere", {
-  expect_match(rstone_citation("2.0"), "^Falcucci, A\\. \\(2026\\)\\. RStone: recording and first analysis of lithic attributes \\(version 2\\.0\\)")
+  expect_match(rstone_citation("2.0"), "^Falcucci, A\\. \\(2026\\)\\. RStone: a Shiny app for recording and analysing lithic assemblages \\(version 2\\.0\\)")
   # each released version is cited with its own DOI; a version not listed yet with the all-versions DOI
   expect_match(rstone_citation("2.0"), "Zenodo. https://doi.org/10.5281/zenodo.25384281$")
+  expect_match(rstone_citation("2.1"), "\\(version 2\\.1\\).*Zenodo. https://doi.org/10.5281/zenodo.25489131$")
   expect_equal(rstone_doi("9.9"), RSTONE_DOI_ALL)
   expect_true(any(grepl("doi     = {10.5281/zenodo.25384281}", rstone_bibtex("2.0"), fixed = TRUE)))
   expect_true(any(grepl("version = {2.0}", rstone_bibtex("2.0"), fixed = TRUE)))

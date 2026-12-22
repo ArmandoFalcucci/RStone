@@ -137,12 +137,12 @@ The tests cover schema parsing and checking, conditions and validation, saving, 
 
 If you use RStone in your research, please cite it:
 
-> Falcucci, A. (2026). RStone: recording and first analysis of lithic attributes (version 2.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25384280
+> Falcucci, A. (2026). RStone: a Shiny app for recording and analysing lithic assemblages (version 2.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25384280
 
 ```bibtex
 @software{falcucci_rstone_2026,
   author  = {Falcucci, Armando},
-  title   = {{RStone}: recording and first analysis of lithic attributes},
+  title   = {{RStone}: a {Shiny} app for recording and analysing lithic assemblages},
   version = {2.1},
   year    = {2026},
   publisher = {Zenodo},
@@ -151,7 +151,7 @@ If you use RStone in your research, please cite it:
 }
 ```
 
-That DOI stands for all versions of RStone and always leads to the latest; name the version you used, as above. Each version also has a DOI of its own, listed on the [Zenodo page](https://doi.org/10.5281/zenodo.25384280) (version 2.0 is [10.5281/zenodo.25384281](https://doi.org/10.5281/zenodo.25384281)).
+That DOI stands for all versions of RStone and always leads to the latest; name the version you used, as above. Each version also has a DOI of its own, listed on the [Zenodo page](https://doi.org/10.5281/zenodo.25384280) (version 2.0 is [10.5281/zenodo.25384281](https://doi.org/10.5281/zenodo.25384281), version 2.1 is [10.5281/zenodo.25489131](https://doi.org/10.5281/zenodo.25489131)).
 
 The same reference is in [`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this repository"), in the **Export & Git** tab, and in every report, R script, codebook and data package RStone makes, so it travels with the data and the figures.
 

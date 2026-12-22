@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use RStone in your research, please cite it as below."
-title: "RStone: recording and first analysis of lithic attributes"
+title: "RStone: a Shiny app for recording and analysing lithic assemblages"
 abstract: >-
   RStone is an R/Shiny application for recording lithic attributes piece by
   piece and for a first analysis of the data while recording continues.
@@ -32,6 +32,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25384281"
     description: "RStone version 2.0"
+  - type: doi
+    value: "10.5281/zenodo.25489131"
+    description: "RStone version 2.1"
 repository-code: "https://github.com/ArmandoFalcucci/RStone"
 version: "2.1"
 date-released: "2026-12-21"
