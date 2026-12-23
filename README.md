@@ -4,6 +4,8 @@
 
 RStone records lithic attributes piece by piece, and lets you analyse them as the data come in: you can check, chart and test the assemblage at the end of every session, not only once recording is over. It is written in R, runs on your own computer, and every chart, table and test it shows comes with the R code that reproduces it. RStone is being tested on real assemblages, so things may still change.
 
+**[Download RStone (zip)](https://github.com/ArmandoFalcucci/RStone/archive/refs/heads/main.zip)**, then follow the three steps in [Getting started](#getting-started). It's free, for Windows and macOS.
+
 **Documentation:** [armandofalcucci.github.io/RStone](https://armandofalcucci.github.io/RStone/), with the user guide and the schema reference.
 
 <picture>
