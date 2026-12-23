@@ -8,6 +8,36 @@
 */
 $(function () {
 
+  /* ================= new versions ================= */
+  // Looks up the number of the latest release on GitHub and, if it's newer
+  // than this copy, says so under the menu. Nothing is downloaded. Without a
+  // connection, or if GitHub doesn't answer, nothing is shown.
+  function isNewer(latest, mine) {
+    var a = latest.split('.').map(Number), b = mine.split('.').map(Number);
+    for (var i = 0; i < Math.max(a.length, b.length); i++) {
+      var d = (a[i] || 0) - (b[i] || 0);
+      if (d) return d > 0;
+    }
+    return false;
+  }
+  var releaseAsked = false, releaseOn = false;
+  function releaseNotice(on) {
+    var $n = $('#rs_update');
+    releaseOn = on;
+    $n.toggleClass('is-on', on && $n.hasClass('is-newer'));
+    if (!on || releaseAsked || !$n.length || !window.fetch) return;
+    releaseAsked = true;
+    fetch($n.attr('data-releases'), { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (rel) {
+        var v = /^v?(\d+(?:\.\d+)*)$/.exec(rel.tag_name || '');
+        if (!v || !isNewer(v[1], String($n.attr('data-version')))) return;
+        $n.find('.rs-update-text').text('RStone ' + v[1] + ' is out.');
+        $n.addClass('is-newer').toggleClass('is-on', releaseOn);
+      })
+      .catch(function () { /* offline: nothing to say */ });
+  }
+
   /* ================= appearance ================= */
   var root = document.documentElement;
   function applyAppearance(a) {
@@ -20,6 +50,7 @@ $(function () {
     b.classList.toggle('rs-touch', !!a.touch);
     b.classList.toggle('rs-keyhints', a.key_hints !== false);
     window.RSTONE_FEEDBACK = a.feedback || 'flash';
+    releaseNotice(a.update_check !== false);
     var p = a.palette || {};
     if (p.accent) {
       root.style.setProperty('--rs-accent', p.accent);

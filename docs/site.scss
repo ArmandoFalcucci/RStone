@@ -21,6 +21,7 @@ main img { border: 1px solid $rs-line; border-radius: 8px; }
 @media (max-width: 700px) { .rs-cards { grid-template-columns: 1fr; } }
 .rs-cards > div, .rs-cards > section { border: 1px solid $rs-line; border-radius: 10px; padding: 14px 16px; }
 .rs-cards h3 { font-size: 1.05rem; margin-top: 0; }
+.rs-more { margin-left: 12px; white-space: nowrap; }
 blockquote { border-left: 3px solid $rs-accent; color: $rs-soft-text; }
 
 // the logo in the navbar (an SVG with no size of its own)

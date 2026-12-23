@@ -182,7 +182,13 @@ body.dark .rs-mark-edge  { stroke: color-mix(in srgb, var(--rs-accent) 45%, #fff
 .rs-side-note { padding: 4px 16px; font-size: 13px; color: var(--rs-muted); }
 .skin-blue .sidebar .rs-side-note a { cursor: pointer; color: var(--rs-ink); }
 .skin-blue .sidebar .rs-side-note a:hover { color: var(--rs-accent-text); }
-.sidebar-collapse .rs-side-actions, .sidebar-collapse .rs-side-note { display: none; }
+/* a newer version has been released */
+.rs-side-note.rs-update { display: none; margin: 10px 12px; padding: 8px 10px; border-radius: 8px;
+  background: var(--rs-accent-soft); color: var(--rs-ink); }
+.rs-side-note.rs-update.is-on { display: block; }
+.skin-blue .sidebar .rs-side-note.rs-update a { text-decoration: underline; white-space: nowrap; }
+.rs-about-links a { display: inline-block; margin-right: 18px; }
+.sidebar-collapse .rs-side-actions, .sidebar-collapse .rs-side-note, .sidebar-collapse .rs-side-note.rs-update.is-on { display: none; }
 
 /* ---------- boxes / panels ---------- */
 .box { background: var(--rs-surface) !important; color: var(--rs-ink); border: 1px solid var(--rs-line) !important;

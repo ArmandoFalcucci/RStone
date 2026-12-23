@@ -9,6 +9,7 @@ project:
     - index.qmd
     - USER_GUIDE.md
     - SCHEMA_REFERENCE.md
+    - feedback.qmd
 
 website:
   title: "RStone"
@@ -26,6 +27,8 @@ website:
         text: User guide
       - href: SCHEMA_REFERENCE.md
         text: Schema reference
+      - href: feedback.qmd
+        text: Feedback
     right:
       - icon: github
         href: "https://github.com/ArmandoFalcucci/RStone"

@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-69d19cda26697fca49b0b826133a8cc0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f3b4a762ca912acedbf7a1ce17bec2db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-69d19cda26697fca49b0b826133a8cc0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0b28afa19885f389c2a181dd71386100.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d8b627dcf6f703f2aa168e0fa784098a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-0b28afa19885f389c2a181dd71386100.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -331,6 +331,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./SCHEMA_REFERENCE.html"> 
 <span class="menu-text">Schema reference</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./feedback.html"> 
+<span class="menu-text">Feedback</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -444,7 +448,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="your-data-stay-yours" class="level2">
 <h2 class="anchored" data-anchor-id="your-data-stay-yours">Your data stay yours</h2>
 <ul>
-<li>RStone runs on your own computer and needs no internet connection.</li>
+<li>RStone runs on your own computer and works without an internet connection. If there is one, it looks up on GitHub whether a newer version has been released, which you can switch off in Settings.</li>
 <li>Records are saved in a plain CSV file, with a JSON copy, that you can open anywhere and keep under Git. Bag counts have a CSV file of their own.</li>
 <li>Every save locks the file and checks the result, the last 50 versions are kept as backups, and an audit log records every change.</li>
 <li>Each record stores the version of the schema it was entered with, and every version is archived, so old records can always be read correctly.</li>
@@ -463,9 +467,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="get-started" class="level2">
 <h2 class="anchored" data-anchor-id="get-started">Get started</h2>
-<p>You need R 4.2 or later; RStudio is recommended. Open <code>RStone.Rproj</code> (double-click it), so that R works from the RStone folder, then:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"install.R"</span>)   <span class="co"># once per computer</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>()       <span class="co"># each time you record</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>There’s no installer to run: RStone is a folder that you download and start from.</p>
+<p><a href="https://github.com/ArmandoFalcucci/RStone/archive/refs/heads/main.zip" class="btn btn-primary btn-lg" role="button">Download RStone (zip)</a></p>
+<ol type="1">
+<li><strong>Install R</strong>, version 4.2 or later, from <a href="https://cran.r-project.org/" class="uri">https://cran.r-project.org/</a>. RStudio is optional.</li>
+<li><strong>Extract the zip</strong> you downloaded (on Windows, right-click it and choose <em>Extract All…</em>) and put the folder where you keep project files.</li>
+<li><strong>Double-click Start RStone</strong> in the folder (<code>Start RStone.command</code> on macOS). The first time, it installs the R packages RStone needs, which takes a few minutes. Then RStone opens in your web browser.</li>
+</ol>
+<p>In RStudio, you can instead open <code>RStone.Rproj</code> and run <code>source("start.R")</code>. If your computer asks whether to trust the file, or you’re updating from an earlier version, see <a href="./USER_GUIDE.html#1-install-and-start">Install and start</a> in the user guide.</p>
 <p>The first time, a welcome dialog asks for the site, your name, the data file and the schema. To look around first, choose <strong>Open the example project</strong>: 60 made-up pieces and 16 bags of counts, so every part of the app has something to show.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -473,7 +482,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <figcaption>The welcome dialog, with the example project.</figcaption>
 </figure>
 </div>
-<p>Then read the <a href="./USER_GUIDE.html">user guide</a> before the first real session.</p>
+<p>Then read the <a href="./USER_GUIDE.html">user guide</a> before the first real session. If something is unclear or doesn’t work, the <a href="./feedback.html">Feedback</a> page is the place to say so.</p>
 </section>
 <section id="cite-rstone" class="level2">
 <h2 class="anchored" data-anchor-id="cite-rstone">Cite RStone</h2>
@@ -481,15 +490,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <blockquote class="blockquote">
 <p>Falcucci, A. (2026). RStone: a Shiny app for recording and analysing lithic assemblages (version 2.1) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25384280" class="uri">https://doi.org/10.5281/zenodo.25384280</a></p>
 </blockquote>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">@software{falcucci_rstone_2026,</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">  author  = {Falcucci, Armando},</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">  title   = {{RStone}: a {Shiny} app for recording and analysing lithic assemblages},</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">  version = {2.1},</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">  year    = {2026},</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">  publisher = {Zenodo},</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">  doi     = {10.5281/zenodo.25384280},</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">  url     = {https://github.com/ArmandoFalcucci/RStone}</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">@software{falcucci_rstone_2026,</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">  author  = {Falcucci, Armando},</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">  title   = {{RStone}: a {Shiny} app for recording and analysing lithic assemblages},</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">  version = {2.1},</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  year    = {2026},</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">  publisher = {Zenodo},</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  doi     = {10.5281/zenodo.25384280},</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">  url     = {https://github.com/ArmandoFalcucci/RStone}</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>That DOI stands for all versions of RStone and always leads to the latest; name the version you used, as above. Each version also has a DOI of its own, listed on the <a href="https://doi.org/10.5281/zenodo.25384280">Zenodo page</a> (version 2.0 is <a href="https://doi.org/10.5281/zenodo.25384281">10.5281/zenodo.25384281</a>, version 2.1 is <a href="https://doi.org/10.5281/zenodo.25489131">10.5281/zenodo.25489131</a>).</p>
 </section>
 <section id="credits" class="level2">

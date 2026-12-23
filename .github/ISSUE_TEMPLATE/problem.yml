@@ -1,0 +1,52 @@
+name: Report a problem
+description: Something doesn't work, gives an error, or shows a wrong result.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. **This page is public**, so please leave out unpublished data and anything that identifies a site or a person. If the problem needs data to show, try it on the example project first (Settings → *Run welcome setup* → *Open the example project*).
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - Installing or starting RStone
+        - Data entry
+        - View records
+        - Bag counts
+        - Explore & check
+        - Schema
+        - Settings
+        - Export & Git
+        - Documentation
+        - Somewhere else
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you got instead. Copy the message on screen if there is one. You can drag a screenshot in here.
+    validations:
+      required: true
+  - type: input
+    id: rstone
+    attributes:
+      label: RStone version
+      description: Under Settings → About RStone. Filled in for you if you came here from the app.
+      placeholder: "2.1"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: R version and computer
+      description: Also under Settings → About RStone.
+      placeholder: R 4.5.1 on Windows 11
+  - type: textarea
+    id: log
+    attributes:
+      label: Last lines of the log
+      description: Optional, but it often shows the cause. Open `log/rstone.log` in the RStone folder with a text editor and copy the last 20 lines or so. Check them first, since they can contain file names and record IDs.
+      render: text

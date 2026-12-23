@@ -1,0 +1,25 @@
+name: Suggest a change
+description: Something RStone should do, or do differently.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggestions are easiest to act on when they start from the work: what you're recording, and where RStone gets in the way. This page is public, so please leave out unpublished data.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What would you like to do?
+      description: For example, "record several scars on the same core without adding a question for each".
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it now?
+      description: In RStone, in another program, or on paper.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: A sketch, a screenshot, or a program or paper that does it the way you mean.

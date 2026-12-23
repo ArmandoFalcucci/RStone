@@ -1,0 +1,48 @@
+---
+title: "Feedback"
+toc: false
+shift-heading-level-by: 0
+---
+
+::: {.rs-lead}
+RStone improves by being used on real assemblages. Questions, suggestions and problems are all welcome, and small ones too: a step that's hard to find, a wording that isn't clear, a chart you missed.
+:::
+
+::: {.rs-cards}
+::: {}
+### Ask a question
+How to do something, or which way of recording suits your material. Someone else may have asked already, so have a look at the earlier questions first.
+
+[Ask a question](https://github.com/ArmandoFalcucci/RStone/discussions/new?category=q-a){.btn .btn-primary role="button"} [Earlier questions](https://github.com/ArmandoFalcucci/RStone/discussions/categories/q-a){.rs-more}
+:::
+
+::: {}
+### Suggest a change
+Something RStone should do, or do differently. Say what you're trying to record or find out, and how you do it now.
+
+[Suggest a change](https://github.com/ArmandoFalcucci/RStone/issues/new?template=suggestion.yml){.btn .btn-primary role="button"} [Earlier suggestions](https://github.com/ArmandoFalcucci/RStone/issues?q=label%3Aenhancement){.rs-more}
+:::
+
+::: {}
+### Report a problem
+Something doesn't work, or a result looks wrong. **Report a problem** in the app's menu opens the same form with your versions filled in.
+
+[Report a problem](https://github.com/ArmandoFalcucci/RStone/issues/new?template=problem.yml){.btn .btn-primary role="button"} [Known problems](https://github.com/ArmandoFalcucci/RStone/issues?q=is%3Aopen+label%3Abug){.rs-more}
+:::
+
+::: {}
+### Show how you use it
+A schema for your period or region, a chart, a way of working in the field: others can learn from it.
+
+[Show and tell](https://github.com/ArmandoFalcucci/RStone/discussions/categories/show-and-tell){.btn .btn-primary role="button"} [News about RStone](https://github.com/ArmandoFalcucci/RStone/discussions/categories/announcements){.rs-more}
+:::
+:::
+
+These open on GitHub, where RStone is developed. Anyone can read them; to write, you need a [free GitHub account](https://github.com/signup). If you'd rather not have one, write to Armando Falcucci with the [contact form on his website](https://www.armandofalcucci.com/#contact).
+
+**Everything you post on GitHub is public.** Please leave out unpublished data and find locations. If a problem needs data to show, the example project that comes with RStone is usually enough.
+
+```{=html}
+<div id="rs-comments"></div>
+<script src="comments.js"></script>
+```

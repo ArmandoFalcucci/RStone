@@ -34,12 +34,13 @@ The idea of conditional, one-question-at-a-time entry and the CFG schema format 
 
 ## Getting started
 
-You need R 4.2 or later. RStudio is recommended but not required. In RStudio, open the folder by double-clicking `RStone.Rproj` (or **File → Open Project…**), so R always works from the RStone folder. Then run:
+There's no installer to run: RStone is a folder that you download and start from.
 
-```r
-source("install.R")   # once per computer: installs the R packages
-shiny::runApp()       # each time you want to record
-```
+1. **Install R**, version 4.2 or later, from <https://cran.r-project.org/>. RStudio is optional.
+2. **Download RStone:** [RStone, latest version (zip)](https://github.com/ArmandoFalcucci/RStone/archive/refs/heads/main.zip). Extract it (on Windows, right-click and choose *Extract All…*) and put the folder where you keep project files.
+3. **Double-click Start RStone** in the folder (`Start RStone.command` on macOS). The first time, it installs the R packages RStone needs, which takes a few minutes. Then RStone opens in your web browser.
+
+In RStudio, you can instead open `RStone.Rproj` and run `source("start.R")`. The [user guide](https://armandofalcucci.github.io/RStone/USER_GUIDE.html#1-install-and-start) has the details, including what to do if your computer asks whether to trust the file, and how to update.
 
 On the first run a dialog asks for the site name, your name, the data file and the schema. Press `?` in the app to see the keyboard shortcuts.
 
@@ -52,6 +53,10 @@ The documentation is online at [armandofalcucci.github.io/RStone](https://armand
 - [User guide](docs/USER_GUIDE.md): recording, editing, checking and exploring data, settings, exports, team rules, backups and troubleshooting. Read it before the first session.
 - [Schema reference](docs/SCHEMA_REFERENCE.md): everything a schema can contain, for whoever designs the questions. [`schemas/default.cfg`](schemas/default.cfg) uses every setting, and [section 14](docs/SCHEMA_REFERENCE.md#14-a-complete-example-the-default-schema) walks through it.
 - [DISTRIBUTION.md](DISTRIBUTION.md): keeping each project in its own Git repository, and getting updates to the app.
+
+## Feedback
+
+Questions, suggestions and problems are welcome, small ones too. The [Feedback](https://armandofalcucci.github.io/RStone/feedback.html) page says where each goes, and **Report a problem** in the app's menu opens the form with your versions filled in.
 
 ## Features
 
@@ -98,6 +103,8 @@ Checking and using the data:
 ```
 app.R              interface and start-up
 helpers.R          schema parsing, validation, saving, backups, audit log
+Start RStone.*     double-click to start RStone (Windows .bat, macOS .command)
+start.R            starts RStone, installing the R packages the first time
 install.R          installs the R packages
 modules/           page layouts and server code for each tab, filters, the code
                    behind every chart, table and test, the codebook, the XLSForm import and

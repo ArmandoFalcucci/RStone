@@ -1207,6 +1207,20 @@ get_cfg_field_block <- function(cfg_text, field_name) {
 # How to cite RStone. The same text is in CITATION.cff, the README, the
 # Export & Git tab, and every report, script, codebook and data package.
 RSTONE_REPO <- "https://github.com/ArmandoFalcucci/RStone"
+RSTONE_SITE <- "https://armandofalcucci.github.io/RStone/"
+
+# "R 4.5.1 on Windows 11 x64": what to state when reporting a problem.
+rstone_system <- function() {
+  os <- tryCatch(utils::sessionInfo()$running, error = function(e) NULL)
+  if (is.null(os) || !nzchar(os)) os <- paste(Sys.info()[["sysname"]], Sys.info()[["release"]])
+  sprintf("R %s on %s", getRversion(), os)
+}
+# The form for reporting a problem on GitHub, with the versions filled in.
+# The parameters are the ids of fields in .github/ISSUE_TEMPLATE/problem.yml.
+rstone_problem_url <- function(version, system = rstone_system()) {
+  enc <- function(x) utils::URLencode(x, reserved = TRUE)
+  sprintf("%s/issues/new?template=problem.yml&rstone=%s&system=%s", RSTONE_REPO, enc(version), enc(system))
+}
 .rstone_version <- function(v = NULL) {
   if (!is.null(v) && length(v) && !is.na(v[1]) && nzchar(v[1])) return(v[1])
   if (exists("RSTONE_VERSION")) get("RSTONE_VERSION") else ""
@@ -1311,7 +1325,8 @@ APPEARANCE_DEFAULTS <- list(
   menu_style = "buttons",
   carry_mode = "ask",       # ask | accept  (carried-over values)
   enter_mode = "first",     # first | choose  (Enter on a list with nothing chosen yet)
-  id_mode    = "manual"
+  id_mode    = "manual",
+  update_check = TRUE       # say when a new version of RStone is released
 )
 
 appearance_value <- function(cfg, key) {

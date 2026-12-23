@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-69d19cda26697fca49b0b826133a8cc0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f3b4a762ca912acedbf7a1ce17bec2db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-69d19cda26697fca49b0b826133a8cc0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0b28afa19885f389c2a181dd71386100.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d8b627dcf6f703f2aa168e0fa784098a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-0b28afa19885f389c2a181dd71386100.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -331,6 +331,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./SCHEMA_REFERENCE.html"> 
 <span class="menu-text">Schema reference</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./feedback.html"> 
+<span class="menu-text">Feedback</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -361,6 +365,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#what-you-need" id="toc-what-you-need" class="nav-link" data-scroll-target="#what-you-need">What you need</a></li>
   <li><a href="#install-once-per-computer" id="toc-install-once-per-computer" class="nav-link" data-scroll-target="#install-once-per-computer">Install, once per computer</a></li>
   <li><a href="#start-a-session" id="toc-start-a-session" class="nav-link" data-scroll-target="#start-a-session">Start a session</a></li>
+  <li><a href="#updating-to-a-new-version" id="toc-updating-to-a-new-version" class="nav-link" data-scroll-target="#updating-to-a-new-version">Updating to a new version</a></li>
   <li><a href="#the-first-launch" id="toc-the-first-launch" class="nav-link" data-scroll-target="#the-first-launch">The first launch</a></li>
   <li><a href="#the-example-project" id="toc-the-example-project" class="nav-link" data-scroll-target="#the-example-project">The example project</a></li>
   </ul></li>
@@ -402,6 +407,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#schema-file" id="toc-schema-file" class="nav-link" data-scroll-target="#schema-file">Schema file</a></li>
   <li><a href="#bring-in-existing-data" id="toc-bring-in-existing-data" class="nav-link" data-scroll-target="#bring-in-existing-data">Bring in existing data</a></li>
   <li><a href="#bag-counts" id="toc-bag-counts" class="nav-link" data-scroll-target="#bag-counts">Bag counts</a></li>
+  <li><a href="#about-rstone" id="toc-about-rstone" class="nav-link" data-scroll-target="#about-rstone">About RStone</a></li>
   <li><a href="#audit-log" id="toc-audit-log" class="nav-link" data-scroll-target="#audit-log">Audit log</a></li>
   </ul></li>
   <li><a href="#8-exporting-and-sharing" id="toc-8-exporting-and-sharing" class="nav-link" data-scroll-target="#8-exporting-and-sharing">8. Exporting and sharing</a></li>
@@ -470,29 +476,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="what-you-need" class="level2">
 <h2 class="anchored" data-anchor-id="what-you-need">What you need</h2>
 <ul>
-<li>R 4.2 or later, and RStudio (recommended): <a href="https://posit.co/download/rstudio-desktop/" class="uri">https://posit.co/download/rstudio-desktop/</a></li>
-<li>A current web browser: Chrome, Edge, Firefox or Safari.</li>
+<li><strong>R</strong>, version 4.2 or later: <a href="https://cran.r-project.org/" class="uri">https://cran.r-project.org/</a>. RStone runs in R, so this is the one thing to install first.</li>
+<li>A current web browser: Chrome, Edge, Firefox or Safari. RStone opens in it.</li>
+<li><strong>RStudio</strong>, optional but useful if you’ll work with the R code RStone gives you: <a href="https://posit.co/download/rstudio-desktop/" class="uri">https://posit.co/download/rstudio-desktop/</a>. It also brings Quarto, which renders the Quarto report from the Report builder.</li>
 <li>Git, only if you’ll push data to GitHub from the app: <a href="https://git-scm.com/downloads" class="uri">https://git-scm.com/downloads</a></li>
-<li>Quarto, only to render the Quarto report from the Report builder. It comes with RStudio, so there’s nothing extra to install.</li>
 </ul>
-<p>RStone runs entirely on your computer. It doesn’t need an internet connection once installed.</p>
+<p>RStone runs entirely on your computer. It needs an internet connection only the first time, to install the R packages it uses. After that it works offline; when there is a connection, it looks up whether a newer version has been released (see <a href="#about-rstone">About RStone</a>).</p>
 </section>
 <section id="install-once-per-computer" class="level2">
 <h2 class="anchored" data-anchor-id="install-once-per-computer">Install, once per computer</h2>
+<p>There’s no installer to run: RStone is a folder that you download and start from.</p>
 <ol type="1">
-<li><p>Put the RStone folder where you keep project files. The folder is the project: the app, your schema and your data all live in it.</p></li>
-<li><p>Double-click <code>RStone.Rproj</code> in the folder, or in RStudio choose <strong>File → Open Project…</strong> and pick it. RStudio then works from the RStone folder, which is where RStone looks for its settings, schema and data. Then run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"install.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This installs the R packages RStone needs and lists each one as <code>[ok]</code>.</p></li>
+<li><strong>Install R.</strong> On <a href="https://cran.r-project.org/" class="uri">https://cran.r-project.org/</a>, choose <em>Download R for Windows</em> and then <em>base</em>, or <em>Download R for macOS</em> and the file for your Mac (Apple silicon for M1 and later, Intel for older Macs). Run the file you get and keep the suggested settings.</li>
+<li><strong>Download RStone:</strong> <a href="https://github.com/ArmandoFalcucci/RStone/archive/refs/heads/main.zip">RStone, latest version (zip)</a>. You get <code>RStone-main.zip</code>. A fixed version, as cited in a paper, is on <a href="https://doi.org/10.5281/zenodo.25384280">Zenodo</a>.</li>
+<li><strong>Extract the zip.</strong> On Windows, right-click it and choose <em>Extract All…</em>; double-clicking only shows what’s inside, and RStone can’t start from there. On macOS, double-click it.</li>
+<li><strong>Put the folder where you keep project files</strong>, and rename it if you like, for example after your site. The folder is the project: the app, your schema and your data all live in it. Avoid a folder that OneDrive, Dropbox or Google Drive syncs while you record (see <a href="#9-working-as-a-team">section 9</a>).</li>
 </ol>
 </section>
 <section id="start-a-session" class="level2">
 <h2 class="anchored" data-anchor-id="start-a-session">Start a session</h2>
-<p>Open <code>RStone.Rproj</code>, then run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If R was working from another folder, RStone can’t find its files: open <code>RStone.Rproj</code> again, or run <code>setwd()</code> with the path of the RStone folder first.</p>
-<p>RStone opens in an RStudio window or the Viewer pane, depending on your RStudio settings. For more room, click <strong>Open in Browser</strong> at the top of it.</p>
-<p>To stop, close the browser tab and press the red <strong>Stop</strong> button in RStudio. There’s nothing to save on exit: every record is written to disk the moment it’s completed.</p>
+<p>Double-click <strong>Start RStone</strong> in the RStone folder. On Windows the file may show as <code>Start RStone.bat</code>; on macOS it’s <code>Start RStone.command</code>.</p>
+<p>A window opens. The first time, it installs the R packages RStone needs, which takes a few minutes. Then RStone opens in your web browser. Keep the window open while you work, and close it when you’re done to stop RStone. There’s nothing to save on exit: every record is written to disk the moment it’s completed.</p>
+<p>The first time you start it, your computer may ask whether to trust the file, since it comes from the internet:</p>
+<ul>
+<li><strong>Windows:</strong> if it says <em>Windows protected your PC</em>, click <em>More info</em> and then <em>Run anyway</em>. If it asks whether to run the file, choose <em>Run</em>.</li>
+<li><strong>macOS:</strong> if it says the file can’t be opened or verified, open <em>System Settings → Privacy &amp; Security</em>, scroll down and click <em>Open Anyway</em>. On older macOS, Control-click the file and choose <em>Open</em>.</li>
+</ul>
+<p><strong>From RStudio:</strong> double-click <code>RStone.Rproj</code> in the folder, or choose <strong>File → Open Project…</strong> and pick it, so R works from the RStone folder. Then run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"start.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This does the same as Start RStone. To stop, press Esc in the Console or the red <strong>Stop</strong> button. If you’re used to R, <code>source("install.R")</code> once and <code>shiny::runApp()</code> each time still work.</p>
+</section>
+<section id="updating-to-a-new-version" class="level2">
+<h2 class="anchored" data-anchor-id="updating-to-a-new-version">Updating to a new version</h2>
+<p>When a new version has been released, RStone says so at the bottom of the menu, with a link to this section. It never updates by itself, so you choose the moment: between sessions is better than during one.</p>
+<p>Download the new zip as above, extract it, and copy everything inside it into your RStone folder, replacing the files there. Your records, counts, settings and backups stay as they are, because the zip doesn’t contain any. One thing to watch: the update replaces <code>schemas/default.cfg</code> and its menus in <code>schemas/menus/default/</code>. If you changed <code>default.cfg</code> and record with it, copy it and that folder somewhere safe before updating, and put them back afterwards. Schemas with names of your own are never replaced, which is why <code>schemas/README.md</code> suggests giving yours its own name from the start.</p>
 </section>
 <section id="the-first-launch" class="level2">
 <h2 class="anchored" data-anchor-id="the-first-launch">The first launch</h2>
@@ -835,6 +852,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="bag-counts">Bag counts</h2>
 <p><strong>Show Bag counts in the menu</strong> switches Bag counts on or off (see <a href="#5-bag-counts-pieces-counted-per-bag">section 5</a>). Switching it off only hides it: the counts and their setup stay as they are. <strong>Counts file</strong> is where the counts are saved, <code>counts/bags.csv</code> unless you change it; the setup is kept in a <code>setup</code> folder next to it. Choose <strong>Use this file</strong> after changing it. A file that doesn’t exist yet is created with the first bag, and a folder without a setup gets the one in <code>examples/counts-setup/</code>.</p>
 </section>
+<section id="about-rstone" class="level2">
+<h2 class="anchored" data-anchor-id="about-rstone">About RStone</h2>
+<p>The version of RStone and of R you’re using, which are worth giving when you ask for help, and links to the <a href="https://armandofalcucci.github.io/RStone/feedback.html">Feedback</a> page.</p>
+<p><strong>Tell me when a new version of RStone is released</strong> is on to begin with. When RStone opens, it looks up the number of the latest release on GitHub and shows a line at the bottom of the menu if yours is older. Nothing is downloaded, and nothing about your project is sent. Without an internet connection it does nothing.</p>
+</section>
 <section id="audit-log" class="level2">
 <h2 class="anchored" data-anchor-id="audit-log">Audit log</h2>
 <p>The most recent activity: every save, edit and deletion, changes to several records at once, imports, and every change to the bag counts, with time, record or bag, and analyst.</p>
@@ -980,6 +1002,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
+<td>Can’t find the installer</td>
+<td>There isn’t one: download the zip, extract it, and double-click <strong>Start RStone</strong> in the folder (see <a href="#1-install-and-start">section 1</a>).</td>
+</tr>
+<tr class="even">
+<td><em>R was not found on this computer</em></td>
+<td>Install R from <a href="https://cran.r-project.org/" class="uri">https://cran.r-project.org/</a>, then double-click Start RStone again.</td>
+</tr>
+<tr class="odd">
+<td><em>This file has to be in the RStone folder</em></td>
+<td>The zip wasn’t extracted. Right-click it, choose <em>Extract All…</em>, and start RStone from the extracted folder.</td>
+</tr>
+<tr class="even">
+<td><em>These R packages couldn’t be installed</em></td>
+<td>The first start needs the internet. Connect and start RStone again; it carries on where it stopped. On a university or company network that blocks downloads, try from another network.</td>
+</tr>
+<tr class="odd">
 <td><em>NOT saved: … Is it open in another program (e.g.&nbsp;Excel)?</em></td>
 <td>Close the CSV in Excel or wherever it’s open, then press Next or Save again. Your answers are still on screen.</td>
 </tr>
@@ -1033,7 +1071,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><em>RStone has lost its connection to R</em></td>
-<td>Click <strong>Reload</strong>. Saved records are safe; answers to a record that wasn’t saved yet may need to be given again. If RStone doesn’t come back, R has stopped (RStudio was closed, or the computer slept): open <code>RStone.Rproj</code> and run <code>shiny::runApp()</code> again.</td>
+<td>Click <strong>Reload</strong>. Saved records are safe; answers to a record that wasn’t saved yet may need to be given again. If RStone doesn’t come back, R has stopped (its window or RStudio was closed, or the computer slept): start RStone again.</td>
 </tr>
 <tr class="odd">
 <td>RStone opens the welcome dialog, or can’t find its schema or data, though it worked before</td>
@@ -1049,7 +1087,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>When asking for help, include <code>log/rstone.log</code> and describe what you did just before the problem.</p>
+<p>If this doesn’t help, click <strong>Report a problem</strong> in the app’s menu, or use the <a href="https://armandofalcucci.github.io/RStone/feedback.html">Feedback</a> page, which also takes questions and suggestions. Describe what you did just before the problem, and add the last lines of <code>log/rstone.log</code>. What you post there is public, so check that the lines don’t show anything you’d rather keep private, such as file names or record IDs.</p>
 </section>
 <section id="12-keyboard-shortcuts" class="level1">
 <h1>12. Keyboard shortcuts</h1>

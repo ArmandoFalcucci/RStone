@@ -1,108 +1,10 @@
 [
   {
-    "objectID": "SCHEMA_REFERENCE.html",
-    "href": "SCHEMA_REFERENCE.html",
-    "title": "RStone schema reference",
+    "objectID": "feedback.html",
+    "href": "feedback.html",
+    "title": "Feedback",
     "section": "",
-    "text": "The schema is the list of questions RStone asks, in order, with the rules for each one. It’s a plain-text .cfg file in the schemas/ folder. This page describes every setting a schema can contain.\nIf you’re recording rather than designing the schema, you only need the user guide.\nContents:"
-  },
-  {
-    "objectID": "SCHEMA_REFERENCE.html#a-pattern-and-its-message",
-    "href": "SCHEMA_REFERENCE.html#a-pattern-and-its-message",
-    "title": "RStone schema reference",
-    "section": "A pattern and its message",
-    "text": "A pattern and its message\nPATTERN= refuses any answer that doesn’t match a regular expression. Two common uses:\n[ID]\nPATTERN=^EX-[0-9]{4}$\nPATTERN_MESSAGE=Write the ID as EX followed by four digits, e.g. EX-0042\n\n[MASS]\nTYPE=NUMERIC\nPATTERN=^[0-9]+([.][0-9]+)?$\nPATTERN_MESSAGE=Write the number in full, with digits on both sides of the decimal point: 0.3, not .3 or 3.\nThe second keeps measurements written the same way: 0.3 is accepted, .3 and 3. are refused. A decimal comma is turned into a point before the check, so 0,3 is accepted too. [.] stands for the point itself (a bare . in a pattern means any character).\nWrite PATTERN_MESSAGE= in words the analyst can act on: what to type, with an example. Without it, the analyst sees Doesn’t match pattern: followed by the expression."
-  },
-  {
-    "objectID": "SCHEMA_REFERENCE.html#a-figure-with-a-question",
-    "href": "SCHEMA_REFERENCE.html#a-figure-with-a-question",
-    "title": "RStone schema reference",
-    "section": "A figure with a question",
-    "text": "A figure with a question\nFIGURE= adds a View figure button under the question. It opens the image in a pop-up over the screen, with the caption under it. Clicking the image shows it at full size. Esc, Close or a click outside closes it, and the analyst carries on where they were. Use it for drawings of the categories, a measuring convention, or a reference photo.\n[TECHNICALCATEGORY]\nTYPE=MENU\nPROMPT=Technical category\nMENU_FILE=menus/TECHNICALCATEGORY.csv\nFIGURE=figures/TECHNICALCATEGORY.png\nFIGURE_CAPTION=Redrawn after Soriano et al. 2007\n\nThe image can be PNG, JPG, GIF, SVG or WebP. Keep it in schemas/figures/; the path is relative to the schemas folder, like a menu file.\nThe easy way: in the Schema tab, open the question in Edit field (or Add field), choose the image under Figure shown with this question and save. RStone copies it to schemas/figures/&lt;FIELD&gt;.&lt;ext&gt; and writes the two lines for you. To replace it, choose another image; to remove it, tick Remove the figure.\nThe codebook prints each figure with its question, and the data package includes the image files.\nA figure changes nothing in the data, so adding or replacing one doesn’t create a new schema version.\nIf you use a figure from a publication, check that you may reuse it, and credit it in the caption. Drawing your own version is usually simpler."
-  },
-  {
-    "objectID": "SCHEMA_REFERENCE.html#short-lists-menu",
-    "href": "SCHEMA_REFERENCE.html#short-lists-menu",
-    "title": "RStone schema reference",
-    "section": "Short lists: MENU=",
-    "text": "Short lists: MENU=\n[BLANK]\nTYPE=MENU\nPROMPT=Blank type\nMENU=Flake,Blade,Bladelet,Core,Chunk\nThe text of each option is stored in the data. Put an option that contains a comma in double quotes: MENU=Complete,\"Proximal, nearly complete\",Distal. Avoid commas in options that conditions refer to, because condition values are also separated by commas (see §7)."
-  },
-  {
-    "objectID": "SCHEMA_REFERENCE.html#codes-labels-and-definitions-menu_file",
-    "href": "SCHEMA_REFERENCE.html#codes-labels-and-definitions-menu_file",
-    "title": "RStone schema reference",
-    "section": "Codes, labels and definitions: MENU_FILE=",
-    "text": "Codes, labels and definitions: MENU_FILE=\nFor anything that needs definitions or stable short codes, put the options in a CSV file, conventionally in schemas/menus/, with a header row:\ncode,label,definition\nFLT,Flint,\"Fine-grained siliceous rock from chalk, glassy lustre\"\nCHT,Chert,\nOTH,Other,Any other material. Describe it in the next question.\n[RAWMATERIAL]\nTYPE=MENU\nPROMPT=Raw material\nMENU_FILE=menus/RAWMATERIAL.csv\n\ncode is what’s saved in the data file. Keep codes short, stable and free of spaces and commas. Conditions and checks refer to codes.\nlabel (optional) is what analysts see everywhere in the app: buttons, the record panel, the table, filters, charts and dialogs. You can change a label at any time without touching the data.\ndefinition (optional) appears under the options while the analyst moves between them, and is printed in the codebook. This is how a team applies the same criteria.\n\nThe first column may also be headed value or name. The definition column may be headed description. Wrap a value in double quotes if it contains a comma. A file without a header row is read the E5 way: one option per line, each stored as typed.\nYou don’t have to write the file by hand. In the Schema tab, type options one per line as code | label | definition, and RStone writes schemas/menus/&lt;FIELD&gt;.csv for you."
-  },
-  {
-    "objectID": "SCHEMA_REFERENCE.html#which-one-to-use",
-    "href": "SCHEMA_REFERENCE.html#which-one-to-use",
-    "title": "RStone schema reference",
-    "section": "Which one to use",
-    "text": "Which one to use\nBoth work, and one schema can mix them: a menu file for the lists that need labels or definitions, MENU= for the rest. schemas/default.cfg does exactly that: Raw material, Artifact class, Platform type, Termination, Tool type and Core type use files in schemas/menus/default/, and every other menu is a MENU= line.\n\nMENU= (the E5 way): everything stays in the .cfg file, and analysts see the options exactly as they’re stored. Use it when the stored values already read well (Yes,No, Quartz,Chert).\nMENU_FILE=: one more file per list, but analysts see readable labels and definitions while the data keeps short codes.\n\nIn the Schema tab (Add field or Edit field), the options box decides for you:\n\nOne plain option per line (Chert) goes into the .cfg as MENU=. No file is created.\nIf any line has a label or a definition (CHT | Chert | Fine-grained…), the options go to a menu file and the .cfg gets a MENU_FILE= line. A question that already has a menu file keeps it, wherever it is, and every save rewrites that file. A new list goes to schemas/menus/&lt;FIELD&gt;.csv.\nSeveral schemas in one RStone folder can each have a question with the same name. Keep their menu files apart in a subfolder per schema (menus/default/, menus/mysite/), so one schema’s list never replaces another’s.\n\nTo switch a question back to the one-file way, open it in Edit field, keep only the code on each line (delete the | label | definition parts) and save. The options move into the .cfg as MENU=, and analysts see the codes. The old CSV is no longer used, and you can delete it.\nIn Schema file, a question with a menu file shows only its MENU_FILE= line, not its options. Edit those in Edit field.\nA menu file without a header row (one option per line, the E5 layout) also still works: each line is stored as typed."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "RStone",
-    "section": "",
-    "text": "RStone records lithic attributes piece by piece, and lets you analyse them as the data come in. You can check, chart and test the assemblage at the end of every session, not only once recording is over, and every chart, table and test comes with the R code that reproduces it."
-  },
-  {
-    "objectID": "index.html#what-it-does",
-    "href": "index.html#what-it-does",
-    "title": "RStone",
-    "section": "What it does",
-    "text": "What it does\n\n\nRecord\nOne question at a time, skipping the ones that don’t apply to the piece in hand. Most answers take a single key press. Definitions and figures with the questions, values carried over from the last piece, and checks that catch slips while the piece is still in your hand. Pieces your sampling strategy counts rather than records, such as chips and debris, are counted per bag.\n\n\nCheck\nA data quality check for the end of every session: answers that break a rule, questions left blank, and measurements far from the rest. Each record opens with a click to fix it.\n\n\nExplore\nCharts, summary tables and exploratory tests with effect sizes, for any question or measurement, on all the records or a subset: one layer, one raw material, the blades only.\n\n\nReport and share\nA Quarto report with your text and the R code for every figure, table and test, rendered as a web page or a Word file. A PDF handout, a printable codebook, and a data package ready for a repository such as Zenodo."
-  },
-  {
-    "objectID": "index.html#checking-and-first-analysis",
-    "href": "index.html#checking-and-first-analysis",
-    "title": "RStone",
-    "section": "Checking and first analysis",
-    "text": "Checking and first analysis\nRecording and analysis don’t have to wait for each other. After a session, Data quality lists what needs a look, so slips are fixed while the bags are still out.\n\n\n\nData quality: records to review, questions left blank, and unusual measurements.\n\n\nBuild your own draws a chart from any question or measurement, with the table behind it and an exploratory test. The R script you download makes exactly the same chart, table and test from your data file, so a first look can grow into the analysis you publish.\n\n\n\nBuild your own: length by artifact class, with a Kruskal-Wallis test and its effect size.\n\n\nThe charts you keep go to the Report builder, where you order them, add headings and a paragraph to each, and make a Quarto report or a PDF handout. The report always uses the data as they are when you make it.\n\n\n\nThe Report builder."
-  },
-  {
-    "objectID": "index.html#counting-per-bag",
-    "href": "index.html#counting-per-bag",
-    "title": "RStone",
-    "section": "Counting per bag",
-    "text": "Counting per bag\nWhich pieces are recorded one by one and which are counted per bag is decided by a project’s sampling strategy: by size, class or excavation unit, for example. Bag counts, switched on in Settings, is for the counted pieces: for each bag, type the counts into a grid of raw materials and categories (chips, debris, flake fragments, with and without cortex, or whatever your project counts), with the totals kept as you type, and the bag’s weight. The bag fields offer the squares and layers already used in your records, so the two are spelled the same way, and Data quality points out any value that’s spelled two ways.\n\n\n\nBag counts: one bag’s counts by raw material and category, with its totals beside the grid.\n\n\nThe counts have their own file, saved with the same care as the records, and a setup made to fit your schema; Match your schema checks the names and codes and fixes them in one click. Summary totals the counts by any bag field, raw material or category, with or without the pieces recorded one by one: the composition of the whole assemblage, as a list, a cross table or a chart, which go to the report with the R code that makes them. The export gives one row per counted piece, with the same columns as the records, ready to join with them in R."
-  },
-  {
-    "objectID": "index.html#your-data-stay-yours",
-    "href": "index.html#your-data-stay-yours",
-    "title": "RStone",
-    "section": "Your data stay yours",
-    "text": "Your data stay yours\n\nRStone runs on your own computer and needs no internet connection.\nRecords are saved in a plain CSV file, with a JSON copy, that you can open anywhere and keep under Git. Bag counts have a CSV file of their own.\nEvery save locks the file and checks the result, the last 50 versions are kept as backups, and an audit log records every change.\nEach record stores the version of the schema it was entered with, and every version is archived, so old records can always be read correctly."
-  },
-  {
-    "objectID": "index.html#the-schema",
-    "href": "index.html#the-schema",
-    "title": "RStone",
-    "section": "The schema",
-    "text": "The schema\nThe questions come from a plain-text schema that you can edit in the app or in a text editor: the options and their definitions, when each question is asked, what is required, and the checks. The default schema records the attributes most lithic studies have in common and doubles as a worked example. The schema reference explains every setting.\nAlready recording with E5 or E4? RStone reads your .cfg as it is, and brings in the records you have so far from E5’s database, an E4 table or a spreadsheet, so you can switch in the middle of a project. See Bring in existing data.\n\n\n\nEditing a question in the Schema tab: what it is on the left, when it is asked on the right, with its lines in the schema file."
-  },
-  {
-    "objectID": "index.html#get-started",
-    "href": "index.html#get-started",
-    "title": "RStone",
-    "section": "Get started",
-    "text": "Get started\nYou need R 4.2 or later; RStudio is recommended. Open RStone.Rproj (double-click it), so that R works from the RStone folder, then:\nsource(\"install.R\")   # once per computer\nshiny::runApp()       # each time you record\nThe first time, a welcome dialog asks for the site, your name, the data file and the schema. To look around first, choose Open the example project: 60 made-up pieces and 16 bags of counts, so every part of the app has something to show.\n\n\n\nThe welcome dialog, with the example project.\n\n\nThen read the user guide before the first real session."
-  },
-  {
-    "objectID": "index.html#cite-rstone",
-    "href": "index.html#cite-rstone",
-    "title": "RStone",
-    "section": "Cite RStone",
-    "text": "Cite RStone\nIf you use RStone in your research, please cite it:\n\nFalcucci, A. (2026). RStone: a Shiny app for recording and analysing lithic assemblages (version 2.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25384280\n\n@software{falcucci_rstone_2026,\n  author  = {Falcucci, Armando},\n  title   = {{RStone}: a {Shiny} app for recording and analysing lithic assemblages},\n  version = {2.1},\n  year    = {2026},\n  publisher = {Zenodo},\n  doi     = {10.5281/zenodo.25384280},\n  url     = {https://github.com/ArmandoFalcucci/RStone}\n}\nThat DOI stands for all versions of RStone and always leads to the latest; name the version you used, as above. Each version also has a DOI of its own, listed on the Zenodo page (version 2.0 is 10.5281/zenodo.25384281, version 2.1 is 10.5281/zenodo.25489131)."
-  },
-  {
-    "objectID": "index.html#credits",
-    "href": "index.html#credits",
-    "title": "RStone",
-    "section": "Credits",
-    "text": "Credits\nConditional, one-question-at-a-time entry and the CFG schema format come from E5 by Shannon McPherron. RStone is a separate program written in R and contains no E5 code: the data checks, the analysis with its R code, the reports, the schema editor, schema versions and the safeguards on the data file are its own. RStone is released under the MIT licence."
+    "text": "RStone improves by being used on real assemblages. Questions, suggestions and problems are all welcome, and small ones too: a step that’s hard to find, a wording that isn’t clear, a chart you missed.\n\n\n\nAsk a question\nHow to do something, or which way of recording suits your material. Someone else may have asked already, so have a look at the earlier questions first.\nAsk a question Earlier questions\n\n\nSuggest a change\nSomething RStone should do, or do differently. Say what you’re trying to record or find out, and how you do it now.\nSuggest a change Earlier suggestions\n\n\nReport a problem\nSomething doesn’t work, or a result looks wrong. Report a problem in the app’s menu opens the same form with your versions filled in.\nReport a problem Known problems\n\n\nShow how you use it\nA schema for your period or region, a chart, a way of working in the field: others can learn from it.\nShow and tell News about RStone\n\n\nThese open on GitHub, where RStone is developed. Anyone can read them; to write, you need a free GitHub account. If you’d rather not have one, write to Armando Falcucci with the contact form on his website.\nEverything you post on GitHub is public. Please leave out unpublished data and find locations. If a problem needs data to show, the example project that comes with RStone is usually enough."
   },
   {
     "objectID": "USER_GUIDE.html",
@@ -116,21 +18,28 @@
     "href": "USER_GUIDE.html#what-you-need",
     "title": "RStone user guide",
     "section": "What you need",
-    "text": "What you need\n\nR 4.2 or later, and RStudio (recommended): https://posit.co/download/rstudio-desktop/\nA current web browser: Chrome, Edge, Firefox or Safari.\nGit, only if you’ll push data to GitHub from the app: https://git-scm.com/downloads\nQuarto, only to render the Quarto report from the Report builder. It comes with RStudio, so there’s nothing extra to install.\n\nRStone runs entirely on your computer. It doesn’t need an internet connection once installed."
+    "text": "What you need\n\nR, version 4.2 or later: https://cran.r-project.org/. RStone runs in R, so this is the one thing to install first.\nA current web browser: Chrome, Edge, Firefox or Safari. RStone opens in it.\nRStudio, optional but useful if you’ll work with the R code RStone gives you: https://posit.co/download/rstudio-desktop/. It also brings Quarto, which renders the Quarto report from the Report builder.\nGit, only if you’ll push data to GitHub from the app: https://git-scm.com/downloads\n\nRStone runs entirely on your computer. It needs an internet connection only the first time, to install the R packages it uses. After that it works offline; when there is a connection, it looks up whether a newer version has been released (see About RStone)."
   },
   {
     "objectID": "USER_GUIDE.html#install-once-per-computer",
     "href": "USER_GUIDE.html#install-once-per-computer",
     "title": "RStone user guide",
     "section": "Install, once per computer",
-    "text": "Install, once per computer\n\nPut the RStone folder where you keep project files. The folder is the project: the app, your schema and your data all live in it.\nDouble-click RStone.Rproj in the folder, or in RStudio choose File → Open Project… and pick it. RStudio then works from the RStone folder, which is where RStone looks for its settings, schema and data. Then run:\nsource(\"install.R\")\nThis installs the R packages RStone needs and lists each one as [ok]."
+    "text": "Install, once per computer\nThere’s no installer to run: RStone is a folder that you download and start from.\n\nInstall R. On https://cran.r-project.org/, choose Download R for Windows and then base, or Download R for macOS and the file for your Mac (Apple silicon for M1 and later, Intel for older Macs). Run the file you get and keep the suggested settings.\nDownload RStone: RStone, latest version (zip). You get RStone-main.zip. A fixed version, as cited in a paper, is on Zenodo.\nExtract the zip. On Windows, right-click it and choose Extract All…; double-clicking only shows what’s inside, and RStone can’t start from there. On macOS, double-click it.\nPut the folder where you keep project files, and rename it if you like, for example after your site. The folder is the project: the app, your schema and your data all live in it. Avoid a folder that OneDrive, Dropbox or Google Drive syncs while you record (see section 9)."
   },
   {
     "objectID": "USER_GUIDE.html#start-a-session",
     "href": "USER_GUIDE.html#start-a-session",
     "title": "RStone user guide",
     "section": "Start a session",
-    "text": "Start a session\nOpen RStone.Rproj, then run:\nshiny::runApp()\nIf R was working from another folder, RStone can’t find its files: open RStone.Rproj again, or run setwd() with the path of the RStone folder first.\nRStone opens in an RStudio window or the Viewer pane, depending on your RStudio settings. For more room, click Open in Browser at the top of it.\nTo stop, close the browser tab and press the red Stop button in RStudio. There’s nothing to save on exit: every record is written to disk the moment it’s completed."
+    "text": "Start a session\nDouble-click Start RStone in the RStone folder. On Windows the file may show as Start RStone.bat; on macOS it’s Start RStone.command.\nA window opens. The first time, it installs the R packages RStone needs, which takes a few minutes. Then RStone opens in your web browser. Keep the window open while you work, and close it when you’re done to stop RStone. There’s nothing to save on exit: every record is written to disk the moment it’s completed.\nThe first time you start it, your computer may ask whether to trust the file, since it comes from the internet:\n\nWindows: if it says Windows protected your PC, click More info and then Run anyway. If it asks whether to run the file, choose Run.\nmacOS: if it says the file can’t be opened or verified, open System Settings → Privacy & Security, scroll down and click Open Anyway. On older macOS, Control-click the file and choose Open.\n\nFrom RStudio: double-click RStone.Rproj in the folder, or choose File → Open Project… and pick it, so R works from the RStone folder. Then run:\nsource(\"start.R\")\nThis does the same as Start RStone. To stop, press Esc in the Console or the red Stop button. If you’re used to R, source(\"install.R\") once and shiny::runApp() each time still work."
+  },
+  {
+    "objectID": "USER_GUIDE.html#updating-to-a-new-version",
+    "href": "USER_GUIDE.html#updating-to-a-new-version",
+    "title": "RStone user guide",
+    "section": "Updating to a new version",
+    "text": "Updating to a new version\nWhen a new version has been released, RStone says so at the bottom of the menu, with a link to this section. It never updates by itself, so you choose the moment: between sessions is better than during one.\nDownload the new zip as above, extract it, and copy everything inside it into your RStone folder, replacing the files there. Your records, counts, settings and backups stay as they are, because the zip doesn’t contain any. One thing to watch: the update replaces schemas/default.cfg and its menus in schemas/menus/default/. If you changed default.cfg and record with it, copy it and that folder somewhere safe before updating, and put them back afterwards. Schemas with names of your own are never replaced, which is why schemas/README.md suggests giving yours its own name from the start."
   },
   {
     "objectID": "USER_GUIDE.html#the-first-launch",
@@ -308,6 +217,13 @@
     "text": "Bag counts\nShow Bag counts in the menu switches Bag counts on or off (see section 5). Switching it off only hides it: the counts and their setup stay as they are. Counts file is where the counts are saved, counts/bags.csv unless you change it; the setup is kept in a setup folder next to it. Choose Use this file after changing it. A file that doesn’t exist yet is created with the first bag, and a folder without a setup gets the one in examples/counts-setup/."
   },
   {
+    "objectID": "USER_GUIDE.html#about-rstone",
+    "href": "USER_GUIDE.html#about-rstone",
+    "title": "RStone user guide",
+    "section": "About RStone",
+    "text": "About RStone\nThe version of RStone and of R you’re using, which are worth giving when you ask for help, and links to the Feedback page.\nTell me when a new version of RStone is released is on to begin with. When RStone opens, it looks up the number of the latest release on GitHub and shows a line at the bottom of the menu if yours is older. Nothing is downloaded, and nothing about your project is sent. Without an internet connection it does nothing."
+  },
+  {
     "objectID": "USER_GUIDE.html#audit-log",
     "href": "USER_GUIDE.html#audit-log",
     "title": "RStone user guide",
@@ -341,5 +257,110 @@
     "title": "RStone user guide",
     "section": "Recovering a mistake",
     "text": "Recovering a mistake\n\nA deleted or wrongly edited record: open audit.log in a text editor and search for the record ID. The delete or update line holds the previous values, which you can re-enter.\nSomething bigger: close RStone, copy the file you need from backups/ or backups/daily/, rename it to your data file’s name, and put it in data/. Keep a copy of the current file first."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "RStone",
+    "section": "",
+    "text": "RStone records lithic attributes piece by piece, and lets you analyse them as the data come in. You can check, chart and test the assemblage at the end of every session, not only once recording is over, and every chart, table and test comes with the R code that reproduces it."
+  },
+  {
+    "objectID": "index.html#what-it-does",
+    "href": "index.html#what-it-does",
+    "title": "RStone",
+    "section": "What it does",
+    "text": "What it does\n\n\nRecord\nOne question at a time, skipping the ones that don’t apply to the piece in hand. Most answers take a single key press. Definitions and figures with the questions, values carried over from the last piece, and checks that catch slips while the piece is still in your hand. Pieces your sampling strategy counts rather than records, such as chips and debris, are counted per bag.\n\n\nCheck\nA data quality check for the end of every session: answers that break a rule, questions left blank, and measurements far from the rest. Each record opens with a click to fix it.\n\n\nExplore\nCharts, summary tables and exploratory tests with effect sizes, for any question or measurement, on all the records or a subset: one layer, one raw material, the blades only.\n\n\nReport and share\nA Quarto report with your text and the R code for every figure, table and test, rendered as a web page or a Word file. A PDF handout, a printable codebook, and a data package ready for a repository such as Zenodo."
+  },
+  {
+    "objectID": "index.html#checking-and-first-analysis",
+    "href": "index.html#checking-and-first-analysis",
+    "title": "RStone",
+    "section": "Checking and first analysis",
+    "text": "Checking and first analysis\nRecording and analysis don’t have to wait for each other. After a session, Data quality lists what needs a look, so slips are fixed while the bags are still out.\n\n\n\nData quality: records to review, questions left blank, and unusual measurements.\n\n\nBuild your own draws a chart from any question or measurement, with the table behind it and an exploratory test. The R script you download makes exactly the same chart, table and test from your data file, so a first look can grow into the analysis you publish.\n\n\n\nBuild your own: length by artifact class, with a Kruskal-Wallis test and its effect size.\n\n\nThe charts you keep go to the Report builder, where you order them, add headings and a paragraph to each, and make a Quarto report or a PDF handout. The report always uses the data as they are when you make it.\n\n\n\nThe Report builder."
+  },
+  {
+    "objectID": "index.html#counting-per-bag",
+    "href": "index.html#counting-per-bag",
+    "title": "RStone",
+    "section": "Counting per bag",
+    "text": "Counting per bag\nWhich pieces are recorded one by one and which are counted per bag is decided by a project’s sampling strategy: by size, class or excavation unit, for example. Bag counts, switched on in Settings, is for the counted pieces: for each bag, type the counts into a grid of raw materials and categories (chips, debris, flake fragments, with and without cortex, or whatever your project counts), with the totals kept as you type, and the bag’s weight. The bag fields offer the squares and layers already used in your records, so the two are spelled the same way, and Data quality points out any value that’s spelled two ways.\n\n\n\nBag counts: one bag’s counts by raw material and category, with its totals beside the grid.\n\n\nThe counts have their own file, saved with the same care as the records, and a setup made to fit your schema; Match your schema checks the names and codes and fixes them in one click. Summary totals the counts by any bag field, raw material or category, with or without the pieces recorded one by one: the composition of the whole assemblage, as a list, a cross table or a chart, which go to the report with the R code that makes them. The export gives one row per counted piece, with the same columns as the records, ready to join with them in R."
+  },
+  {
+    "objectID": "index.html#your-data-stay-yours",
+    "href": "index.html#your-data-stay-yours",
+    "title": "RStone",
+    "section": "Your data stay yours",
+    "text": "Your data stay yours\n\nRStone runs on your own computer and works without an internet connection. If there is one, it looks up on GitHub whether a newer version has been released, which you can switch off in Settings.\nRecords are saved in a plain CSV file, with a JSON copy, that you can open anywhere and keep under Git. Bag counts have a CSV file of their own.\nEvery save locks the file and checks the result, the last 50 versions are kept as backups, and an audit log records every change.\nEach record stores the version of the schema it was entered with, and every version is archived, so old records can always be read correctly."
+  },
+  {
+    "objectID": "index.html#the-schema",
+    "href": "index.html#the-schema",
+    "title": "RStone",
+    "section": "The schema",
+    "text": "The schema\nThe questions come from a plain-text schema that you can edit in the app or in a text editor: the options and their definitions, when each question is asked, what is required, and the checks. The default schema records the attributes most lithic studies have in common and doubles as a worked example. The schema reference explains every setting.\nAlready recording with E5 or E4? RStone reads your .cfg as it is, and brings in the records you have so far from E5’s database, an E4 table or a spreadsheet, so you can switch in the middle of a project. See Bring in existing data.\n\n\n\nEditing a question in the Schema tab: what it is on the left, when it is asked on the right, with its lines in the schema file."
+  },
+  {
+    "objectID": "index.html#get-started",
+    "href": "index.html#get-started",
+    "title": "RStone",
+    "section": "Get started",
+    "text": "Get started\nThere’s no installer to run: RStone is a folder that you download and start from.\nDownload RStone (zip)\n\nInstall R, version 4.2 or later, from https://cran.r-project.org/. RStudio is optional.\nExtract the zip you downloaded (on Windows, right-click it and choose Extract All…) and put the folder where you keep project files.\nDouble-click Start RStone in the folder (Start RStone.command on macOS). The first time, it installs the R packages RStone needs, which takes a few minutes. Then RStone opens in your web browser.\n\nIn RStudio, you can instead open RStone.Rproj and run source(\"start.R\"). If your computer asks whether to trust the file, or you’re updating from an earlier version, see Install and start in the user guide.\nThe first time, a welcome dialog asks for the site, your name, the data file and the schema. To look around first, choose Open the example project: 60 made-up pieces and 16 bags of counts, so every part of the app has something to show.\n\n\n\nThe welcome dialog, with the example project.\n\n\nThen read the user guide before the first real session. If something is unclear or doesn’t work, the Feedback page is the place to say so."
+  },
+  {
+    "objectID": "index.html#cite-rstone",
+    "href": "index.html#cite-rstone",
+    "title": "RStone",
+    "section": "Cite RStone",
+    "text": "Cite RStone\nIf you use RStone in your research, please cite it:\n\nFalcucci, A. (2026). RStone: a Shiny app for recording and analysing lithic assemblages (version 2.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25384280\n\n@software{falcucci_rstone_2026,\n  author  = {Falcucci, Armando},\n  title   = {{RStone}: a {Shiny} app for recording and analysing lithic assemblages},\n  version = {2.1},\n  year    = {2026},\n  publisher = {Zenodo},\n  doi     = {10.5281/zenodo.25384280},\n  url     = {https://github.com/ArmandoFalcucci/RStone}\n}\nThat DOI stands for all versions of RStone and always leads to the latest; name the version you used, as above. Each version also has a DOI of its own, listed on the Zenodo page (version 2.0 is 10.5281/zenodo.25384281, version 2.1 is 10.5281/zenodo.25489131)."
+  },
+  {
+    "objectID": "index.html#credits",
+    "href": "index.html#credits",
+    "title": "RStone",
+    "section": "Credits",
+    "text": "Credits\nConditional, one-question-at-a-time entry and the CFG schema format come from E5 by Shannon McPherron. RStone is a separate program written in R and contains no E5 code: the data checks, the analysis with its R code, the reports, the schema editor, schema versions and the safeguards on the data file are its own. RStone is released under the MIT licence."
+  },
+  {
+    "objectID": "SCHEMA_REFERENCE.html",
+    "href": "SCHEMA_REFERENCE.html",
+    "title": "RStone schema reference",
+    "section": "",
+    "text": "The schema is the list of questions RStone asks, in order, with the rules for each one. It’s a plain-text .cfg file in the schemas/ folder. This page describes every setting a schema can contain.\nIf you’re recording rather than designing the schema, you only need the user guide.\nContents:"
+  },
+  {
+    "objectID": "SCHEMA_REFERENCE.html#a-pattern-and-its-message",
+    "href": "SCHEMA_REFERENCE.html#a-pattern-and-its-message",
+    "title": "RStone schema reference",
+    "section": "A pattern and its message",
+    "text": "A pattern and its message\nPATTERN= refuses any answer that doesn’t match a regular expression. Two common uses:\n[ID]\nPATTERN=^EX-[0-9]{4}$\nPATTERN_MESSAGE=Write the ID as EX followed by four digits, e.g. EX-0042\n\n[MASS]\nTYPE=NUMERIC\nPATTERN=^[0-9]+([.][0-9]+)?$\nPATTERN_MESSAGE=Write the number in full, with digits on both sides of the decimal point: 0.3, not .3 or 3.\nThe second keeps measurements written the same way: 0.3 is accepted, .3 and 3. are refused. A decimal comma is turned into a point before the check, so 0,3 is accepted too. [.] stands for the point itself (a bare . in a pattern means any character).\nWrite PATTERN_MESSAGE= in words the analyst can act on: what to type, with an example. Without it, the analyst sees Doesn’t match pattern: followed by the expression."
+  },
+  {
+    "objectID": "SCHEMA_REFERENCE.html#a-figure-with-a-question",
+    "href": "SCHEMA_REFERENCE.html#a-figure-with-a-question",
+    "title": "RStone schema reference",
+    "section": "A figure with a question",
+    "text": "A figure with a question\nFIGURE= adds a View figure button under the question. It opens the image in a pop-up over the screen, with the caption under it. Clicking the image shows it at full size. Esc, Close or a click outside closes it, and the analyst carries on where they were. Use it for drawings of the categories, a measuring convention, or a reference photo.\n[TECHNICALCATEGORY]\nTYPE=MENU\nPROMPT=Technical category\nMENU_FILE=menus/TECHNICALCATEGORY.csv\nFIGURE=figures/TECHNICALCATEGORY.png\nFIGURE_CAPTION=Redrawn after Soriano et al. 2007\n\nThe image can be PNG, JPG, GIF, SVG or WebP. Keep it in schemas/figures/; the path is relative to the schemas folder, like a menu file.\nThe easy way: in the Schema tab, open the question in Edit field (or Add field), choose the image under Figure shown with this question and save. RStone copies it to schemas/figures/&lt;FIELD&gt;.&lt;ext&gt; and writes the two lines for you. To replace it, choose another image; to remove it, tick Remove the figure.\nThe codebook prints each figure with its question, and the data package includes the image files.\nA figure changes nothing in the data, so adding or replacing one doesn’t create a new schema version.\nIf you use a figure from a publication, check that you may reuse it, and credit it in the caption. Drawing your own version is usually simpler."
+  },
+  {
+    "objectID": "SCHEMA_REFERENCE.html#short-lists-menu",
+    "href": "SCHEMA_REFERENCE.html#short-lists-menu",
+    "title": "RStone schema reference",
+    "section": "Short lists: MENU=",
+    "text": "Short lists: MENU=\n[BLANK]\nTYPE=MENU\nPROMPT=Blank type\nMENU=Flake,Blade,Bladelet,Core,Chunk\nThe text of each option is stored in the data. Put an option that contains a comma in double quotes: MENU=Complete,\"Proximal, nearly complete\",Distal. Avoid commas in options that conditions refer to, because condition values are also separated by commas (see §7)."
+  },
+  {
+    "objectID": "SCHEMA_REFERENCE.html#codes-labels-and-definitions-menu_file",
+    "href": "SCHEMA_REFERENCE.html#codes-labels-and-definitions-menu_file",
+    "title": "RStone schema reference",
+    "section": "Codes, labels and definitions: MENU_FILE=",
+    "text": "Codes, labels and definitions: MENU_FILE=\nFor anything that needs definitions or stable short codes, put the options in a CSV file, conventionally in schemas/menus/, with a header row:\ncode,label,definition\nFLT,Flint,\"Fine-grained siliceous rock from chalk, glassy lustre\"\nCHT,Chert,\nOTH,Other,Any other material. Describe it in the next question.\n[RAWMATERIAL]\nTYPE=MENU\nPROMPT=Raw material\nMENU_FILE=menus/RAWMATERIAL.csv\n\ncode is what’s saved in the data file. Keep codes short, stable and free of spaces and commas. Conditions and checks refer to codes.\nlabel (optional) is what analysts see everywhere in the app: buttons, the record panel, the table, filters, charts and dialogs. You can change a label at any time without touching the data.\ndefinition (optional) appears under the options while the analyst moves between them, and is printed in the codebook. This is how a team applies the same criteria.\n\nThe first column may also be headed value or name. The definition column may be headed description. Wrap a value in double quotes if it contains a comma. A file without a header row is read the E5 way: one option per line, each stored as typed.\nYou don’t have to write the file by hand. In the Schema tab, type options one per line as code | label | definition, and RStone writes schemas/menus/&lt;FIELD&gt;.csv for you."
+  },
+  {
+    "objectID": "SCHEMA_REFERENCE.html#which-one-to-use",
+    "href": "SCHEMA_REFERENCE.html#which-one-to-use",
+    "title": "RStone schema reference",
+    "section": "Which one to use",
+    "text": "Which one to use\nBoth work, and one schema can mix them: a menu file for the lists that need labels or definitions, MENU= for the rest. schemas/default.cfg does exactly that: Raw material, Artifact class, Platform type, Termination, Tool type and Core type use files in schemas/menus/default/, and every other menu is a MENU= line.\n\nMENU= (the E5 way): everything stays in the .cfg file, and analysts see the options exactly as they’re stored. Use it when the stored values already read well (Yes,No, Quartz,Chert).\nMENU_FILE=: one more file per list, but analysts see readable labels and definitions while the data keeps short codes.\n\nIn the Schema tab (Add field or Edit field), the options box decides for you:\n\nOne plain option per line (Chert) goes into the .cfg as MENU=. No file is created.\nIf any line has a label or a definition (CHT | Chert | Fine-grained…), the options go to a menu file and the .cfg gets a MENU_FILE= line. A question that already has a menu file keeps it, wherever it is, and every save rewrites that file. A new list goes to schemas/menus/&lt;FIELD&gt;.csv.\nSeveral schemas in one RStone folder can each have a question with the same name. Keep their menu files apart in a subfolder per schema (menus/default/, menus/mysite/), so one schema’s list never replaces another’s.\n\nTo switch a question back to the one-file way, open it in Edit field, keep only the code on each line (delete the | label | definition parts) and save. The options move into the .cfg as MENU=, and analysts see the codes. The old CSV is no longer used, and you can delete it.\nIn Schema file, a question with a menu file shows only its MENU_FILE= line, not its options. Edit those in Edit field.\nA menu file without a header row (one option per line, the E5 layout) also still works: each line is stored as typed."
   }
 ]

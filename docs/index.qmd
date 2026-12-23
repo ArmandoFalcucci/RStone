@@ -59,7 +59,7 @@ The counts have their own file, saved with the same care as the records, and a s
 
 ## Your data stay yours
 
-- RStone runs on your own computer and needs no internet connection.
+- RStone runs on your own computer and works without an internet connection. If there is one, it looks up on GitHub whether a newer version has been released, which you can switch off in Settings.
 - Records are saved in a plain CSV file, with a JSON copy, that you can open anywhere and keep under Git. Bag counts have a CSV file of their own.
 - Every save locks the file and checks the result, the last 50 versions are kept as backups, and an audit log records every change.
 - Each record stores the version of the schema it was entered with, and every version is archived, so old records can always be read correctly.
@@ -74,18 +74,21 @@ Already recording with E5 or E4? RStone reads your `.cfg` as it is, and brings i
 
 ## Get started
 
-You need R 4.2 or later; RStudio is recommended. Open `RStone.Rproj` (double-click it), so that R works from the RStone folder, then:
+There's no installer to run: RStone is a folder that you download and start from.
 
-```r
-source("install.R")   # once per computer
-shiny::runApp()       # each time you record
-```
+[Download RStone (zip)](https://github.com/ArmandoFalcucci/RStone/archive/refs/heads/main.zip){.btn .btn-primary .btn-lg role="button"}
+
+1. **Install R**, version 4.2 or later, from <https://cran.r-project.org/>. RStudio is optional.
+2. **Extract the zip** you downloaded (on Windows, right-click it and choose *Extract All…*) and put the folder where you keep project files.
+3. **Double-click Start RStone** in the folder (`Start RStone.command` on macOS). The first time, it installs the R packages RStone needs, which takes a few minutes. Then RStone opens in your web browser.
+
+In RStudio, you can instead open `RStone.Rproj` and run `source("start.R")`. If your computer asks whether to trust the file, or you're updating from an earlier version, see [Install and start](USER_GUIDE.md#1-install-and-start) in the user guide.
 
 The first time, a welcome dialog asks for the site, your name, the data file and the schema. To look around first, choose **Open the example project**: 60 made-up pieces and 16 bags of counts, so every part of the app has something to show.
 
 ![The welcome dialog, with the example project.](images/welcome.png)
 
-Then read the [user guide](USER_GUIDE.md) before the first real session.
+Then read the [user guide](USER_GUIDE.md) before the first real session. If something is unclear or doesn't work, the [Feedback](feedback.qmd) page is the place to say so.
 
 ## Cite RStone
 

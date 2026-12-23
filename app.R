@@ -56,6 +56,8 @@ log_info("RStone starting")
 # Styles and browser behaviour live in www/rstone.css and www/rstone.js
 # (Shiny serves the www/ folder automatically). Fonts are bundled in
 # www/fonts so the app looks the same offline.
+# The notice about new versions compares this with the tag of the latest
+# release on GitHub (v2.1), so give a release the same number as here.
 RSTONE_VERSION <- "2.1"
 # Register www/ under its own prefix so the styles and scripts load however
 # the app is started (runApp(), the RStudio button, or source("app.R")).
@@ -133,7 +135,18 @@ ui <- dashboardPage(
       div(class = "rs-side-note",
           tags$a(href = "rstone-docs/index.html", target = "_blank", rel = "noopener",
                  icon("book-open"), " User guide"),
-          span(" and ", tags$a(href = "rstone-docs/SCHEMA_REFERENCE.html", target = "_blank", rel = "noopener", "schema reference")))
+          span(" and ", tags$a(href = "rstone-docs/SCHEMA_REFERENCE.html", target = "_blank", rel = "noopener", "schema reference"))),
+    div(class = "rs-side-note",
+        tags$a(href = paste0(RSTONE_SITE, "feedback.html"), target = "_blank", rel = "noopener",
+               icon("comment"), " Feedback"),
+        span(" and ", tags$a(href = rstone_problem_url(RSTONE_VERSION), target = "_blank", rel = "noopener",
+                             "report a problem"))),
+    # Shown by www/rstone.js when a newer version has been released.
+    div(id = "rs_update", class = "rs-side-note rs-update", role = "status", `data-version` = RSTONE_VERSION,
+        `data-releases` = sub("https://github.com/", "https://api.github.com/repos/", paste0(RSTONE_REPO, "/releases/latest"), fixed = TRUE),
+        span(class = "rs-update-text"), " ",
+        tags$a(href = paste0(RSTONE_SITE, "USER_GUIDE.html#updating-to-a-new-version"), target = "_blank", rel = "noopener",
+               "How to update"))
   ),
   dashboardBody(
     useShinyjs(),

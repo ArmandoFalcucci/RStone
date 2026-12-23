@@ -25,37 +25,46 @@ Contents:
 
 ### What you need
 
-- R 4.2 or later, and RStudio (recommended): <https://posit.co/download/rstudio-desktop/>
-- A current web browser: Chrome, Edge, Firefox or Safari.
+- **R**, version 4.2 or later: <https://cran.r-project.org/>. RStone runs in R, so this is the one thing to install first.
+- A current web browser: Chrome, Edge, Firefox or Safari. RStone opens in it.
+- **RStudio**, optional but useful if you'll work with the R code RStone gives you: <https://posit.co/download/rstudio-desktop/>. It also brings Quarto, which renders the Quarto report from the Report builder.
 - Git, only if you'll push data to GitHub from the app: <https://git-scm.com/downloads>
-- Quarto, only to render the Quarto report from the Report builder. It comes with RStudio, so there's nothing extra to install.
 
-RStone runs entirely on your computer. It doesn't need an internet connection once installed.
+RStone runs entirely on your computer. It needs an internet connection only the first time, to install the R packages it uses. After that it works offline; when there is a connection, it looks up whether a newer version has been released (see [About RStone](#about-rstone)).
 
 ### Install, once per computer
 
-1. Put the RStone folder where you keep project files. The folder is the project: the app, your schema and your data all live in it.
-2. Double-click `RStone.Rproj` in the folder, or in RStudio choose **File → Open Project…** and pick it. RStudio then works from the RStone folder, which is where RStone looks for its settings, schema and data. Then run:
+There's no installer to run: RStone is a folder that you download and start from.
 
-   ```r
-   source("install.R")
-   ```
-
-   This installs the R packages RStone needs and lists each one as `[ok]`.
+1. **Install R.** On <https://cran.r-project.org/>, choose *Download R for Windows* and then *base*, or *Download R for macOS* and the file for your Mac (Apple silicon for M1 and later, Intel for older Macs). Run the file you get and keep the suggested settings.
+2. **Download RStone:** [RStone, latest version (zip)](https://github.com/ArmandoFalcucci/RStone/archive/refs/heads/main.zip). You get `RStone-main.zip`. A fixed version, as cited in a paper, is on [Zenodo](https://doi.org/10.5281/zenodo.25384280).
+3. **Extract the zip.** On Windows, right-click it and choose *Extract All…*; double-clicking only shows what's inside, and RStone can't start from there. On macOS, double-click it.
+4. **Put the folder where you keep project files**, and rename it if you like, for example after your site. The folder is the project: the app, your schema and your data all live in it. Avoid a folder that OneDrive, Dropbox or Google Drive syncs while you record (see [section 9](#9-working-as-a-team)).
 
 ### Start a session
 
-Open `RStone.Rproj`, then run:
+Double-click **Start RStone** in the RStone folder. On Windows the file may show as `Start RStone.bat`; on macOS it's `Start RStone.command`.
+
+A window opens. The first time, it installs the R packages RStone needs, which takes a few minutes. Then RStone opens in your web browser. Keep the window open while you work, and close it when you're done to stop RStone. There's nothing to save on exit: every record is written to disk the moment it's completed.
+
+The first time you start it, your computer may ask whether to trust the file, since it comes from the internet:
+
+- **Windows:** if it says *Windows protected your PC*, click *More info* and then *Run anyway*. If it asks whether to run the file, choose *Run*.
+- **macOS:** if it says the file can't be opened or verified, open *System Settings → Privacy & Security*, scroll down and click *Open Anyway*. On older macOS, Control-click the file and choose *Open*.
+
+**From RStudio:** double-click `RStone.Rproj` in the folder, or choose **File → Open Project…** and pick it, so R works from the RStone folder. Then run:
 
 ```r
-shiny::runApp()
+source("start.R")
 ```
 
-If R was working from another folder, RStone can't find its files: open `RStone.Rproj` again, or run `setwd()` with the path of the RStone folder first.
+This does the same as Start RStone. To stop, press Esc in the Console or the red **Stop** button. If you're used to R, `source("install.R")` once and `shiny::runApp()` each time still work.
 
-RStone opens in an RStudio window or the Viewer pane, depending on your RStudio settings. For more room, click **Open in Browser** at the top of it.
+### Updating to a new version
 
-To stop, close the browser tab and press the red **Stop** button in RStudio. There's nothing to save on exit: every record is written to disk the moment it's completed.
+When a new version has been released, RStone says so at the bottom of the menu, with a link to this section. It never updates by itself, so you choose the moment: between sessions is better than during one.
+
+Download the new zip as above, extract it, and copy everything inside it into your RStone folder, replacing the files there. Your records, counts, settings and backups stay as they are, because the zip doesn't contain any. One thing to watch: the update replaces `schemas/default.cfg` and its menus in `schemas/menus/default/`. If you changed `default.cfg` and record with it, copy it and that folder somewhere safe before updating, and put them back afterwards. Schemas with names of your own are never replaced, which is why `schemas/README.md` suggests giving yours its own name from the start.
 
 ### The first launch
 
@@ -338,6 +347,12 @@ Once the data is in, the Schema tab is where you make it easier to read: give me
 
 **Show Bag counts in the menu** switches Bag counts on or off (see [section 5](#5-bag-counts-pieces-counted-per-bag)). Switching it off only hides it: the counts and their setup stay as they are. **Counts file** is where the counts are saved, `counts/bags.csv` unless you change it; the setup is kept in a `setup` folder next to it. Choose **Use this file** after changing it. A file that doesn't exist yet is created with the first bag, and a folder without a setup gets the one in `examples/counts-setup/`.
 
+### About RStone
+
+The version of RStone and of R you're using, which are worth giving when you ask for help, and links to the [Feedback](https://armandofalcucci.github.io/RStone/feedback.html) page.
+
+**Tell me when a new version of RStone is released** is on to begin with. When RStone opens, it looks up the number of the latest release on GitHub and shows a line at the bottom of the menu if yours is older. Nothing is downloaded, and nothing about your project is sent. Without an internet connection it does nothing.
+
 ### Audit log
 
 The most recent activity: every save, edit and deletion, changes to several records at once, imports, and every change to the bag counts, with time, record or bag, and analyst.
@@ -410,6 +425,10 @@ If any step fails, nothing is changed and you see why. Saving a bag follows the 
 
 | What you see | What to do |
 |---|---|
+| Can't find the installer | There isn't one: download the zip, extract it, and double-click **Start RStone** in the folder (see [section 1](#1-install-and-start)). |
+| *R was not found on this computer* | Install R from <https://cran.r-project.org/>, then double-click Start RStone again. |
+| *This file has to be in the RStone folder* | The zip wasn't extracted. Right-click it, choose *Extract All…*, and start RStone from the extracted folder. |
+| *These R packages couldn't be installed* | The first start needs the internet. Connect and start RStone again; it carries on where it stopped. On a university or company network that blocks downloads, try from another network. |
 | *NOT saved: … Is it open in another program (e.g. Excel)?* | Close the CSV in Excel or wherever it's open, then press Next or Save again. Your answers are still on screen. |
 | *NOT saved…* with the project in OneDrive, Dropbox or Google Drive | The sync app was copying the file at that moment. Press Next again. To avoid it, set the folder to *Always keep on this device*, and never record on two computers at once (see [section 9](#9-working-as-a-team)). |
 | *Locked by another process* | Another RStone is saving. Wait a moment and retry. If no other RStone is running, delete the `.lock` file next to the CSV. |
@@ -423,12 +442,12 @@ If any step fails, nothing is changed and you see why. Saving a bag follows the 
 | Schema changes don't show | Schema tab → **Apply & save**, or Settings → **Load selected schema**. |
 | Changes to the Bag counts setup tables don't show in the grid | Bag counts → Setup → **Save setup**. The note next to the button says when there are changes to save. |
 | *could not find function* when starting | Run `source("install.R")` again. |
-| *RStone has lost its connection to R* | Click **Reload**. Saved records are safe; answers to a record that wasn't saved yet may need to be given again. If RStone doesn't come back, R has stopped (RStudio was closed, or the computer slept): open `RStone.Rproj` and run `shiny::runApp()` again. |
+| *RStone has lost its connection to R* | Click **Reload**. Saved records are safe; answers to a record that wasn't saved yet may need to be given again. If RStone doesn't come back, R has stopped (its window or RStudio was closed, or the computer slept): start RStone again. |
 | RStone opens the welcome dialog, or can't find its schema or data, though it worked before | R is working from another folder, so RStone doesn't see its settings. Open `RStone.Rproj`, or `setwd()` to the RStone folder, and start again. |
 | The data package download fails | Install the zip package: `install.packages("zip")`. |
 | XLSForm import says it needs readxl | `install.packages("readxl")`. |
 
-When asking for help, include `log/rstone.log` and describe what you did just before the problem.
+If this doesn't help, click **Report a problem** in the app's menu, or use the [Feedback](https://armandofalcucci.github.io/RStone/feedback.html) page, which also takes questions and suggestions. Describe what you did just before the problem, and add the last lines of `log/rstone.log`. What you post there is public, so check that the lines don't show anything you'd rather keep private, such as file names or record IDs.
 
 ## 12. Keyboard shortcuts
 

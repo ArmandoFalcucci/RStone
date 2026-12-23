@@ -28,6 +28,7 @@ setup_meta_server <- function(input, output, session, rv, shared) {
     updateRadioButtons(session, "set_carry_mode", selected = av("carry_mode"))
     updateRadioButtons(session, "set_enter_mode", selected = av("enter_mode"))
     updateRadioButtons(session, "set_feedback",   selected = av("feedback"))
+    updateCheckboxInput(session, "set_update_check", value = isTRUE(av("update_check")))
     updateCheckboxInput(session, "set_counts_on", value = isTRUE(cfg$counts))
     updateTextInput(session, "set_counts_file", value = cfg$counts_file %||% COUNTS_DEFAULT_FILE)
     schemas <- list_schemas(SCHEMAS_DIR)
@@ -65,6 +66,7 @@ setup_meta_server <- function(input, output, session, rv, shared) {
   pref_observer("set_carry_mode", "carry_mode", allowed = c("ask", "accept"))
   pref_observer("set_enter_mode", "enter_mode", allowed = c("first", "choose"))
   pref_observer("set_feedback",   "feedback",   allowed = c("flash", "sound", "off"))
+  pref_observer("set_update_check", "update_check", cast = isTRUE)
   observeEvent(input$set_accent, {
     v <- toupper(as.character(input$set_accent)[1])
     if (!.hex_ok(v)) return()

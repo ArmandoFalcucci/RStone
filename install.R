@@ -1,6 +1,7 @@
 # install.R  -  run once to set up packages
 # Usage:  Rscript install.R     (from terminal)
 #     or: source("install.R")   (inside R)
+# start.R runs it for you each time, so this is only needed on its own to check the packages.
 
 pkgs <- c(
   "shiny", "shinydashboard", "shinyjs", "shinyWidgets",
@@ -18,16 +19,19 @@ pkgs <- c(
 
 to_install <- setdiff(pkgs, rownames(installed.packages()))
 if (length(to_install)) {
-  message("Installing: ", paste(to_install, collapse = ", "))
+  message("Installing: ", paste(to_install, collapse = ", "),
+          "\nThis takes a few minutes the first time.")
   install.packages(to_install, repos = "https://cloud.r-project.org")
-} else {
+} else if (!isTRUE(getOption("rstone.starting"))) {
   message("All required packages already installed.")
 }
 
 invisible(lapply(pkgs, function(p) {
   ok <- requireNamespace(p, quietly = TRUE)
-  message(if (ok) "[ok] " else "[FAIL] ", p)
+  if (!ok || !isTRUE(getOption("rstone.starting"))) message(if (ok) "[ok] " else "[FAIL] ", p)
 }))
 
-cat("\nLaunch RStone from this folder:\n  shiny::runApp()\n",
-    "\nRun unit tests:\n  testthat::test_dir('tests/testthat')\n\n", sep = "")
+if (!isTRUE(getOption("rstone.starting"))) {
+  cat("\nStart RStone with the Start RStone file in this folder, or here with:\n  source(\"start.R\")\n",
+      "\nRun unit tests:\n  testthat::test_dir('tests/testthat')\n\n", sep = "")
+}
