@@ -9,6 +9,10 @@ shift-heading-level-by: 0
 RStone records lithic attributes piece by piece, and lets you analyse them as the data come in. You can check, chart and test the assemblage at the end of every session, not only once recording is over, and every chart, table and test comes with the R code that reproduces it.
 :::
 
+[Download RStone (zip)](https://github.com/ArmandoFalcucci/RStone/archive/refs/heads/main.zip){.btn .btn-primary .btn-lg .me-2 .mb-2 role="button"} [How to install](#get-started){.btn .btn-outline-primary .btn-lg .mb-2 role="button"}
+
+Free and open source, for Windows and macOS. You also need [R](https://cran.r-project.org/), which is free too.
+
 ![Data entry: one question at a time, with every answer so far listed beside it.](images/data-entry.png)
 
 ## What it does

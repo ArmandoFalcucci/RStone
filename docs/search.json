@@ -263,7 +263,7 @@
     "href": "index.html",
     "title": "RStone",
     "section": "",
-    "text": "RStone records lithic attributes piece by piece, and lets you analyse them as the data come in. You can check, chart and test the assemblage at the end of every session, not only once recording is over, and every chart, table and test comes with the R code that reproduces it."
+    "text": "RStone records lithic attributes piece by piece, and lets you analyse them as the data come in. You can check, chart and test the assemblage at the end of every session, not only once recording is over, and every chart, table and test comes with the R code that reproduces it.\nDownload RStone (zip) How to install\nFree and open source, for Windows and macOS. You also need R, which is free too."
   },
   {
     "objectID": "index.html#what-it-does",
